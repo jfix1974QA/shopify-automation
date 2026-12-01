@@ -2,13 +2,13 @@
 
 [Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-11-30 07:13 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/46371989006) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1018-aws
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-01 08:08 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/46604242961) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Requirements covered | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 77 | 89 | 55 | 11 | 16 | 0 | 7 | **83.3%** | 23/23 | 3m 15s |
+| 77 | 89 | 55 | 11 | 16 | 0 | 7 | **83.3%** | 23/23 | 3m 18s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -23,13 +23,13 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 7 | 4 | 0 | 0 | 1 | 63.6% | 27.2s |
-| UI (mobile) | 12 | 7 | 3 | 0 | 0 | 2 | 70% | 31.5s |
-| Functional | 28 | 23 | 1 | 0 | 0 | 4 | 95.8% | 1m 20s |
-| Non-functional | 15 | 12 | 3 | 0 | 0 | 0 | 80% | 1m 39s |
+| UI (desktop) | 12 | 7 | 4 | 0 | 0 | 1 | 63.6% | 20.9s |
+| UI (mobile) | 12 | 7 | 3 | 0 | 0 | 2 | 70% | 25.5s |
+| Functional | 28 | 23 | 1 | 0 | 0 | 4 | 95.8% | 1m 9s |
+| Non-functional | 15 | 12 | 3 | 0 | 0 | 0 | 80% | 1m 36s |
 | API | 17 | 1 | 0 | 16 | 0 | 0 | 100% | 2m 55s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 31.3s |
-| **Total** | **89** | **55** | **11** | **16** | **0** | **7** | **83.3%** | **7m 24s** |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 26.9s |
+| **Total** | **89** | **55** | **11** | **16** | **0** | **7** | **83.3%** | **6m 53s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
