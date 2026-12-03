@@ -10,16 +10,16 @@
 <title>Execution time by pack</title>
 <rect width="720" height="180" rx="8" fill="var(--surface)"/>
 <text x="160" y="28" font-size="12" fill="var(--ink)" text-anchor="end">UI (desktop)</text>
-<rect x="170" y="16" width="80.4" height="16" rx="3" fill="var(--s1)"><title>UI (desktop): 28.7s</title></rect>
-<text x="256.4" y="28" font-size="12" fill="var(--ink-2)">28.7s</text><text x="160" y="54" font-size="12" fill="var(--ink)" text-anchor="end">UI (mobile)</text>
-<rect x="170" y="42" width="87.4" height="16" rx="3" fill="var(--s1)"><title>UI (mobile): 31.2s</title></rect>
-<text x="263.4" y="54" font-size="12" fill="var(--ink-2)">31.2s</text><text x="160" y="80" font-size="12" fill="var(--ink)" text-anchor="end">Functional</text>
-<rect x="170" y="68" width="454.1" height="16" rx="3" fill="var(--s1)"><title>Functional: 2m 42s</title></rect>
-<text x="630.1" y="80" font-size="12" fill="var(--ink-2)">2m 42s</text><text x="160" y="106" font-size="12" fill="var(--ink)" text-anchor="end">Non-functional</text>
-<rect x="170" y="94" width="256.6" height="16" rx="3" fill="var(--s1)"><title>Non-functional: 1m 32s</title></rect>
-<text x="432.6" y="106" font-size="12" fill="var(--ink-2)">1m 32s</text><text x="160" y="132" font-size="12" fill="var(--ink)" text-anchor="end">API</text>
+<rect x="170" y="16" width="51.6" height="16" rx="3" fill="var(--s1)"><title>UI (desktop): 18.5s</title></rect>
+<text x="227.6" y="28" font-size="12" fill="var(--ink-2)">18.5s</text><text x="160" y="54" font-size="12" fill="var(--ink)" text-anchor="end">UI (mobile)</text>
+<rect x="170" y="42" width="60.1" height="16" rx="3" fill="var(--s1)"><title>UI (mobile): 21.6s</title></rect>
+<text x="236.1" y="54" font-size="12" fill="var(--ink-2)">21.6s</text><text x="160" y="80" font-size="12" fill="var(--ink)" text-anchor="end">Functional</text>
+<rect x="170" y="68" width="445.1" height="16" rx="3" fill="var(--s1)"><title>Functional: 2m 40s</title></rect>
+<text x="621.1" y="80" font-size="12" fill="var(--ink-2)">2m 40s</text><text x="160" y="106" font-size="12" fill="var(--ink)" text-anchor="end">Non-functional</text>
+<rect x="170" y="94" width="265.8" height="16" rx="3" fill="var(--s1)"><title>Non-functional: 1m 35s</title></rect>
+<text x="441.8" y="106" font-size="12" fill="var(--ink-2)">1m 35s</text><text x="160" y="132" font-size="12" fill="var(--ink)" text-anchor="end">API</text>
 <rect x="170" y="120" width="470.0" height="16" rx="3" fill="var(--s1)"><title>API: 2m 48s</title></rect>
 <text x="646.0" y="132" font-size="12" fill="var(--ink-2)">2m 48s</text><text x="160" y="158" font-size="12" fill="var(--ink)" text-anchor="end">Regression</text>
-<rect x="170" y="146" width="73.8" height="16" rx="3" fill="var(--s1)"><title>Regression: 26.3s</title></rect>
-<text x="249.8" y="158" font-size="12" fill="var(--ink-2)">26.3s</text>
+<rect x="170" y="146" width="107.0" height="16" rx="3" fill="var(--s1)"><title>Regression: 38.3s</title></rect>
+<text x="283.0" y="158" font-size="12" fill="var(--ink-2)">38.3s</text>
 </svg>

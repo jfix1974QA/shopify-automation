@@ -2,13 +2,13 @@
 
 [Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-02 08:03 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/46837834902) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-03 08:08 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/47063808876) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Requirements covered | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 77 | 89 | 45 | 10 | 27 | 0 | 7 | **81.8%** | 23/23 | 3m 14s |
+| 77 | 89 | 46 | 9 | 27 | 0 | 7 | **83.6%** | 23/23 | 3m 7s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -23,13 +23,13 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 7 | 4 | 0 | 0 | 1 | 63.6% | 28.7s |
-| UI (mobile) | 12 | 7 | 3 | 0 | 0 | 2 | 70% | 31.2s |
-| Functional | 28 | 13 | 0 | 11 | 0 | 4 | 100% | 2m 42s |
-| Non-functional | 15 | 12 | 3 | 0 | 0 | 0 | 80% | 1m 32s |
+| UI (desktop) | 12 | 7 | 4 | 0 | 0 | 1 | 63.6% | 18.5s |
+| UI (mobile) | 12 | 7 | 3 | 0 | 0 | 2 | 70% | 21.6s |
+| Functional | 28 | 13 | 0 | 11 | 0 | 4 | 100% | 2m 40s |
+| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 35s |
 | API | 17 | 1 | 0 | 16 | 0 | 0 | 100% | 2m 48s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 26.3s |
-| **Total** | **89** | **45** | **10** | **27** | **0** | **7** | **81.8%** | **8m 28s** |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 38.3s |
+| **Total** | **89** | **46** | **9** | **27** | **0** | **7** | **83.6%** | **8m 22s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
@@ -40,12 +40,12 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 | Priority | Passed | Failed | Blocked | Flaky | Skipped |
 |---|---:|---:|---:|---:|---:|
 | P1 (high) | 13 | 0 | 11 | 0 | 0 |
-| P2 (medium) | 23 | 8 | 10 | 0 | 5 |
+| P2 (medium) | 24 | 7 | 10 | 0 | 5 |
 | P3 (low) | 9 | 2 | 6 | 0 | 2 |
 
 ## Test coverage
 
-**23 of 23** store requirements have automated tests; **21** were executed in this run and **6** pass completely.
+**23 of 23** store requirements have automated tests; **21** were executed in this run and **7** pass completely.
 Coverage includes **37** edge/negative test cases, **4** Claude-powered checks and **16** regression-tagged tests.
 
 ![coverage-by-requirement](charts/coverage-by-requirement.svg)
@@ -71,7 +71,7 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 | R15 | Quality | Accessibility (WCAG 2.1 AA) | NF-05, NF-06, UI-08 | 4 | 2 | 1 | 0 | 1 | ❌ Failing |
 | R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 4 | 0 | 0 | 0 | ✅ Passing |
 | R17 | Quality | Reliability and error handling | NF-04, NF-12, NF-15, API-03, API-14 | 5 | 3 | 0 | 2 | 0 | ⚠️ Partly verified |
-| R18 | Quality | Security | NF-09, NF-10, NF-11, NF-13, FN-24 | 5 | 4 | 1 | 0 | 0 | ❌ Failing |
+| R18 | Quality | Security | NF-09, NF-10, NF-11, NF-13, FN-24 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R19 | Quality | SEO | NF-07, NF-08 | 2 | 1 | 1 | 0 | 0 | ❌ Failing |
 | R20 | API | Products API | API-01, API-02, API-03, API-04 | 4 | 1 | 0 | 3 | 0 | ⚠️ Partly verified |
 | R21 | API | Cart API | API-05, API-06, API-07, API-08, API-11, API-15, API-16, API-17 | 8 | 0 | 0 | 8 | 0 | 🚧 Blocked |
@@ -88,7 +88,6 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 |---|---|---|---|
 | NF-05 no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Error: / |
 | NF-07 key pages have title, meta description, canonical and social image | non-functional | P3 | Error: /: meta description |
-| NF-11 session and cart cookies are Secure and HttpOnly where applicable | non-functional | P2 | Error: Session/cart cookies without Secure flag: cart |
 | UI-AI-01 home page looks like a working, professional store | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
 | UI-AI-02 product page shows everything a shopper needs | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
 | UI-AI-03 cart page clearly shows the item and how to check out | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
