@@ -2,7 +2,7 @@
 
 [Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-05 06:55 UTC · **77 test cases** in 5 packs (89 executions)
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-06 06:54 UTC · **77 test cases** in 5 packs (89 executions)
 
 Each test case lists its planned steps and expected result (from the test definition), the steps the automation
 actually performed in this run (browser actions and assertions, with outcome), and the actual result.
@@ -16,83 +16,83 @@ Source code for every scenario is linked by file and line.
 
 | ID | Test case | Pack | Priority | Type | Result | Time |
 |---|---|---|---|---|---|---:|
-| [UI-01](#ui-01) | home page header, hero and footer render | ui | P1 | Standard | ✅ Passed | 1.2s / 1.6s |
-| [UI-02](#ui-02) | product page shows title, price, image, add to cart | ui | P1 | Standard | ✅ Passed | 1.2s / 1.8s |
-| [UI-03](#ui-03) | collection page shows a grid of product cards | ui | P2 | Standard | ✅ Passed | 1.3s / 1.8s |
-| [UI-04](#ui-04) | empty cart shows an empty-state message and a way back to shopping | ui | P2 | Edge | ✅ Passed | 0.9s / 1.1s |
-| [UI-05](#ui-05) | no images on the home page are broken | ui | P2 | Standard | ✅ Passed | 4.5s / 2.9s |
-| [UI-06](#ui-06) | page does not scroll horizontally (no layout overflow) | ui | P2 | Edge | ✅ Passed | 1.5s / 2.7s |
-| [UI-07](#ui-07) | mobile menu opens and lists the main navigation | ui | P2 | Standard | ✅ Passed | 0.3s / 2.8s |
-| [UI-08](#ui-08) | keyboard-only shopper can add to cart and reach the cart | ui | P2 | Edge | ✅ Passed | 2.5s / 0.6s |
-| [UI-AI-01](#ui-ai-01) | home page looks like a working, professional store | ui | P2 | Claude | ❌ Failed | 1.7s / 2.4s |
-| [UI-AI-02](#ui-ai-02) | product page shows everything a shopper needs | ui | P2 | Claude | ❌ Failed | 1.9s / 2.2s |
-| [UI-AI-03](#ui-ai-03) | cart page clearly shows the item and how to check out | ui | P2 | Claude | ❌ Failed | 2.2s / 2.7s |
-| [UI-AI-04](#ui-ai-04) | product descriptions have no typos or placeholder text | ui | P3 | Claude | ❌ Failed | 0.1s / 0.0s |
-| [FN-01](#fn-01) | product page data matches the catalogue | functional | P1 | Standard | ✅ Passed | 1.3s |
-| [FN-02](#fn-02) | Add to cart adds the selected variant | functional | P1 | Standard | 🚧 Blocked | 10.8s |
-| [FN-03](#fn-03) | quantity selector adds the chosen amount | functional | P2 | Standard | ⏭️ Skipped | 1.1s |
-| [FN-04](#fn-04) | sold-out product cannot be added to cart | functional | P1 | Edge | ✅ Passed | 1.0s |
-| [FN-05](#fn-05) | choosing a different variant updates the URL and price | functional | P2 | Standard | ✅ Passed | 1.3s |
-| [FN-06](#fn-06) | cart page lists the item with subtotal and checkout | functional | P1 | Standard | 🚧 Blocked | 10.8s |
-| [FN-07](#fn-07) | changing quantity in the cart updates the total | functional | P1 | Standard | 🚧 Blocked | 10.8s |
-| [FN-08](#fn-08) | removing the only item empties the cart | functional | P1 | Edge | 🚧 Blocked | 10.4s |
-| [FN-09](#fn-09) | Checkout button opens Shopify checkout | functional | P1 | Standard | 🚧 Blocked | 10.8s |
-| [FN-10](#fn-10) | search by product name returns that product | functional | P1 | Standard | 🚧 Blocked | 32.0s |
+| [UI-01](#ui-01) | home page header, hero and footer render | ui | P1 | Standard | ✅ Passed | 1.8s / 2.4s |
+| [UI-02](#ui-02) | product page shows title, price, image, add to cart | ui | P1 | Standard | ✅ Passed | 1.8s / 2.4s |
+| [UI-03](#ui-03) | collection page shows a grid of product cards | ui | P2 | Standard | ✅ Passed | 1.7s / 2.6s |
+| [UI-04](#ui-04) | empty cart shows an empty-state message and a way back to shopping | ui | P2 | Edge | ✅ Passed | 1.5s / 1.6s |
+| [UI-05](#ui-05) | no images on the home page are broken | ui | P2 | Standard | ✅ Passed | 5.8s / 3.7s |
+| [UI-06](#ui-06) | page does not scroll horizontally (no layout overflow) | ui | P2 | Edge | ✅ Passed | 2.1s / 3.6s |
+| [UI-07](#ui-07) | mobile menu opens and lists the main navigation | ui | P2 | Standard | ✅ Passed | 0.3s / 3.9s |
+| [UI-08](#ui-08) | keyboard-only shopper can add to cart and reach the cart | ui | P2 | Edge | ✅ Passed | 3.7s / 0.8s |
+| [UI-AI-01](#ui-ai-01) | home page looks like a working, professional store | ui | P2 | Claude | ❌ Failed | 2.6s / 3.6s |
+| [UI-AI-02](#ui-ai-02) | product page shows everything a shopper needs | ui | P2 | Claude | ❌ Failed | 2.4s / 3.7s |
+| [UI-AI-03](#ui-ai-03) | cart page clearly shows the item and how to check out | ui | P2 | Claude | ❌ Failed | 2.9s / 3.8s |
+| [UI-AI-04](#ui-ai-04) | product descriptions have no typos or placeholder text | ui | P3 | Claude | ❌ Failed | 0.2s / 0.0s |
+| [FN-01](#fn-01) | product page data matches the catalogue | functional | P1 | Standard | ✅ Passed | 1.4s |
+| [FN-02](#fn-02) | Add to cart adds the selected variant | functional | P1 | Standard | 🚧 Blocked | 10.5s |
+| [FN-03](#fn-03) | quantity selector adds the chosen amount | functional | P2 | Standard | ⏭️ Skipped | 0.9s |
+| [FN-04](#fn-04) | sold-out product cannot be added to cart | functional | P1 | Edge | ✅ Passed | 0.9s |
+| [FN-05](#fn-05) | choosing a different variant updates the URL and price | functional | P2 | Standard | ✅ Passed | 1.0s |
+| [FN-06](#fn-06) | cart page lists the item with subtotal and checkout | functional | P1 | Standard | 🚧 Blocked | 10.2s |
+| [FN-07](#fn-07) | changing quantity in the cart updates the total | functional | P1 | Standard | 🚧 Blocked | 10.3s |
+| [FN-08](#fn-08) | removing the only item empties the cart | functional | P1 | Edge | 🚧 Blocked | 10.2s |
+| [FN-09](#fn-09) | Checkout button opens Shopify checkout | functional | P1 | Standard | 🚧 Blocked | 10.5s |
+| [FN-10](#fn-10) | search by product name returns that product | functional | P1 | Standard | 🚧 Blocked | 31.5s |
 | [FN-11](#fn-11) | search with no matches shows a no-results message | functional | P2 | Edge | ✅ Passed | 1.7s |
-| [FN-12](#fn-12) | sort by price low to high orders products correctly | functional | P2 | Standard | ✅ Passed | 0.9s |
-| [FN-13](#fn-13) | every catalogue product is reachable from the collection page | functional | P3 | Standard | ✅ Passed | 0.9s |
-| [FN-14](#fn-14) | contact form rejects a submission without an email | functional | P3 | Edge | ✅ Passed | 4.3s |
-| [FN-15](#fn-15) | product quantity input does not allow 0 or negative values | functional | P2 | Edge | ⏭️ Skipped | 2.1s |
-| [FN-16](#fn-16) | non-numeric quantity is never added as a broken line | functional | P3 | Edge | ⏭️ Skipped | 2.1s |
-| [FN-17](#fn-17) | requesting far more than is in stock is limited or rejected with a message | functional | P2 | Edge | ⏭️ Skipped | 1.8s |
-| [FN-18](#fn-18) | adding the same product twice merges into one line | functional | P1 | Edge | ✅ Passed | 4.9s |
-| [FN-19](#fn-19) | cart with two different products shows both and the correct subtotal | functional | P1 | Edge | ✅ Passed | 3.2s |
-| [FN-20](#fn-20) | cart survives a page reload and opening a new tab | functional | P1 | Edge | 🚧 Blocked | 10.7s |
-| [FN-21](#fn-21) | double-clicking Add to cart adds only one item | functional | P2 | Edge | 🚧 Blocked | 13.7s |
-| [FN-22](#fn-22) | invalid discount link does not change the cart total | functional | P3 | Edge | 🚧 Blocked | 10.4s |
-| [FN-23](#fn-23) | sale product shows original and sale price everywhere | functional | P2 | Edge | 🚧 Blocked | 10.9s |
-| [FN-24](#fn-24) | search escapes HTML and script input (no XSS) | functional | P1 | Edge | ✅ Passed | 2.1s |
-| [FN-25](#fn-25) | very long search query is handled without errors | functional | P3 | Edge | ✅ Passed | 0.8s |
-| [FN-26](#fn-26) | search ignores letter case and surrounding spaces | functional | P2 | Edge | ✅ Passed | 1.0s |
-| [FN-27](#fn-27) | product link with an invalid variant id falls back to a buyable variant | functional | P2 | Edge | 🚧 Blocked | 10.5s |
-| [FN-28](#fn-28) | unknown collection returns 404 | functional | P3 | Edge | ✅ Passed | 0.9s |
-| [NF-01](#nf-01) | home page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.6s |
-| [NF-02](#nf-02) | collection page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.2s |
-| [NF-03](#nf-03) | product page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.3s |
-| [NF-04](#nf-04) | no JavaScript errors on key pages | non-functional | P2 | Standard | ✅ Passed | 1.4s |
-| [NF-05](#nf-05) | no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Standard | ❌ Failed | 4.5s |
-| [NF-06](#nf-06) | all images have alt text | non-functional | P3 | Standard | ✅ Passed | 3.2s |
-| [NF-07](#nf-07) | key pages have title, meta description, canonical and social image | non-functional | P3 | Standard | ❌ Failed | 51.8s |
+| [FN-12](#fn-12) | sort by price low to high orders products correctly | functional | P2 | Standard | ✅ Passed | 0.8s |
+| [FN-13](#fn-13) | every catalogue product is reachable from the collection page | functional | P3 | Standard | ✅ Passed | 0.7s |
+| [FN-14](#fn-14) | contact form rejects a submission without an email | functional | P3 | Edge | ✅ Passed | 4.0s |
+| [FN-15](#fn-15) | product quantity input does not allow 0 or negative values | functional | P2 | Edge | ⏭️ Skipped | 1.7s |
+| [FN-16](#fn-16) | non-numeric quantity is never added as a broken line | functional | P3 | Edge | ⏭️ Skipped | 1.6s |
+| [FN-17](#fn-17) | requesting far more than is in stock is limited or rejected with a message | functional | P2 | Edge | ⏭️ Skipped | 1.4s |
+| [FN-18](#fn-18) | adding the same product twice merges into one line | functional | P1 | Edge | ✅ Passed | 4.2s |
+| [FN-19](#fn-19) | cart with two different products shows both and the correct subtotal | functional | P1 | Edge | ✅ Passed | 2.7s |
+| [FN-20](#fn-20) | cart survives a page reload and opening a new tab | functional | P1 | Edge | 🚧 Blocked | 10.3s |
+| [FN-21](#fn-21) | double-clicking Add to cart adds only one item | functional | P2 | Edge | 🚧 Blocked | 13.4s |
+| [FN-22](#fn-22) | invalid discount link does not change the cart total | functional | P3 | Edge | 🚧 Blocked | 10.3s |
+| [FN-23](#fn-23) | sale product shows original and sale price everywhere | functional | P2 | Edge | 🚧 Blocked | 10.6s |
+| [FN-24](#fn-24) | search escapes HTML and script input (no XSS) | functional | P1 | Edge | ✅ Passed | 2.0s |
+| [FN-25](#fn-25) | very long search query is handled without errors | functional | P3 | Edge | ✅ Passed | 0.7s |
+| [FN-26](#fn-26) | search ignores letter case and surrounding spaces | functional | P2 | Edge | ✅ Passed | 0.9s |
+| [FN-27](#fn-27) | product link with an invalid variant id falls back to a buyable variant | functional | P2 | Edge | 🚧 Blocked | 10.3s |
+| [FN-28](#fn-28) | unknown collection returns 404 | functional | P3 | Edge | ✅ Passed | 0.8s |
+| [NF-01](#nf-01) | home page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.3s |
+| [NF-02](#nf-02) | collection page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.3s |
+| [NF-03](#nf-03) | product page loads within performance budget | non-functional | P2 | Standard | ✅ Passed | 2.8s |
+| [NF-04](#nf-04) | no JavaScript errors on key pages | non-functional | P2 | Standard | ✅ Passed | 1.7s |
+| [NF-05](#nf-05) | no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Standard | ❌ Failed | 5.4s |
+| [NF-06](#nf-06) | all images have alt text | non-functional | P3 | Standard | ✅ Passed | 2.8s |
+| [NF-07](#nf-07) | key pages have title, meta description, canonical and social image | non-functional | P3 | Standard | ❌ Failed | 52.0s |
 | [NF-08](#nf-08) | product page has Product structured data with price | non-functional | P3 | Standard | ✅ Passed | 0.8s |
-| [NF-09](#nf-09) | HTTP redirects to HTTPS | non-functional | P1 | Edge | ✅ Passed | 0.7s |
+| [NF-09](#nf-09) | HTTP redirects to HTTPS | non-functional | P1 | Edge | ✅ Passed | 0.8s |
 | [NF-10](#nf-10) | security headers are present | non-functional | P2 | Standard | ✅ Passed | 0.7s |
-| [NF-11](#nf-11) | session and cart cookies are Secure and HttpOnly where applicable | non-functional | P2 | Standard | ✅ Passed | 1.1s |
+| [NF-11](#nf-11) | session and cart cookies are Secure and HttpOnly where applicable | non-functional | P2 | Standard | ✅ Passed | 1.3s |
 | [NF-12](#nf-12) | unknown URLs return a proper 404 page | non-functional | P3 | Edge | ✅ Passed | 0.7s |
-| [NF-13](#nf-13) | without the storefront password, pages redirect to the password page | non-functional | P1 | Edge | ✅ Passed | 1.0s |
+| [NF-13](#nf-13) | without the storefront password, pages redirect to the password page | non-functional | P1 | Edge | ✅ Passed | 1.1s |
 | [NF-14](#nf-14) | product page is usable on a slow 3G connection | non-functional | P2 | Edge | ✅ Passed | 12.8s |
 | [NF-15](#nf-15) | going offline during Add to cart fails cleanly and recovers | non-functional | P3 | Edge | ✅ Passed | 3.8s |
-| [API-01](#api-01) | GET /products/{handle}.js returns a valid product | api | P1 | Standard | 🚧 Blocked | 10.7s |
-| [API-02](#api-02) | catalogue data is complete (titles, prices, images, variants) | api | P2 | Standard | ✅ Passed | 1.4s |
-| [API-03](#api-03) | GET unknown product returns 404 | api | P2 | Edge | 🚧 Blocked | 10.9s |
-| [API-04](#api-04) | predictive search API returns matching products | api | P2 | Standard | 🚧 Blocked | 10.7s |
-| [API-05](#api-05) | POST /cart/add.js adds an item and totals are correct | api | P1 | Standard | 🚧 Blocked | 10.8s |
-| [API-06](#api-06) | POST /cart/change.js updates quantity; 0 removes the line | api | P1 | Edge | 🚧 Blocked | 10.4s |
-| [API-07](#api-07) | POST /cart/clear.js empties the cart | api | P2 | Standard | 🚧 Blocked | 10.5s |
-| [API-08](#api-08) | adding an invalid variant is rejected with an error | api | P2 | Edge | 🚧 Blocked | 10.5s |
-| [API-09](#api-09) | adding a sold-out variant is rejected | api | P1 | Edge | 🚧 Blocked | 10.6s |
-| [API-10](#api-10) | negative quantity is rejected | api | P3 | Edge | 🚧 Blocked | 10.5s |
-| [API-11](#api-11) | GET /cart.js returns the documented shape | api | P3 | Standard | 🚧 Blocked | 10.5s |
-| [API-12](#api-12) | quantity 0 on add is rejected or ignored | api | P2 | Edge | 🚧 Blocked | 11.1s |
-| [API-13](#api-13) | very large quantity is limited by stock or rejected | api | P2 | Edge | 🚧 Blocked | 11.1s |
-| [API-14](#api-14) | malformed JSON body returns a 4xx, not a server error | api | P2 | Edge | 🚧 Blocked | 11.1s |
-| [API-15](#api-15) | changing a line that is not in the cart returns a 4xx | api | P3 | Edge | 🚧 Blocked | 11.2s |
-| [API-16](#api-16) | /cart/update.js sets several line quantities at once | api | P3 | Edge | 🚧 Blocked | 11.0s |
-| [API-17](#api-17) | string, decimal and missing ids are rejected cleanly | api | P3 | Edge | 🚧 Blocked | 11.0s |
-| [REG-01](#reg-01) | browse → product → add to cart → checkout | regression | P1 | Standard | ✅ Passed | 5.9s |
-| [REG-02](#reg-02) | search → product → add to cart | regression | P1 | Standard | ✅ Passed | 5.0s |
-| [REG-03](#reg-03) | home page above the fold matches baseline | regression | P2 | Standard | ✅ Passed | 7.3s |
-| [REG-04](#reg-04) | product page matches baseline | regression | P2 | Standard | ✅ Passed | 8.3s |
-| [REG-05](#reg-05) | empty cart page matches baseline | regression | P3 | Standard | ✅ Passed | 7.1s |
+| [API-01](#api-01) | GET /products/{handle}.js returns a valid product | api | P1 | Standard | 🚧 Blocked | 10.2s |
+| [API-02](#api-02) | catalogue data is complete (titles, prices, images, variants) | api | P2 | Standard | ✅ Passed | 1.0s |
+| [API-03](#api-03) | GET unknown product returns 404 | api | P2 | Edge | 🚧 Blocked | 10.4s |
+| [API-04](#api-04) | predictive search API returns matching products | api | P2 | Standard | 🚧 Blocked | 10.3s |
+| [API-05](#api-05) | POST /cart/add.js adds an item and totals are correct | api | P1 | Standard | 🚧 Blocked | 10.3s |
+| [API-06](#api-06) | POST /cart/change.js updates quantity; 0 removes the line | api | P1 | Edge | 🚧 Blocked | 10.1s |
+| [API-07](#api-07) | POST /cart/clear.js empties the cart | api | P2 | Standard | 🚧 Blocked | 10.2s |
+| [API-08](#api-08) | adding an invalid variant is rejected with an error | api | P2 | Edge | 🚧 Blocked | 10.1s |
+| [API-09](#api-09) | adding a sold-out variant is rejected | api | P1 | Edge | 🚧 Blocked | 10.2s |
+| [API-10](#api-10) | negative quantity is rejected | api | P3 | Edge | 🚧 Blocked | 10.1s |
+| [API-11](#api-11) | GET /cart.js returns the documented shape | api | P3 | Standard | 🚧 Blocked | 10.1s |
+| [API-12](#api-12) | quantity 0 on add is rejected or ignored | api | P2 | Edge | 🚧 Blocked | 10.4s |
+| [API-13](#api-13) | very large quantity is limited by stock or rejected | api | P2 | Edge | 🚧 Blocked | 10.5s |
+| [API-14](#api-14) | malformed JSON body returns a 4xx, not a server error | api | P2 | Edge | 🚧 Blocked | 10.3s |
+| [API-15](#api-15) | changing a line that is not in the cart returns a 4xx | api | P3 | Edge | 🚧 Blocked | 10.4s |
+| [API-16](#api-16) | /cart/update.js sets several line quantities at once | api | P3 | Edge | 🚧 Blocked | 10.4s |
+| [API-17](#api-17) | string, decimal and missing ids are rejected cleanly | api | P3 | Edge | 🚧 Blocked | 10.4s |
+| [REG-01](#reg-01) | browse → product → add to cart → checkout | regression | P1 | Standard | ✅ Passed | 5.1s |
+| [REG-02](#reg-02) | search → product → add to cart | regression | P1 | Standard | ✅ Passed | 4.5s |
+| [REG-03](#reg-03) | home page above the fold matches baseline | regression | P2 | Standard | ✅ Passed | 7.1s |
+| [REG-04](#reg-04) | product page matches baseline | regression | P2 | Standard | ✅ Passed | 6.9s |
+| [REG-05](#reg-05) | empty cart page matches baseline | regression | P3 | Standard | ✅ Passed | 6.7s |
 
 ## UI pack
 
@@ -108,7 +108,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@P1` `@regression` |
 | Script | `tests/ui/layout.spec.ts:9` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (1.2s) · UI (mobile): ✅ Passed (1.6s) |
+| Result | UI (desktop): ✅ Passed (1.8s) · UI (mobile): ✅ Passed (2.4s) |
 
 **Test steps**
 1. Open home page.
@@ -118,12 +118,12 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (385ms)
-2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:14)` (11ms)
-3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:18)` (14ms)
-4. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:20)` (10ms)
-5. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:21)` (10ms)
-6. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:22)` (23ms)
+1. ✓ `Navigate (fixtures.ts:55)` (555ms)
+2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:14)` (23ms)
+3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:18)` (21ms)
+4. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:20)` (25ms)
+5. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:21)` (17ms)
+6. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:22)` (13ms)
 
 </details>
 
@@ -144,7 +144,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@P1` `@regression` |
 | Script | `tests/ui/layout.spec.ts:25` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (1.2s) · UI (mobile): ✅ Passed (1.8s) |
+| Result | UI (desktop): ✅ Passed (1.8s) · UI (mobile): ✅ Passed (2.4s) |
 
 **Test steps**
 1. Open an in-stock product.
@@ -154,11 +154,11 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (5)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (358ms)
-2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:31)` (10ms)
-3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:32)` (16ms)
-4. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:33)` (13ms)
-5. ✓ **Assert** `Expect "toBeEnabled" (layout.spec.ts:34)` (8ms)
+1. ✓ `Navigate (fixtures.ts:55)` (627ms)
+2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:31)` (22ms)
+3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:32)` (37ms)
+4. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:33)` (31ms)
+5. ✓ **Assert** `Expect "toBeEnabled" (layout.spec.ts:34)` (30ms)
 
 </details>
 
@@ -179,7 +179,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@P2` |
 | Script | `tests/ui/layout.spec.ts:37` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (1.3s) · UI (mobile): ✅ Passed (1.8s) |
+| Result | UI (desktop): ✅ Passed (1.7s) · UI (mobile): ✅ Passed (2.6s) |
 
 **Test steps**
 1. Open /collections/all.
@@ -189,21 +189,21 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (15)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (602ms)
-2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:43)` (33ms)
+1. ✓ `Navigate (fixtures.ts:55)` (687ms)
+2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:43)` (47ms)
 3. ✓ **Assert** `Expect "toBeGreaterThan" (layout.spec.ts:45)` (0ms)
-4. ✓ **Assert** `card 0 link (layout.spec.ts:48)` (20ms)
-5. ✓ **Assert** `card 0 price (layout.spec.ts:49)` (17ms)
-6. ✓ **Assert** `card 1 link (layout.spec.ts:48)` (16ms)
-7. ✓ **Assert** `card 1 price (layout.spec.ts:49)` (12ms)
-8. ✓ **Assert** `card 2 link (layout.spec.ts:48)` (27ms)
-9. ✓ **Assert** `card 2 price (layout.spec.ts:49)` (13ms)
-10. ✓ **Assert** `card 3 link (layout.spec.ts:48)` (11ms)
-11. ✓ **Assert** `card 3 price (layout.spec.ts:49)` (11ms)
-12. ✓ **Assert** `card 4 link (layout.spec.ts:48)` (11ms)
-13. ✓ **Assert** `card 4 price (layout.spec.ts:49)` (13ms)
-14. ✓ **Assert** `card 5 link (layout.spec.ts:48)` (17ms)
-15. ✓ **Assert** `card 5 price (layout.spec.ts:49)` (14ms)
+4. ✓ **Assert** `card 0 link (layout.spec.ts:48)` (24ms)
+5. ✓ **Assert** `card 0 price (layout.spec.ts:49)` (21ms)
+6. ✓ **Assert** `card 1 link (layout.spec.ts:48)` (19ms)
+7. ✓ **Assert** `card 1 price (layout.spec.ts:49)` (24ms)
+8. ✓ **Assert** `card 2 link (layout.spec.ts:48)` (42ms)
+9. ✓ **Assert** `card 2 price (layout.spec.ts:49)` (19ms)
+10. ✓ **Assert** `card 3 link (layout.spec.ts:48)` (17ms)
+11. ✓ **Assert** `card 3 price (layout.spec.ts:49)` (19ms)
+12. ✓ **Assert** `card 4 link (layout.spec.ts:48)` (20ms)
+13. ✓ **Assert** `card 4 price (layout.spec.ts:49)` (25ms)
+14. ✓ **Assert** `card 5 link (layout.spec.ts:48)` (26ms)
+15. ✓ **Assert** `card 5 price (layout.spec.ts:49)` (28ms)
 
 </details>
 
@@ -224,7 +224,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@edge` `@P2` |
 | Script | `tests/ui/layout.spec.ts:53` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (0.9s) · UI (mobile): ✅ Passed (1.1s) |
+| Result | UI (desktop): ✅ Passed (1.5s) · UI (mobile): ✅ Passed (1.6s) |
 
 **Test steps**
 1. Open /cart with no items.
@@ -234,9 +234,9 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (349ms)
-2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:58)` (16ms)
-3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:59)` (12ms)
+1. ✓ `Navigate (fixtures.ts:55)` (621ms)
+2. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:58)` (41ms)
+3. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:59)` (31ms)
 
 </details>
 
@@ -257,7 +257,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@P2` |
 | Script | `tests/ui/layout.spec.ts:62` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (4.5s) · UI (mobile): ✅ Passed (2.9s) |
+| Result | UI (desktop): ✅ Passed (5.8s) · UI (mobile): ✅ Passed (3.7s) |
 
 **Test steps**
 1. Scroll the home page so lazy images load.
@@ -267,7 +267,7 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (462ms)
+1. ✓ `Navigate (fixtures.ts:55)` (627ms)
 2. ✓ **Assert** `Broken images:  (layout.spec.ts:75)` (1ms)
 
 </details>
@@ -289,7 +289,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@edge` `@P2` |
 | Script | `tests/ui/layout.spec.ts:78` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (1.5s) · UI (mobile): ✅ Passed (2.7s) |
+| Result | UI (desktop): ✅ Passed (2.1s) · UI (mobile): ✅ Passed (3.6s) |
 
 **Test steps**
 1. On home, collection and product pages, the document must not be wider than the viewport.
@@ -299,12 +299,12 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (405ms)
-2. ✓ **Assert** `/ overflows horizontally by 0px (layout.spec.ts:86)` (0ms)
-3. ✓ `Navigate (fixtures.ts:55)` (343ms)
-4. ✓ **Assert** `/collections/all overflows horizontally by 0px (layout.spec.ts:86)` (1ms)
-5. ✓ `Navigate (fixtures.ts:55)` (357ms)
-6. ✓ **Assert** `/products/the-collection-snowboard-liquid overflows horizontally by 0px (layout.spec.ts:86)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (545ms)
+2. ✓ **Assert** `/ overflows horizontally by 0px (layout.spec.ts:86)` (1ms)
+3. ✓ `Navigate (fixtures.ts:55)` (464ms)
+4. ✓ **Assert** `/collections/all overflows horizontally by 0px (layout.spec.ts:86)` (0ms)
+5. ✓ `Navigate (fixtures.ts:55)` (487ms)
+6. ✓ **Assert** `/products/the-collection-snowboard-liquid overflows horizontally by 0px (layout.spec.ts:86)` (1ms)
 
 </details>
 
@@ -325,7 +325,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@P2` |
 | Script | `tests/ui/layout.spec.ts:134` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ⏭️ Skipped (0.3s) · UI (mobile): ✅ Passed (2.8s) |
+| Result | UI (desktop): ⏭️ Skipped (0.3s) · UI (mobile): ✅ Passed (3.9s) |
 
 **Test steps**
 1. Mobile only.
@@ -351,7 +351,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@edge` `@a11y` `@P2` |
 | Script | `tests/ui/layout.spec.ts:90` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ✅ Passed (2.5s) · UI (mobile): ⏭️ Skipped (0.6s) |
+| Result | UI (desktop): ✅ Passed (3.7s) · UI (mobile): ⏭️ Skipped (0.8s) |
 
 **Test steps**
 1. Desktop only.
@@ -362,35 +362,35 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (29)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (294ms)
-2. ✓ `Press "Tab" (layout.spec.ts:100)` (13ms)
-3. ✓ `Press "Tab" (layout.spec.ts:100)` (12ms)
-4. ✓ `Press "Tab" (layout.spec.ts:100)` (9ms)
-5. ✓ `Press "Tab" (layout.spec.ts:100)` (8ms)
-6. ✓ `Press "Tab" (layout.spec.ts:100)` (10ms)
-7. ✓ `Press "Tab" (layout.spec.ts:100)` (12ms)
-8. ✓ `Press "Tab" (layout.spec.ts:100)` (13ms)
-9. ✓ `Press "Tab" (layout.spec.ts:100)` (11ms)
-10. ✓ `Press "Tab" (layout.spec.ts:100)` (9ms)
-11. ✓ `Press "Tab" (layout.spec.ts:100)` (9ms)
-12. ✓ `Press "Tab" (layout.spec.ts:100)` (12ms)
-13. ✓ **Assert** `Add to cart should show a visible focus indicator (layout.spec.ts:107)` (1ms)
-14. ✓ `Press "Enter" (layout.spec.ts:116)` (28ms)
-15. ✓ **Assert** `Expect "poll toBe" (layout.spec.ts:118)` (112ms)
-16. ✓ `Press "Escape" (layout.spec.ts:121)` (17ms)
-17. ✓ `Navigate (fixtures.ts:55)` (391ms)
-18. ✓ `Press "Tab" (layout.spec.ts:100)` (14ms)
-19. ✓ `Press "Tab" (layout.spec.ts:100)` (14ms)
-20. ✓ `Press "Tab" (layout.spec.ts:100)` (15ms)
-21. ✓ `Press "Tab" (layout.spec.ts:100)` (8ms)
-22. ✓ `Press "Tab" (layout.spec.ts:100)` (7ms)
-23. ✓ `Press "Tab" (layout.spec.ts:100)` (7ms)
-24. ✓ `Press "Tab" (layout.spec.ts:100)` (6ms)
-25. ✓ `Press "Tab" (layout.spec.ts:100)` (8ms)
+1. ✓ `Navigate (fixtures.ts:55)` (386ms)
+2. ✓ `Press "Tab" (layout.spec.ts:100)` (14ms)
+3. ✓ `Press "Tab" (layout.spec.ts:100)` (21ms)
+4. ✓ `Press "Tab" (layout.spec.ts:100)` (13ms)
+5. ✓ `Press "Tab" (layout.spec.ts:100)` (20ms)
+6. ✓ `Press "Tab" (layout.spec.ts:100)` (9ms)
+7. ✓ `Press "Tab" (layout.spec.ts:100)` (23ms)
+8. ✓ `Press "Tab" (layout.spec.ts:100)` (29ms)
+9. ✓ `Press "Tab" (layout.spec.ts:100)` (10ms)
+10. ✓ `Press "Tab" (layout.spec.ts:100)` (14ms)
+11. ✓ `Press "Tab" (layout.spec.ts:100)` (11ms)
+12. ✓ `Press "Tab" (layout.spec.ts:100)` (13ms)
+13. ✓ **Assert** `Add to cart should show a visible focus indicator (layout.spec.ts:107)` (0ms)
+14. ✓ `Press "Enter" (layout.spec.ts:116)` (18ms)
+15. ✓ **Assert** `Expect "poll toBe" (layout.spec.ts:118)` (140ms)
+16. ✓ `Press "Escape" (layout.spec.ts:121)` (10ms)
+17. ✓ `Navigate (fixtures.ts:55)` (444ms)
+18. ✓ `Press "Tab" (layout.spec.ts:100)` (30ms)
+19. ✓ `Press "Tab" (layout.spec.ts:100)` (22ms)
+20. ✓ `Press "Tab" (layout.spec.ts:100)` (17ms)
+21. ✓ `Press "Tab" (layout.spec.ts:100)` (21ms)
+22. ✓ `Press "Tab" (layout.spec.ts:100)` (22ms)
+23. ✓ `Press "Tab" (layout.spec.ts:100)` (33ms)
+24. ✓ `Press "Tab" (layout.spec.ts:100)` (30ms)
+25. ✓ `Press "Tab" (layout.spec.ts:100)` (22ms)
 26. ✓ **Assert** `cart icon should show a visible focus indicator (layout.spec.ts:107)` (0ms)
-27. ✓ `Press "Enter" (layout.spec.ts:124)` (22ms)
-28. ✓ **Assert** `Expect "toPass" (layout.spec.ts:130)` (50ms)
-29. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:131)` (31ms)
+27. ✓ `Press "Enter" (layout.spec.ts:124)` (17ms)
+28. ✓ **Assert** `Expect "toPass" (layout.spec.ts:130)` (54ms)
+29. ✓ **Assert** `Expect "toBeVisible" (layout.spec.ts:131)` (41ms)
 
 </details>
 
@@ -411,7 +411,7 @@ Source code for every scenario is linked by file and line.
 | Tags | `@ui` `@ai` `@P2` |
 | Script | `tests/ui/ai-visual.spec.ts:13` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ❌ Failed (1.7s) · UI (mobile): ❌ Failed (2.4s) |
+| Result | UI (desktop): ❌ Failed (2.6s) · UI (mobile): ❌ Failed (3.6s) |
 
 **Test steps**
 1. Claude reviews a screenshot for layout bugs, broken images, overlapping text and placeholder copy.
@@ -421,14 +421,14 @@ Source code for every scenario is linked by file and line.
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (591ms)
+1. ✓ `Navigate (fixtures.ts:55)` (998ms)
 
 </details>
 
-**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AM9MWzGGwYomNNmbh"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9C3212826VFVCwzPvy"}
+**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vYc6fsZwC3Ke3UVK2"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2xbT49W5zai3fTEr7y"}
 
 ```
-BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AM9MWzGGwYomNNmbh"}
+BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vYc6fsZwC3Ke3UVK2"}
 ```
 
 <img src="evidence/ui-ai-01-ui.png" alt="UI-AI-01 screenshot" width="420">
@@ -446,7 +446,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@ui` `@ai` `@P2` |
 | Script | `tests/ui/ai-visual.spec.ts:25` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ❌ Failed (1.9s) · UI (mobile): ❌ Failed (2.2s) |
+| Result | UI (desktop): ❌ Failed (2.4s) · UI (mobile): ❌ Failed (3.7s) |
 
 **Test steps**
 1. Claude checks the product name, price, a matching photo and a visible Add to cart button.
@@ -456,14 +456,14 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (661ms)
+1. ✓ `Navigate (fixtures.ts:55)` (845ms)
 
 </details>
 
-**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AM1g3Nadf4451jpTS"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9C2cwQ7mgh8LFTGhpr"}
+**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vXuvf4dvgLYfv8cBC"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2xbcjGzsvu5yx93vgV"}
 
 ```
-BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AM1g3Nadf4451jpTS"}
+BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vXuvf4dvgLYfv8cBC"}
 ```
 
 <img src="evidence/ui-ai-02-ui.png" alt="UI-AI-02 screenshot" width="420">
@@ -481,7 +481,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@ui` `@ai` `@P2` |
 | Script | `tests/ui/ai-visual.spec.ts:37` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ❌ Failed (2.2s) · UI (mobile): ❌ Failed (2.7s) |
+| Result | UI (desktop): ❌ Failed (2.9s) · UI (mobile): ❌ Failed (3.8s) |
 
 **Test steps**
 1. Claude checks the cart shows the line item, price, quantity control, subtotal and checkout button.
@@ -491,15 +491,15 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (661ms)
-2. ✓ `Navigate (fixtures.ts:55)` (279ms)
+1. ✓ `Navigate (fixtures.ts:55)` (720ms)
+2. ✓ `Navigate (fixtures.ts:55)` (487ms)
 
 </details>
 
-**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AnmyC1gkVPC6ft8TW"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9CZcG3E6Sr4rYghifA"}
+**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2wA2pFtJx63i548oC6"}<br>*UI (mobile):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2yMUCzqi5EbnVhaJXx"}
 
 ```
-BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AnmyC1gkVPC6ft8TW"}
+BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2wA2pFtJx63i548oC6"}
 ```
 
 <img src="evidence/ui-ai-03-ui.png" alt="UI-AI-03 screenshot" width="420">
@@ -517,7 +517,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@ui` `@ai` `@P3` |
 | Script | `tests/ui/ai-visual.spec.ts:50` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | UI (desktop): ❌ Failed (0.1s) · UI (mobile): ⏭️ Skipped (0.0s) |
+| Result | UI (desktop): ❌ Failed (0.2s) · UI (mobile): ⏭️ Skipped (0.0s) |
 
 **Test steps**
 1. Claude reviews up to 10 product descriptions for spelling mistakes, placeholder text and title mismatches.
@@ -525,10 +525,10 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 **Expected result**
 - Claude reviews up to 10 product descriptions for spelling mistakes, placeholder text and title mismatches.
 
-**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AWerUXNw9qG6LizdJ"}<br>*UI (mobile):* Not executed: Content check runs once, on desktop
+**Actual result:** ❌ *UI (desktop):* Failed: BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vmxmnfLdLzzyMdg4J"}<br>*UI (mobile):* Not executed: Content check runs once, on desktop
 
 ```
-BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chi9AWerUXNw9qG6LizdJ"}
+BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Chk2vmxmnfLdLzzyMdg4J"}
 ```
 
 
@@ -546,7 +546,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` `@regression` |
 | Script | `tests/functional/shopping.spec.ts:14` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (1.3s) |
+| Result | Functional: ✅ Passed (1.4s) |
 
 **Test steps**
 1. Open an in-stock product.
@@ -556,8 +556,8 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (539ms)
-2. ✓ **Assert** `Expect "toHaveText" (shopping.spec.ts:20)` (19ms)
+1. ✓ `Navigate (fixtures.ts:55)` (719ms)
+2. ✓ **Assert** `Expect "toHaveText" (shopping.spec.ts:20)` (16ms)
 3. ✓ **Assert** `Expect "toContain" (shopping.spec.ts:22)` (0ms)
 
 </details>
@@ -579,7 +579,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` `@regression` |
 | Script | `tests/functional/shopping.spec.ts:25` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.8s) |
+| Result | Functional: 🚧 Blocked (10.5s) |
 
 **Test steps**
 1. Click Add to cart.
@@ -589,8 +589,8 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (466ms)
-2. ✓ `Click (ProductPage.ts:57)` (101ms)
+1. ✓ `Navigate (fixtures.ts:55)` (431ms)
+2. ✓ `Click (ProductPage.ts:57)` (83ms)
 
 </details>
 
@@ -611,7 +611,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P2` |
 | Script | `tests/functional/shopping.spec.ts:38` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ⏭️ Skipped (1.1s) |
+| Result | Functional: ⏭️ Skipped (0.9s) |
 
 **Test steps**
 1. Set quantity to 3 on the product page and add to cart.
@@ -621,7 +621,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (459ms)
+1. ✓ `Navigate (fixtures.ts:55)` (388ms)
 
 </details>
 
@@ -642,7 +642,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P1` |
 | Script | `tests/functional/shopping.spec.ts:51` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (1.0s) |
+| Result | Functional: ✅ Passed (0.9s) |
 
 **Test steps**
 1. Open a product with no stock.
@@ -652,9 +652,9 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (364ms)
-2. ✓ **Assert** `Expect "toBeDisabled" (shopping.spec.ts:59)` (15ms)
-3. ✓ **Assert** `Expect "toContainText" (shopping.spec.ts:60)` (13ms)
+1. ✓ `Navigate (fixtures.ts:55)` (443ms)
+2. ✓ **Assert** `Expect "toBeDisabled" (shopping.spec.ts:59)` (17ms)
+3. ✓ **Assert** `Expect "toContainText" (shopping.spec.ts:60)` (14ms)
 
 </details>
 
@@ -675,7 +675,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P2` |
 | Script | `tests/functional/shopping.spec.ts:63` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (1.3s) |
+| Result | Functional: ✅ Passed (1.0s) |
 
 **Test steps**
 1. On a multi-variant product, pick another option.
@@ -685,9 +685,9 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (347ms)
-2. ✓ `Click (shopping.spec.ts:77)` (109ms)
-3. ✓ **Assert** `Expect "toHaveURL" (shopping.spec.ts:79)` (35ms)
+1. ✓ `Navigate (fixtures.ts:55)` (405ms)
+2. ✓ `Click (shopping.spec.ts:77)` (71ms)
+3. ✓ **Assert** `Expect "toHaveURL" (shopping.spec.ts:79)` (17ms)
 
 </details>
 
@@ -708,7 +708,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` `@regression` |
 | Script | `tests/functional/shopping.spec.ts:90` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.8s) |
+| Result | Functional: 🚧 Blocked (10.2s) |
 
 **Test steps**
 1. With 1 item in the cart, /cart must list 1 line item, a subtotal and an enabled Checkout button.
@@ -733,7 +733,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` |
 | Script | `tests/functional/shopping.spec.ts:100` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.8s) |
+| Result | Functional: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. Set the line quantity to 2.
@@ -758,7 +758,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P1` |
 | Script | `tests/functional/shopping.spec.ts:114` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.4s) |
+| Result | Functional: 🚧 Blocked (10.2s) |
 
 **Test steps**
 1. Click Remove on the line item.
@@ -783,7 +783,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` `@regression` |
 | Script | `tests/functional/shopping.spec.ts:124` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.8s) |
+| Result | Functional: 🚧 Blocked (10.5s) |
 
 **Test steps**
 1. Click Checkout.
@@ -809,7 +809,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P1` `@regression` |
 | Script | `tests/functional/shopping.spec.ts:135` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (32.0s) |
+| Result | Functional: 🚧 Blocked (31.5s) |
 
 **Test steps**
 1. Open search from the header, type a product name, press Enter.
@@ -819,10 +819,10 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (4)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (431ms)
-2. ✓ `Click (BasePage.ts:52)` (74ms)
-3. ✓ `Fill "The Collection Snowboard: Liquid" (shopping.spec.ts:142)` (58ms)
-4. ✓ `Press "Enter" (shopping.spec.ts:143)` (103ms)
+1. ✓ `Navigate (fixtures.ts:55)` (283ms)
+2. ✓ `Click (BasePage.ts:52)` (54ms)
+3. ✓ `Fill "The Collection Snowboard: Liquid" (shopping.spec.ts:142)` (43ms)
+4. ✓ `Press "Enter" (shopping.spec.ts:143)` (151ms)
 
 </details>
 
@@ -853,9 +853,9 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (877ms)
-2. ✓ **Assert** `Expect "toHaveCount" (shopping.spec.ts:155)` (48ms)
-3. ✓ **Assert** `Expect "toBeVisible" (shopping.spec.ts:156)` (18ms)
+1. ✓ `Navigate (fixtures.ts:55)` (1093ms)
+2. ✓ **Assert** `Expect "toHaveCount" (shopping.spec.ts:155)` (35ms)
+3. ✓ **Assert** `Expect "toBeVisible" (shopping.spec.ts:156)` (16ms)
 
 </details>
 
@@ -876,7 +876,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P2` |
 | Script | `tests/functional/shopping.spec.ts:159` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (0.9s) |
+| Result | Functional: ✅ Passed (0.8s) |
 
 **Test steps**
 1. Open /collections/all?sort_by=price-ascending.
@@ -886,8 +886,8 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (546ms)
-2. ✓ **Assert** `Expect "toBeGreaterThan" (shopping.spec.ts:169)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (491ms)
+2. ✓ **Assert** `Expect "toBeGreaterThan" (shopping.spec.ts:169)` (1ms)
 3. ✓ **Assert** `Expect "toEqual" (shopping.spec.ts:170)` (1ms)
 
 </details>
@@ -909,7 +909,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@P3` |
 | Script | `tests/functional/shopping.spec.ts:173` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (0.9s) |
+| Result | Functional: ✅ Passed (0.7s) |
 
 **Test steps**
 1. Each product in the catalogue must appear as a link on /collections/all (first page, up to 24).
@@ -919,7 +919,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (500ms)
+1. ✓ `Navigate (fixtures.ts:55)` (431ms)
 2. ✓ **Assert** `Not listed on /collections/all:  (shopping.spec.ts:183)` (0ms)
 
 </details>
@@ -941,7 +941,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P3` |
 | Script | `tests/functional/shopping.spec.ts:186` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (4.3s) |
+| Result | Functional: ✅ Passed (4.0s) |
 
 **Test steps**
 1. Open /pages/contact and submit the form empty.
@@ -952,12 +952,12 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (431ms)
-2. ✓ **Assert** `Expect "toBeVisible" (shopping.spec.ts:193)` (29ms)
-3. ✓ **Assert** `Expect "toHaveAttribute" (shopping.spec.ts:194)` (13ms)
-4. ✓ `Click (shopping.spec.ts:195)` (56ms)
-5. ✓ **Assert** `Expect "not toHaveURL" (shopping.spec.ts:199)` (18ms)
-6. ✓ **Assert** `Expect "toHaveCount" (shopping.spec.ts:200)` (21ms)
+1. ✓ `Navigate (fixtures.ts:55)` (364ms)
+2. ✓ **Assert** `Expect "toBeVisible" (shopping.spec.ts:193)` (26ms)
+3. ✓ **Assert** `Expect "toHaveAttribute" (shopping.spec.ts:194)` (9ms)
+4. ✓ `Click (shopping.spec.ts:195)` (40ms)
+5. ✓ **Assert** `Expect "not toHaveURL" (shopping.spec.ts:199)` (16ms)
+6. ✓ **Assert** `Expect "toHaveCount" (shopping.spec.ts:200)` (15ms)
 
 </details>
 
@@ -978,7 +978,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:13` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ⏭️ Skipped (2.1s) |
+| Result | Functional: ⏭️ Skipped (1.7s) |
 
 **Test steps**
 1. Set the product page quantity to 0, then -1, and try to add to cart.
@@ -988,7 +988,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (995ms)
+1. ✓ `Navigate (fixtures.ts:55)` (771ms)
 
 </details>
 
@@ -1009,7 +1009,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P3` |
 | Script | `tests/functional/edge-cases.spec.ts:32` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ⏭️ Skipped (2.1s) |
+| Result | Functional: ⏭️ Skipped (1.6s) |
 
 **Test steps**
 1. Force the quantity field to "abc" and add to cart.
@@ -1019,7 +1019,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (1056ms)
+1. ✓ `Navigate (fixtures.ts:55)` (754ms)
 
 </details>
 
@@ -1040,7 +1040,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:50` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ⏭️ Skipped (1.8s) |
+| Result | Functional: ⏭️ Skipped (1.4s) |
 
 **Test steps**
 1. Set quantity to 99999 and add to cart.
@@ -1051,7 +1051,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (806ms)
+1. ✓ `Navigate (fixtures.ts:55)` (599ms)
 
 </details>
 
@@ -1072,7 +1072,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P1` `@regression` |
 | Script | `tests/functional/edge-cases.spec.ts:75` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (4.9s) |
+| Result | Functional: ✅ Passed (4.2s) |
 
 **Test steps**
 1. Add the same variant twice from the product page.
@@ -1082,15 +1082,15 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (9)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (718ms)
-2. ✓ `Click (ProductPage.ts:57)` (93ms)
-3. ✓ `Navigate (fixtures.ts:55)` (526ms)
-4. ✓ `Click (ProductPage.ts:57)` (68ms)
+1. ✓ `Navigate (fixtures.ts:55)` (605ms)
+2. ✓ `Click (ProductPage.ts:57)` (85ms)
+3. ✓ `Navigate (fixtures.ts:55)` (440ms)
+4. ✓ `Click (ProductPage.ts:57)` (64ms)
 5. ✓ **Assert** `Expect "toHaveLength" (edge-cases.spec.ts:85)` (1ms)
 6. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:86)` (0ms)
-7. ✓ `Navigate (fixtures.ts:55)` (278ms)
-8. ✓ **Assert** `Expect "toHaveCount" (edge-cases.spec.ts:88)` (24ms)
-9. ✓ **Assert** `Expect "toHaveValue" (edge-cases.spec.ts:89)` (20ms)
+7. ✓ `Navigate (fixtures.ts:55)` (236ms)
+8. ✓ **Assert** `Expect "toHaveCount" (edge-cases.spec.ts:88)` (20ms)
+9. ✓ **Assert** `Expect "toHaveValue" (edge-cases.spec.ts:89)` (34ms)
 
 </details>
 
@@ -1111,7 +1111,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P1` |
 | Script | `tests/functional/edge-cases.spec.ts:92` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (3.2s) |
+| Result | Functional: ✅ Passed (2.7s) |
 
 **Test steps**
 1. Add two different products.
@@ -1121,11 +1121,11 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (5)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (967ms)
-2. ✓ `Navigate (fixtures.ts:55)` (482ms)
-3. ✓ **Assert** `Expect "toHaveCount" (edge-cases.spec.ts:101)` (20ms)
-4. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:103)` (1ms)
-5. ✓ **Assert** `Expect "toContain" (edge-cases.spec.ts:105)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (617ms)
+2. ✓ `Navigate (fixtures.ts:55)` (375ms)
+3. ✓ **Assert** `Expect "toHaveCount" (edge-cases.spec.ts:101)` (17ms)
+4. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:103)` (0ms)
+5. ✓ **Assert** `Expect "toContain" (edge-cases.spec.ts:105)` (1ms)
 
 </details>
 
@@ -1146,7 +1146,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P1` |
 | Script | `tests/functional/edge-cases.spec.ts:108` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.7s) |
+| Result | Functional: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. Add an item, reload the page, then open the cart in a new tab of the same browser session.
@@ -1156,7 +1156,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (547ms)
+1. ✓ `Navigate (fixtures.ts:55)` (450ms)
 
 </details>
 
@@ -1177,7 +1177,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:123` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (13.7s) |
+| Result | Functional: 🚧 Blocked (13.4s) |
 
 **Test steps**
 1. Double-click Add to cart quickly.
@@ -1187,7 +1187,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (568ms)
+1. ✓ `Navigate (fixtures.ts:55)` (425ms)
 2. ✓ `Double click (edge-cases.spec.ts:129)` (74ms)
 
 </details>
@@ -1209,7 +1209,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P3` |
 | Script | `tests/functional/edge-cases.spec.ts:134` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.4s) |
+| Result | Functional: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. With an item in the cart, open /discount/NOT-A-REAL-CODE.
@@ -1219,7 +1219,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (1)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (554ms)
+1. ✓ `Navigate (fixtures.ts:55)` (408ms)
 
 </details>
 
@@ -1240,7 +1240,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:147` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.9s) |
+| Result | Functional: 🚧 Blocked (10.6s) |
 
 **Test steps**
 1. For a variant with a compare-at price, the product page must show both the sale price and the struck-through original price, and the cart must charge the sale price.
@@ -1250,10 +1250,10 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (4)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (467ms)
-2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:157)` (18ms)
-3. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:158)` (13ms)
-4. ✓ `Click (ProductPage.ts:57)` (87ms)
+1. ✓ `Navigate (fixtures.ts:55)` (408ms)
+2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:157)` (19ms)
+3. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:158)` (14ms)
+4. ✓ `Click (ProductPage.ts:57)` (75ms)
 
 </details>
 
@@ -1274,7 +1274,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@security` `@P1` |
 | Script | `tests/functional/edge-cases.spec.ts:165` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (2.1s) |
+| Result | Functional: ✅ Passed (2.0s) |
 
 **Test steps**
 1. Search for a script/HTML payload.
@@ -1284,7 +1284,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (5)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (605ms)
+1. ✓ `Navigate (fixtures.ts:55)` (572ms)
 2. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:173)` (0ms)
 3. ✓ **Assert** `Expect "toBeUndefined" (edge-cases.spec.ts:175)` (0ms)
 4. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:176)` (0ms)
@@ -1309,7 +1309,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P3` |
 | Script | `tests/functional/edge-cases.spec.ts:180` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (0.8s) |
+| Result | Functional: ✅ Passed (0.7s) |
 
 **Test steps**
 1. Search for a 1,000-character string.
@@ -1319,9 +1319,9 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (534ms)
+1. ✓ `Navigate (fixtures.ts:55)` (449ms)
 2. ✓ **Assert** `Expect "toBeLessThan" (edge-cases.spec.ts:185)` (0ms)
-3. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:186)` (28ms)
+3. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:186)` (26ms)
 
 </details>
 
@@ -1342,7 +1342,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:189` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (1.0s) |
+| Result | Functional: ✅ Passed (0.9s) |
 
 **Test steps**
 1. Search for a product name in UPPER CASE with leading and trailing spaces.
@@ -1352,8 +1352,8 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (570ms)
-2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:195)` (31ms)
+1. ✓ `Navigate (fixtures.ts:55)` (602ms)
+2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:195)` (27ms)
 
 </details>
 
@@ -1374,7 +1374,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P2` |
 | Script | `tests/functional/edge-cases.spec.ts:200` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: 🚧 Blocked (10.5s) |
+| Result | Functional: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. Open /products/<handle>?variant=123 (not a real variant).
@@ -1384,10 +1384,10 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (4)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (557ms)
-2. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:206)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (478ms)
+2. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:206)` (1ms)
 3. ✓ **Assert** `Expect "toHaveText" (edge-cases.spec.ts:207)` (21ms)
-4. ✓ `Click (ProductPage.ts:57)` (67ms)
+4. ✓ `Click (ProductPage.ts:57)` (71ms)
 
 </details>
 
@@ -1408,7 +1408,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@functional` `@edge` `@P3` |
 | Script | `tests/functional/edge-cases.spec.ts:212` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Functional: ✅ Passed (0.9s) |
+| Result | Functional: ✅ Passed (0.8s) |
 
 **Test steps**
 1. Open /collections/this-collection-does-not-exist.
@@ -1418,8 +1418,8 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (518ms)
-2. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:217)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (453ms)
+2. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:217)` (1ms)
 
 </details>
 
@@ -1442,7 +1442,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@non-functional` `@performance` `@P2` |
 | Script | `tests/non-functional/performance.spec.ts:42` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (2.6s) |
+| Result | Non-functional: ✅ Passed (2.3s) |
 
 **Test steps**
 1. Measure TTFB (<1500ms), DOMContentLoaded (<4000ms), load (<8000ms), LCP (<4000ms) and transfer size (<4000KB).
@@ -1452,16 +1452,16 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (710ms)
-2. ✓ **Assert** `ttfbMs 60 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
-3. ✓ **Assert** `domContentLoadedMs 199 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-4. ✓ **Assert** `loadMs 695 exceeds budget 8000 (performance.spec.ts:53)` (0ms)
-5. ✓ **Assert** `lcpMs 236 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-6. ✓ **Assert** `pageWeightKb 1157 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (425ms)
+2. ✓ **Assert** `ttfbMs 95 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
+3. ✓ **Assert** `domContentLoadedMs 259 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+4. ✓ **Assert** `loadMs 409 exceeds budget 8000 (performance.spec.ts:53)` (0ms)
+5. ✓ **Assert** `lcpMs 296 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+6. ✓ **Assert** `pageWeightKb 1079 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
 
 </details>
 
-**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=60, domContentLoadedMs=199, loadMs=695, lcpMs=236, pageWeightKb=1157.
+**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=95, domContentLoadedMs=259, loadMs=409, lcpMs=296, pageWeightKb=1079.
 
 <img src="evidence/nf-01-non-functional.png" alt="NF-01 screenshot" width="420">
 
@@ -1478,7 +1478,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@non-functional` `@performance` `@P2` |
 | Script | `tests/non-functional/performance.spec.ts:42` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (2.2s) |
+| Result | Non-functional: ✅ Passed (2.3s) |
 
 **Test steps**
 1. Measure TTFB (<1500ms), DOMContentLoaded (<4000ms), load (<8000ms), LCP (<4000ms) and transfer size (<4000KB).
@@ -1488,16 +1488,16 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (392ms)
-2. ✓ **Assert** `ttfbMs 11 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
-3. ✓ **Assert** `domContentLoadedMs 222 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-4. ✓ **Assert** `loadMs 356 exceeds budget 8000 (performance.spec.ts:53)` (0ms)
-5. ✓ **Assert** `lcpMs 192 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-6. ✓ **Assert** `pageWeightKb 1149 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (418ms)
+2. ✓ **Assert** `ttfbMs 15 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
+3. ✓ **Assert** `domContentLoadedMs 316 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+4. ✓ **Assert** `loadMs 392 exceeds budget 8000 (performance.spec.ts:53)` (0ms)
+5. ✓ **Assert** `lcpMs 232 exceeds budget 4000 (performance.spec.ts:53)` (1ms)
+6. ✓ **Assert** `pageWeightKb 1067 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
 
 </details>
 
-**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=11, domContentLoadedMs=222, loadMs=356, lcpMs=192, pageWeightKb=1149.
+**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=15, domContentLoadedMs=316, loadMs=392, lcpMs=232, pageWeightKb=1067.
 
 <img src="evidence/nf-02-non-functional.png" alt="NF-02 screenshot" width="420">
 
@@ -1514,7 +1514,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@non-functional` `@performance` `@P2` |
 | Script | `tests/non-functional/performance.spec.ts:42` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (2.3s) |
+| Result | Non-functional: ✅ Passed (2.8s) |
 
 **Test steps**
 1. Measure TTFB (<1500ms), DOMContentLoaded (<4000ms), load (<8000ms), LCP (<4000ms) and transfer size (<4000KB).
@@ -1524,16 +1524,16 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (6)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (397ms)
-2. ✓ **Assert** `ttfbMs 13 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
-3. ✓ **Assert** `domContentLoadedMs 296 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-4. ✓ **Assert** `loadMs 370 exceeds budget 8000 (performance.spec.ts:53)` (0ms)
-5. ✓ **Assert** `lcpMs 276 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
-6. ✓ **Assert** `pageWeightKb 1213 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (511ms)
+2. ✓ **Assert** `ttfbMs 15 exceeds budget 1500 (performance.spec.ts:53)` (0ms)
+3. ✓ **Assert** `domContentLoadedMs 314 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+4. ✓ **Assert** `loadMs 484 exceeds budget 8000 (performance.spec.ts:53)` (2ms)
+5. ✓ **Assert** `lcpMs 260 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
+6. ✓ **Assert** `pageWeightKb 1144 exceeds budget 4000 (performance.spec.ts:53)` (0ms)
 
 </details>
 
-**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=13, domContentLoadedMs=296, loadMs=370, lcpMs=276, pageWeightKb=1213.
+**Actual result:** ✅ As expected. 5/5 assertions passed. Measured: ttfbMs=15, domContentLoadedMs=314, loadMs=484, lcpMs=260, pageWeightKb=1144.
 
 <img src="evidence/nf-03-non-functional.png" alt="NF-03 screenshot" width="420">
 
@@ -1550,7 +1550,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@non-functional` `@P2` `@regression` |
 | Script | `tests/non-functional/performance.spec.ts:58` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (1.4s) |
+| Result | Non-functional: ✅ Passed (1.7s) |
 
 **Test steps**
 1. Visit home, collection, product and cart pages.
@@ -1562,10 +1562,10 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (5)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (374ms)
-2. ✓ `Navigate (fixtures.ts:55)` (248ms)
-3. ✓ `Navigate (fixtures.ts:55)` (281ms)
-4. ✓ `Navigate (fixtures.ts:55)` (179ms)
+1. ✓ `Navigate (fixtures.ts:55)` (421ms)
+2. ✓ `Navigate (fixtures.ts:55)` (307ms)
+3. ✓ `Navigate (fixtures.ts:55)` (311ms)
+4. ✓ `Navigate (fixtures.ts:55)` (241ms)
 5. ✓ **Assert** `Expect "toEqual" (performance.spec.ts:68)` (0ms)
 
 </details>
@@ -1587,7 +1587,7 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 | Tags | `@non-functional` `@a11y` `@P2` |
 | Script | `tests/non-functional/accessibility-seo.spec.ts:11` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ❌ Failed (4.5s) |
+| Result | Non-functional: ❌ Failed (5.4s) |
 
 **Test steps**
 1. Run axe-core (WCAG 2.0/2.1 A + AA rules) on home, collection, product and cart pages.
@@ -1599,21 +1599,21 @@ BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","me
 
 <details><summary>Steps executed in this run (16)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (460ms)
+1. ✓ `Navigate (fixtures.ts:55)` (551ms)
 2. ✓ `Create page (index.mjs:315)` (46ms)
-3. ✓ `Close page (index.mjs:336)` (22ms)
-4. ✗ **Assert** `/ (accessibility-seo.spec.ts:28)` (2ms)
-5. ✓ `Navigate (fixtures.ts:55)` (261ms)
-6. ✓ `Create page (index.mjs:315)` (36ms)
-7. ✓ `Close page (index.mjs:336)` (23ms)
+3. ✓ `Close page (index.mjs:336)` (108ms)
+4. ✗ **Assert** `/ (accessibility-seo.spec.ts:28)` (4ms)
+5. ✓ `Navigate (fixtures.ts:55)` (325ms)
+6. ✓ `Create page (index.mjs:315)` (39ms)
+7. ✓ `Close page (index.mjs:336)` (28ms)
 8. ✗ **Assert** `/collections/all (accessibility-seo.spec.ts:28)` (0ms)
-9. ✓ `Navigate (fixtures.ts:55)` (275ms)
-10. ✓ `Create page (index.mjs:315)` (41ms)
-11. ✓ `Close page (index.mjs:336)` (23ms)
+9. ✓ `Navigate (fixtures.ts:55)` (362ms)
+10. ✓ `Create page (index.mjs:315)` (30ms)
+11. ✓ `Close page (index.mjs:336)` (26ms)
 12. ✗ **Assert** `/products/the-collection-snowboard-liquid (accessibility-seo.spec.ts:28)` (1ms)
-13. ✓ `Navigate (fixtures.ts:55)` (174ms)
-14. ✓ `Create page (index.mjs:315)` (63ms)
-15. ✓ `Close page (index.mjs:336)` (20ms)
+13. ✓ `Navigate (fixtures.ts:55)` (209ms)
+14. ✓ `Create page (index.mjs:315)` (32ms)
+15. ✓ `Close page (index.mjs:336)` (25ms)
 16. ✓ **Assert** `/cart (accessibility-seo.spec.ts:28)` (0ms)
 
 </details>
@@ -1646,7 +1646,7 @@ expect(received).toEqual(expected) // deep equality
 | Tags | `@non-functional` `@a11y` `@P3` |
 | Script | `tests/non-functional/accessibility-seo.spec.ts:33` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (3.2s) |
+| Result | Non-functional: ✅ Passed (2.8s) |
 
 **Test steps**
 1. Every <img> on key pages must have an alt attribute (empty alt allowed for decorative images).
@@ -1656,14 +1656,14 @@ expect(received).toEqual(expected) // deep equality
 
 <details><summary>Steps executed in this run (8)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (670ms)
-2. ✓ **Assert** `/: images without alt (accessibility-seo.spec.ts:40)` (0ms)
-3. ✓ `Navigate (fixtures.ts:55)` (637ms)
+1. ✓ `Navigate (fixtures.ts:55)` (797ms)
+2. ✓ **Assert** `/: images without alt (accessibility-seo.spec.ts:40)` (1ms)
+3. ✓ `Navigate (fixtures.ts:55)` (452ms)
 4. ✓ **Assert** `/collections/all: images without alt (accessibility-seo.spec.ts:40)` (0ms)
-5. ✓ `Navigate (fixtures.ts:55)` (541ms)
+5. ✓ `Navigate (fixtures.ts:55)` (465ms)
 6. ✓ **Assert** `/products/the-collection-snowboard-liquid: images without alt (accessibility-seo.spec.ts:40)` (0ms)
-7. ✓ `Navigate (fixtures.ts:55)` (427ms)
-8. ✓ **Assert** `/cart: images without alt (accessibility-seo.spec.ts:40)` (1ms)
+7. ✓ `Navigate (fixtures.ts:55)` (330ms)
+8. ✓ **Assert** `/cart: images without alt (accessibility-seo.spec.ts:40)` (0ms)
 
 </details>
 
@@ -1684,7 +1684,7 @@ expect(received).toEqual(expected) // deep equality
 | Tags | `@non-functional` `@seo` `@P3` |
 | Script | `tests/non-functional/accessibility-seo.spec.ts:46` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ❌ Failed (51.8s) |
+| Result | Non-functional: ❌ Failed (52.0s) |
 
 **Test steps**
 1. Home, collection and product pages need a <title>, meta description (20+ chars), canonical URL and og:image.
@@ -1694,21 +1694,21 @@ expect(received).toEqual(expected) // deep equality
 
 <details><summary>Steps executed in this run (15)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (391ms)
-2. ✓ **Assert** `/: title (accessibility-seo.spec.ts:52)` (26ms)
+1. ✓ `Navigate (fixtures.ts:55)` (429ms)
+2. ✓ **Assert** `/: title (accessibility-seo.spec.ts:52)` (25ms)
 3. ✗ **Assert** `/: meta description (accessibility-seo.spec.ts:53)` (10009ms)
 4. ✓ **Assert** `/: canonical (accessibility-seo.spec.ts:54)` (8ms)
-5. ✗ **Assert** `/: og:image (accessibility-seo.spec.ts:55)` (10005ms)
-6. ✓ `Navigate (fixtures.ts:55)` (283ms)
-7. ✓ **Assert** `/collections/all: title (accessibility-seo.spec.ts:52)` (31ms)
-8. ✗ **Assert** `/collections/all: meta description (accessibility-seo.spec.ts:53)` (10009ms)
-9. ✓ **Assert** `/collections/all: canonical (accessibility-seo.spec.ts:54)` (9ms)
-10. ✗ **Assert** `/collections/all: og:image (accessibility-seo.spec.ts:55)` (10008ms)
-11. ✓ `Navigate (fixtures.ts:55)` (283ms)
-12. ✓ **Assert** `/products/the-collection-snowboard-liquid: title (accessibility-seo.spec.ts:52)` (37ms)
-13. ✗ **Assert** `/products/the-collection-snowboard-liquid: meta description (accessibility-seo.spec.ts:53)` (10014ms)
-14. ✓ **Assert** `/products/the-collection-snowboard-liquid: canonical (accessibility-seo.spec.ts:54)` (7ms)
-15. ✓ **Assert** `/products/the-collection-snowboard-liquid: og:image (accessibility-seo.spec.ts:55)` (7ms)
+5. ✗ **Assert** `/: og:image (accessibility-seo.spec.ts:55)` (10006ms)
+6. ✓ `Navigate (fixtures.ts:55)` (333ms)
+7. ✓ **Assert** `/collections/all: title (accessibility-seo.spec.ts:52)` (28ms)
+8. ✗ **Assert** `/collections/all: meta description (accessibility-seo.spec.ts:53)` (10018ms)
+9. ✓ **Assert** `/collections/all: canonical (accessibility-seo.spec.ts:54)` (11ms)
+10. ✗ **Assert** `/collections/all: og:image (accessibility-seo.spec.ts:55)` (10007ms)
+11. ✓ `Navigate (fixtures.ts:55)` (318ms)
+12. ✓ **Assert** `/products/the-collection-snowboard-liquid: title (accessibility-seo.spec.ts:52)` (57ms)
+13. ✗ **Assert** `/products/the-collection-snowboard-liquid: meta description (accessibility-seo.spec.ts:53)` (10012ms)
+14. ✓ **Assert** `/products/the-collection-snowboard-liquid: canonical (accessibility-seo.spec.ts:54)` (8ms)
+15. ✓ **Assert** `/products/the-collection-snowboard-liquid: og:image (accessibility-seo.spec.ts:55)` (8ms)
 
 </details>
 
@@ -1750,7 +1750,7 @@ Call log:
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (439ms)
+1. ✓ `Navigate (fixtures.ts:55)` (485ms)
 2. ✓ **Assert** `No Product JSON-LD (accessibility-seo.spec.ts:67)` (0ms)
 3. ✓ **Assert** `Expect "toMatch" (accessibility-seo.spec.ts:68)` (0ms)
 
@@ -1773,7 +1773,7 @@ Call log:
 | Tags | `@non-functional` `@edge` `@security` `@P1` |
 | Script | `tests/non-functional/accessibility-seo.spec.ts:73` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (0.7s) |
+| Result | Non-functional: ✅ Passed (0.8s) |
 
 **Test steps**
 1. Requesting the store over http:// must end on an https:// URL.
@@ -1783,8 +1783,8 @@ Call log:
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (374ms)
-2. ✓ **Assert** `Expect "toMatch" (accessibility-seo.spec.ts:78)` (0ms)
+1. ✓ `Navigate (fixtures.ts:55)` (466ms)
+2. ✓ **Assert** `Expect "toMatch" (accessibility-seo.spec.ts:78)` (1ms)
 
 </details>
 
@@ -1815,7 +1815,7 @@ Call log:
 
 <details><summary>Steps executed in this run (4)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (372ms)
+1. ✓ `Navigate (fixtures.ts:55)` (404ms)
 2. ✓ **Assert** `Strict-Transport-Security (accessibility-seo.spec.ts:88)` (0ms)
 3. ✓ **Assert** `X-Content-Type-Options (accessibility-seo.spec.ts:89)` (0ms)
 4. ✓ **Assert** `CSP frame-ancestors or X-Frame-Options (accessibility-seo.spec.ts:91)` (0ms)
@@ -1839,7 +1839,7 @@ Call log:
 | Tags | `@non-functional` `@security` `@P2` |
 | Script | `tests/non-functional/accessibility-seo.spec.ts:94` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (1.1s) |
+| Result | Non-functional: ✅ Passed (1.3s) |
 
 **Test steps**
 1. Preference cookies (e.g.
@@ -1850,7 +1850,7 @@ Call log:
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (322ms)
+1. ✓ `Navigate (fixtures.ts:55)` (412ms)
 2. ✓ **Assert** `expected at least one session/cart cookie (accessibility-seo.spec.ts:107)` (0ms)
 3. ✓ **Assert** `Session/cart cookies without Secure flag:  (accessibility-seo.spec.ts:109)` (0ms)
 
@@ -1883,9 +1883,9 @@ Call log:
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (531ms)
-2. ✓ **Assert** `Expect "toBe" (accessibility-seo.spec.ts:119)` (0ms)
-3. ✓ **Assert** `Expect "toBeVisible" (accessibility-seo.spec.ts:120)` (22ms)
+1. ✓ `Navigate (fixtures.ts:55)` (454ms)
+2. ✓ **Assert** `Expect "toBe" (accessibility-seo.spec.ts:119)` (1ms)
+3. ✓ **Assert** `Expect "toBeVisible" (accessibility-seo.spec.ts:120)` (23ms)
 
 </details>
 
@@ -1906,7 +1906,7 @@ Call log:
 | Tags | `@non-functional` `@edge` `@security` `@P1` |
 | Script | `tests/non-functional/edge-cases.spec.ts:10` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Non-functional: ✅ Passed (1.0s) |
+| Result | Non-functional: ✅ Passed (1.1s) |
 
 **Test steps**
 1. In a new session with no password cookie, open home, a product and the cart.
@@ -1916,15 +1916,15 @@ Call log:
 
 <details><summary>Steps executed in this run (9)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (256ms)
+1. ✓ `Navigate (fixtures.ts:55)` (303ms)
 2. ✓ **Assert** `/ should redirect to /password (edge-cases.spec.ts:18)` (27ms)
-3. ✓ **Assert** `/ password form (edge-cases.spec.ts:19)` (7ms)
-4. ✓ `Navigate (fixtures.ts:55)` (230ms)
-5. ✓ **Assert** `/products/the-collection-snowboard-liquid should redirect to /password (edge-cases.spec.ts:18)` (19ms)
-6. ✓ **Assert** `/products/the-collection-snowboard-liquid password form (edge-cases.spec.ts:19)` (4ms)
-7. ✓ `Navigate (fixtures.ts:55)` (266ms)
-8. ✓ **Assert** `/cart should redirect to /password (edge-cases.spec.ts:18)` (18ms)
-9. ✓ **Assert** `/cart password form (edge-cases.spec.ts:19)` (4ms)
+3. ✓ **Assert** `/ password form (edge-cases.spec.ts:19)` (5ms)
+4. ✓ `Navigate (fixtures.ts:55)` (278ms)
+5. ✓ **Assert** `/products/the-collection-snowboard-liquid should redirect to /password (edge-cases.spec.ts:18)` (22ms)
+6. ✓ **Assert** `/products/the-collection-snowboard-liquid password form (edge-cases.spec.ts:19)` (6ms)
+7. ✓ `Navigate (fixtures.ts:55)` (282ms)
+8. ✓ **Assert** `/cart should redirect to /password (edge-cases.spec.ts:18)` (16ms)
+9. ✓ **Assert** `/cart password form (edge-cases.spec.ts:19)` (3ms)
 
 </details>
 
@@ -1955,13 +1955,13 @@ Call log:
 
 <details><summary>Steps executed in this run (3)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (12546ms)
-2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:42)` (27ms)
-3. ✓ **Assert** `Expect "toBeEnabled" (edge-cases.spec.ts:43)` (9ms)
+1. ✓ `Navigate (fixtures.ts:55)` (12471ms)
+2. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:42)` (28ms)
+3. ✓ **Assert** `Expect "toBeEnabled" (edge-cases.spec.ts:43)` (10ms)
 
 </details>
 
-**Actual result:** ✅ As expected. 2/2 assertions passed. Measured: usable after 12609ms on slow 3G.
+**Actual result:** ✅ As expected. 2/2 assertions passed. Measured: usable after 12539ms on slow 3G.
 
 <img src="evidence/nf-14-non-functional.png" alt="NF-14 screenshot" width="420">
 
@@ -1989,13 +1989,13 @@ Call log:
 
 <details><summary>Steps executed in this run (8)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (573ms)
-2. ✓ `Set offline mode (edge-cases.spec.ts:55)` (2ms)
-3. ✓ `Click (edge-cases.spec.ts:56)` (66ms)
-4. ✓ `Set offline mode (edge-cases.spec.ts:58)` (1ms)
+1. ✓ `Navigate (fixtures.ts:55)` (317ms)
+2. ✓ `Set offline mode (edge-cases.spec.ts:55)` (3ms)
+3. ✓ `Click (edge-cases.spec.ts:56)` (67ms)
+4. ✓ `Set offline mode (edge-cases.spec.ts:58)` (0ms)
 5. ✓ **Assert** `offline click must not add anything (edge-cases.spec.ts:60)` (0ms)
-6. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:61)` (7ms)
-7. ✓ `Click (ProductPage.ts:57)` (28ms)
+6. ✓ **Assert** `Expect "toBeVisible" (edge-cases.spec.ts:61)` (8ms)
+7. ✓ `Click (ProductPage.ts:57)` (34ms)
 8. ✓ **Assert** `Expect "toBe" (edge-cases.spec.ts:63)` (0ms)
 
 </details>
@@ -2019,7 +2019,7 @@ Call log:
 | Tags | `@api` `@P1` `@regression` |
 | Script | `tests/api/storefront-api.spec.ts:15` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.7s) |
+| Result | API: 🚧 Blocked (10.2s) |
 
 **Test steps**
 1. Fetch an in-stock product.
@@ -2044,7 +2044,7 @@ Call log:
 | Tags | `@api` `@P2` |
 | Script | `tests/api/storefront-api.spec.ts:32` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: ✅ Passed (1.4s) |
+| Result | API: ✅ Passed (1.0s) |
 
 **Test steps**
 1. Every product in the catalogue must have a title, at least one variant, at least one image, and prices above zero.
@@ -2055,36 +2055,36 @@ Call log:
 <details><summary>Steps executed in this run (60)</summary>
 
 1. ✓ **Assert** `Expect "toBeGreaterThan" (storefront-api.spec.ts:37)` (1ms)
-2. ✓ **Assert** `product 8873175515297 title (storefront-api.spec.ts:39)` (1ms)
+2. ✓ **Assert** `product 8873175515297 title (storefront-api.spec.ts:39)` (0ms)
 3. ✓ **Assert** `the-collection-snowboard-liquid variants (storefront-api.spec.ts:40)` (0ms)
 4. ✓ **Assert** `the-collection-snowboard-liquid has no images (storefront-api.spec.ts:41)` (0ms)
 5. ✓ **Assert** `the-collection-snowboard-liquid / Default Title price (storefront-api.spec.ts:42)` (0ms)
 6. ✓ **Assert** `product 8873175416993 title (storefront-api.spec.ts:39)` (0ms)
 7. ✓ **Assert** `the-collection-snowboard-oxygen variants (storefront-api.spec.ts:40)` (0ms)
 8. ✓ **Assert** `the-collection-snowboard-oxygen has no images (storefront-api.spec.ts:41)` (0ms)
-9. ✓ **Assert** `the-collection-snowboard-oxygen / Default Title price (storefront-api.spec.ts:42)` (0ms)
+9. ✓ **Assert** `the-collection-snowboard-oxygen / Default Title price (storefront-api.spec.ts:42)` (1ms)
 10. ✓ **Assert** `product 8873175220385 title (storefront-api.spec.ts:39)` (0ms)
 11. ✓ **Assert** `the-collection-snowboard-hydrogen variants (storefront-api.spec.ts:40)` (0ms)
 12. ✓ **Assert** `the-collection-snowboard-hydrogen has no images (storefront-api.spec.ts:41)` (0ms)
 13. ✓ **Assert** `the-collection-snowboard-hydrogen / Default Title price (storefront-api.spec.ts:42)` (0ms)
-14. ✓ **Assert** `product 8873175384225 title (storefront-api.spec.ts:39)` (0ms)
-15. ✓ **Assert** `the-multi-location-snowboard variants (storefront-api.spec.ts:40)` (1ms)
+14. ✓ **Assert** `product 8873175384225 title (storefront-api.spec.ts:39)` (1ms)
+15. ✓ **Assert** `the-multi-location-snowboard variants (storefront-api.spec.ts:40)` (0ms)
 16. ✓ **Assert** `the-multi-location-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 17. ✓ **Assert** `the-multi-location-snowboard / Default Title price (storefront-api.spec.ts:42)` (0ms)
-18. ✓ **Assert** `product 8873175351457 title (storefront-api.spec.ts:39)` (0ms)
+18. ✓ **Assert** `product 8873175351457 title (storefront-api.spec.ts:39)` (1ms)
 19. ✓ **Assert** `the-multi-managed-snowboard variants (storefront-api.spec.ts:40)` (0ms)
 20. ✓ **Assert** `the-multi-managed-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 21. ✓ **Assert** `the-multi-managed-snowboard / Default Title price (storefront-api.spec.ts:42)` (0ms)
 22. ✓ **Assert** `product 8873175318689 title (storefront-api.spec.ts:39)` (0ms)
 23. ✓ **Assert** `the-3p-fulfilled-snowboard variants (storefront-api.spec.ts:40)` (0ms)
-24. ✓ **Assert** `the-3p-fulfilled-snowboard has no images (storefront-api.spec.ts:41)` (1ms)
+24. ✓ **Assert** `the-3p-fulfilled-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 25. ✓ **Assert** `the-3p-fulfilled-snowboard / Default Title price (storefront-api.spec.ts:42)` (0ms)
 26. ✓ **Assert** `product 8873175187617 title (storefront-api.spec.ts:39)` (0ms)
 27. ✓ **Assert** `the-complete-snowboard variants (storefront-api.spec.ts:40)` (0ms)
-28. ✓ **Assert** `the-complete-snowboard has no images (storefront-api.spec.ts:41)` (1ms)
+28. ✓ **Assert** `the-complete-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 29. ✓ **Assert** `the-complete-snowboard / Ice price (storefront-api.spec.ts:42)` (0ms)
 30. ✓ **Assert** `the-complete-snowboard / Dawn price (storefront-api.spec.ts:42)` (0ms)
-31. ✓ **Assert** `the-complete-snowboard / Powder price (storefront-api.spec.ts:42)` (1ms)
+31. ✓ **Assert** `the-complete-snowboard / Powder price (storefront-api.spec.ts:42)` (0ms)
 32. ✓ **Assert** `the-complete-snowboard / Electric price (storefront-api.spec.ts:42)` (0ms)
 33. ✓ **Assert** `the-complete-snowboard / Sunset price (storefront-api.spec.ts:42)` (0ms)
 34. ✓ **Assert** `product 8873175089313 title (storefront-api.spec.ts:39)` (0ms)
@@ -2097,7 +2097,7 @@ Call log:
 41. ✓ **Assert** `the-videographer-snowboard variants (storefront-api.spec.ts:40)` (0ms)
 42. ✓ **Assert** `the-videographer-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 43. ✓ **Assert** `the-videographer-snowboard / Default Title price (storefront-api.spec.ts:42)` (0ms)
-44. ✓ **Assert** `product 8873174991009 title (storefront-api.spec.ts:39)` (1ms)
+44. ✓ **Assert** `product 8873174991009 title (storefront-api.spec.ts:39)` (0ms)
 45. ✓ **Assert** `the-compare-at-price-snowboard variants (storefront-api.spec.ts:40)` (0ms)
 46. ✓ **Assert** `the-compare-at-price-snowboard has no images (storefront-api.spec.ts:41)` (0ms)
 47. ✓ **Assert** `the-compare-at-price-snowboard / Default Title price (storefront-api.spec.ts:42)` (0ms)
@@ -2134,7 +2134,7 @@ Call log:
 | Tags | `@api` `@edge` `@P2` |
 | Script | `tests/api/storefront-api.spec.ts:46` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.9s) |
+| Result | API: 🚧 Blocked (10.4s) |
 
 **Test steps**
 1. Fetch /products/<nonexistent>.js.
@@ -2159,7 +2159,7 @@ Call log:
 | Tags | `@api` `@P2` |
 | Script | `tests/api/storefront-api.spec.ts:54` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.7s) |
+| Result | API: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. GET /search/suggest.json?q=<product word>.
@@ -2184,7 +2184,7 @@ Call log:
 | Tags | `@api` `@P1` `@regression` |
 | Script | `tests/api/storefront-api.spec.ts:73` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.8s) |
+| Result | API: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. Add 2 of an in-stock variant.
@@ -2209,7 +2209,7 @@ Call log:
 | Tags | `@api` `@edge` `@P1` |
 | Script | `tests/api/storefront-api.spec.ts:86` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.4s) |
+| Result | API: 🚧 Blocked (10.1s) |
 
 **Test steps**
 1. Add 1 item, change it to 3 (expect item_count 3), then to 0 (expect empty cart).
@@ -2234,7 +2234,7 @@ Call log:
 | Tags | `@api` `@P2` |
 | Script | `tests/api/storefront-api.spec.ts:99` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.5s) |
+| Result | API: 🚧 Blocked (10.2s) |
 
 **Test steps**
 1. Add an item, call /cart/clear.js.
@@ -2259,7 +2259,7 @@ Call log:
 | Tags | `@api` `@edge` `@P2` |
 | Script | `tests/api/storefront-api.spec.ts:110` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.5s) |
+| Result | API: 🚧 Blocked (10.1s) |
 
 **Test steps**
 1. POST /cart/add.js with variant id 1.
@@ -2284,7 +2284,7 @@ Call log:
 | Tags | `@api` `@edge` `@P1` |
 | Script | `tests/api/storefront-api.spec.ts:121` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.6s) |
+| Result | API: 🚧 Blocked (10.2s) |
 
 **Test steps**
 1. POST /cart/add.js with a sold-out variant.
@@ -2309,7 +2309,7 @@ Call log:
 | Tags | `@api` `@edge` `@P3` |
 | Script | `tests/api/storefront-api.spec.ts:132` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.5s) |
+| Result | API: 🚧 Blocked (10.1s) |
 
 **Test steps**
 1. POST /cart/add.js with quantity -1.
@@ -2334,7 +2334,7 @@ Call log:
 | Tags | `@api` `@P3` |
 | Script | `tests/api/storefront-api.spec.ts:142` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (10.5s) |
+| Result | API: 🚧 Blocked (10.1s) |
 
 **Test steps**
 1. GET /cart.js.
@@ -2359,7 +2359,7 @@ Call log:
 | Tags | `@api` `@edge` `@P2` |
 | Script | `tests/api/edge-cases.spec.ts:11` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.1s) |
+| Result | API: 🚧 Blocked (10.4s) |
 
 **Test steps**
 1. POST /cart/add.js with quantity 0.
@@ -2384,7 +2384,7 @@ Call log:
 | Tags | `@api` `@edge` `@P2` |
 | Script | `tests/api/edge-cases.spec.ts:21` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.1s) |
+| Result | API: 🚧 Blocked (10.5s) |
 
 **Test steps**
 1. POST /cart/add.js with quantity 999999.
@@ -2410,7 +2410,7 @@ Call log:
 | Tags | `@api` `@edge` `@P2` |
 | Script | `tests/api/edge-cases.spec.ts:36` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.1s) |
+| Result | API: 🚧 Blocked (10.3s) |
 
 **Test steps**
 1. POST /cart/add.js with a broken JSON body.
@@ -2435,7 +2435,7 @@ Call log:
 | Tags | `@api` `@edge` `@P3` |
 | Script | `tests/api/edge-cases.spec.ts:49` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.2s) |
+| Result | API: 🚧 Blocked (10.4s) |
 
 **Test steps**
 1. POST /cart/change.js for a variant id not in the cart.
@@ -2460,7 +2460,7 @@ Call log:
 | Tags | `@api` `@edge` `@P3` |
 | Script | `tests/api/edge-cases.spec.ts:60` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.0s) |
+| Result | API: 🚧 Blocked (10.4s) |
 
 **Test steps**
 1. Add two products, then POST /cart/update.js with new quantities for both (3 and 0).
@@ -2485,7 +2485,7 @@ Call log:
 | Tags | `@api` `@edge` `@P3` |
 | Script | `tests/api/edge-cases.spec.ts:74` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup); requests sent from inside the browser session |
-| Result | API: 🚧 Blocked (11.0s) |
+| Result | API: 🚧 Blocked (10.4s) |
 
 **Test steps**
 1. POST /cart/add.js with id "abc", id 1.5 and no id at all.
@@ -2512,7 +2512,7 @@ Call log:
 | Tags | `@regression` `@P1` |
 | Script | `tests/regression/critical-journeys.spec.ts:12` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Regression: ✅ Passed (5.9s) |
+| Result | Regression: ✅ Passed (5.1s) |
 
 **Test steps**
 1. Shopper journey: home → Catalog → open product → Add to cart → cart page → Checkout.
@@ -2524,23 +2524,23 @@ Call log:
 
 <details><summary>Steps executed in this run (17)</summary>
 
-1. ✓ **Step** `Open home and go to the catalogue (critical-journeys.spec.ts:18)` (1613ms)
-2. ✓ `Navigate (fixtures.ts:55)` (738ms)
-3. ✓ `Click (critical-journeys.spec.ts:20)` (373ms)
-4. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:21)` (175ms)
-5. ✓ **Step** `Open the product from the catalogue (critical-journeys.spec.ts:24)` (726ms)
-6. ✓ `Click (critical-journeys.spec.ts:25)` (397ms)
-7. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:26)` (325ms)
-8. ✓ **Step** `Add to cart (critical-journeys.spec.ts:30)` (865ms)
-9. ✓ `Click (ProductPage.ts:57)` (137ms)
-10. ✓ **Assert** `Expect "toBe" (critical-journeys.spec.ts:32)` (0ms)
-11. ✓ **Step** `Review cart (critical-journeys.spec.ts:35)` (578ms)
-12. ✓ `Navigate (fixtures.ts:55)` (348ms)
-13. ✓ **Assert** `Expect "toHaveCount" (critical-journeys.spec.ts:37)` (22ms)
+1. ✓ **Step** `Open home and go to the catalogue (critical-journeys.spec.ts:18)` (1421ms)
+2. ✓ `Navigate (fixtures.ts:55)` (733ms)
+3. ✓ `Click (critical-journeys.spec.ts:20)` (300ms)
+4. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:21)` (191ms)
+5. ✓ **Step** `Open the product from the catalogue (critical-journeys.spec.ts:24)` (637ms)
+6. ✓ `Click (critical-journeys.spec.ts:25)` (392ms)
+7. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:26)` (241ms)
+8. ✓ **Step** `Add to cart (critical-journeys.spec.ts:30)` (781ms)
+9. ✓ `Click (ProductPage.ts:57)` (142ms)
+10. ✓ **Assert** `Expect "toBe" (critical-journeys.spec.ts:32)` (1ms)
+11. ✓ **Step** `Review cart (critical-journeys.spec.ts:35)` (509ms)
+12. ✓ `Navigate (fixtures.ts:55)` (318ms)
+13. ✓ **Assert** `Expect "toHaveCount" (critical-journeys.spec.ts:37)` (19ms)
 14. ✓ **Assert** `Expect "toContainText" (critical-journeys.spec.ts:38)` (16ms)
-15. ✓ **Step** `Proceed to checkout (critical-journeys.spec.ts:41)` (594ms)
-16. ✓ `Click (critical-journeys.spec.ts:42)` (210ms)
-17. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:43)` (357ms)
+15. ✓ **Step** `Proceed to checkout (critical-journeys.spec.ts:41)` (458ms)
+16. ✓ `Click (critical-journeys.spec.ts:42)` (220ms)
+17. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:43)` (220ms)
 
 </details>
 
@@ -2561,7 +2561,7 @@ Call log:
 | Tags | `@regression` `@P1` |
 | Script | `tests/regression/critical-journeys.spec.ts:47` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Regression: ✅ Passed (5.0s) |
+| Result | Regression: ✅ Passed (4.5s) |
 
 **Test steps**
 1. Shopper journey via search: search for a product, open it from results, add to cart.
@@ -2571,13 +2571,13 @@ Call log:
 
 <details><summary>Steps executed in this run (8)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (846ms)
-2. ✓ `Click (BasePage.ts:52)` (67ms)
-3. ✓ `Fill "The Collection Snowboard: Liquid" (critical-journeys.spec.ts:54)` (65ms)
-4. ✓ `Press "Enter" (critical-journeys.spec.ts:55)` (443ms)
-5. ✓ `Click (critical-journeys.spec.ts:58)` (604ms)
-6. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:59)` (323ms)
-7. ✓ `Click (ProductPage.ts:57)` (168ms)
+1. ✓ `Navigate (fixtures.ts:55)` (494ms)
+2. ✓ `Click (BasePage.ts:52)` (77ms)
+3. ✓ `Fill "The Collection Snowboard: Liquid" (critical-journeys.spec.ts:54)` (87ms)
+4. ✓ `Press "Enter" (critical-journeys.spec.ts:55)` (424ms)
+5. ✓ `Click (critical-journeys.spec.ts:58)` (490ms)
+6. ✓ **Assert** `Expect "toHaveURL" (critical-journeys.spec.ts:59)` (314ms)
+7. ✓ `Click (ProductPage.ts:57)` (216ms)
 8. ✓ **Assert** `Expect "toBe" (critical-journeys.spec.ts:61)` (1ms)
 
 </details>
@@ -2599,7 +2599,7 @@ Call log:
 | Tags | `@regression` `@visual` `@P2` |
 | Script | `tests/regression/critical-journeys.spec.ts:69` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Regression: ✅ Passed (7.3s) |
+| Result | Regression: ✅ Passed (7.1s) |
 
 **Test steps**
 1. Screenshot the top of the home page and compare it with the approved baseline.
@@ -2609,8 +2609,8 @@ Call log:
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (401ms)
-2. ✓ **Assert** `Expect "toHaveScreenshot(home.png)" (critical-journeys.spec.ts:75)` (450ms)
+1. ✓ `Navigate (fixtures.ts:55)` (522ms)
+2. ✓ **Assert** `Expect "toHaveScreenshot(home.png)" (critical-journeys.spec.ts:75)` (382ms)
 
 </details>
 
@@ -2631,7 +2631,7 @@ Call log:
 | Tags | `@regression` `@visual` `@P2` |
 | Script | `tests/regression/critical-journeys.spec.ts:78` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Regression: ✅ Passed (8.3s) |
+| Result | Regression: ✅ Passed (6.9s) |
 
 **Test steps**
 1. Screenshot the product page top section and compare it with the approved baseline.
@@ -2641,8 +2641,8 @@ Call log:
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (508ms)
-2. ✓ **Assert** `Expect "toHaveScreenshot(product.png)" (critical-journeys.spec.ts:85)` (322ms)
+1. ✓ `Navigate (fixtures.ts:55)` (426ms)
+2. ✓ **Assert** `Expect "toHaveScreenshot(product.png)" (critical-journeys.spec.ts:85)` (326ms)
 
 </details>
 
@@ -2663,7 +2663,7 @@ Call log:
 | Tags | `@regression` `@visual` `@P3` |
 | Script | `tests/regression/critical-journeys.spec.ts:88` |
 | Preconditions | Storefront password entered; product catalogue loaded (global setup) |
-| Result | Regression: ✅ Passed (7.1s) |
+| Result | Regression: ✅ Passed (6.7s) |
 
 **Test steps**
 1. Screenshot the empty cart page and compare it with the approved baseline.
@@ -2673,8 +2673,8 @@ Call log:
 
 <details><summary>Steps executed in this run (2)</summary>
 
-1. ✓ `Navigate (fixtures.ts:55)` (327ms)
-2. ✓ **Assert** `Expect "toHaveScreenshot(cart-empty.png)" (critical-journeys.spec.ts:94)` (228ms)
+1. ✓ `Navigate (fixtures.ts:55)` (343ms)
+2. ✓ **Assert** `Expect "toHaveScreenshot(cart-empty.png)" (critical-journeys.spec.ts:94)` (206ms)
 
 </details>
 
