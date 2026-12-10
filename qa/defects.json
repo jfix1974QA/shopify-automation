@@ -199,7 +199,7 @@
       "title": "\"cart\" cookie is issued without the Secure attribute",
       "severity": "Low",
       "priority": "P3",
-      "status": "Open",
+      "status": "Closed",
       "area": "Security",
       "type": "Security / cookie configuration",
       "foundBy": [
@@ -217,6 +217,10 @@
         {
           "caption": "NF-11 assertion output (cookie names only; values are never recorded)",
           "text": "Session/cart cookies without Secure flag: cart\nChecked after adding an item to the cart. _shopify_essential and other session cookies were Secure."
+        },
+        {
+          "caption": "Re-test on 2026-12-10 (CI run 48561363132, NF-11 passed): cart cookie is now Secure",
+          "text": "Cookies after adding an item to the cart (names and flags only):\n_shopify_essential secure=true, _shopify_analytics secure=true, _shopify_marketing secure=true, _shop_app_essential secure=true, _shopify_cmp secure=true, cart secure=true\nlocalization secure=false, cart_currency secure=false (preference cookies, not session; recorded as an observation)\nNo theme change was made, so the fix came from Shopify's platform cart code."
         }
       ],
       "impact": "Low in practice: the store sends HSTS and redirects HTTP to HTTPS (NF-09 and NF-10 pass), so the cookie is unlikely to travel over plain HTTP. Without Secure, though, a cart token could leak on a first-visit HTTP request or on a misconfigured network, letting someone view or change that cart. Security scanners and PCI-style reviews flag this.",
@@ -225,7 +229,8 @@
       "acceptanceCriteria": [
         "The cart cookie has the Secure attribute, or Shopify confirms it is platform-managed and the risk is accepted and documented.",
         "NF-11 passes, or is updated to reflect the accepted risk."
-      ]
+      ],
+      "closedOn": "2026-12-10"
     }
   ],
   "notes": {
