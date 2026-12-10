@@ -32,7 +32,7 @@ and QA reports, defects and build history published automatically for every buil
   <a href="docs/test-strategy.md">Test strategy</a>
 </p>
 
-> **About the results:** this framework found **6 real defects** in the store (accessibility, SEO, content and security),
+> **About the results:** this framework found **6 real defects** in the store (1 since fixed and verified by re-test) (accessibility, SEO, content and security),
 > each raised as a [GitHub issue](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug). Tests that
 > catch an open defect keep running and stay visible as *Failed* in every report, but they are expected, so they do
 > not turn the build red. The build fails only on a **new** failure that is not yet linked to a defect.
@@ -404,7 +404,7 @@ _Latest build [#34](https://github.com/jfix1974QA/shopify-automation/actions/run
 | [DEF-003](https://github.com/jfix1974QA/shopify-automation/issues/33) | Home page and footer show test copy and sample-store content | Medium | Content |
 | [DEF-004](https://github.com/jfix1974QA/shopify-automation/issues/34) | Meta description missing on home, collection and product pages | Medium | SEO |
 | [DEF-005](https://github.com/jfix1974QA/shopify-automation/issues/35) | No social sharing image (og:image) on home and collection pages | Low | SEO |
-| [DEF-006](https://github.com/jfix1974QA/shopify-automation/issues/36) | `cart` cookie issued without the Secure attribute | Low | Security |
+| [DEF-006](https://github.com/jfix1974QA/shopify-automation/issues/36) | `cart` cookie issued without the Secure attribute. **✅ Fixed, verified by re-test 2026-12-10** | Low | Security |
 
 **Reports**
 
