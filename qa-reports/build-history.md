@@ -12,6 +12,7 @@ Pass rate is over verified tests (excludes skipped and blocked).
 
 | Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Pass rate | Open defects | Time | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [#34](https://github.com/jfix1974QA/shopify-automation/actions/runs/48496979647) | 2026-12-10 07:35 UTC | [`4dc9c83`](https://github.com/jfix1974QA/shopify-automation/commit/4dc9c83) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 27s | ❌ Failing |
 | [#33](https://github.com/jfix1974QA/shopify-automation/actions/runs/48252613924) | 2026-12-09 07:30 UTC | [`898f77e`](https://github.com/jfix1974QA/shopify-automation/commit/898f77e) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 27s | ❌ Failing |
 | [#32](https://github.com/jfix1974QA/shopify-automation/actions/runs/48006795228) | 2026-12-08 06:59 UTC | [`ad962e4`](https://github.com/jfix1974QA/shopify-automation/commit/ad962e4) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 23s | ❌ Failing |
 | [#31](https://github.com/jfix1974QA/shopify-automation/actions/runs/47770344924) | 2026-12-07 07:15 UTC | [`91f397b`](https://github.com/jfix1974QA/shopify-automation/commit/91f397b) | schedule | 89 | 47 | 9 | 26 | 7 | 83.9% | 6 | 4m 42s | ❌ Failing |
@@ -46,7 +47,7 @@ Pass rate is over verified tests (excludes skipped and blocked).
 | [#2](https://github.com/jfix1974QA/shopify-automation/actions/runs/42827257169) | 2026-11-10 13:44 UTC | [`6b424bc`](https://github.com/jfix1974QA/shopify-automation/commit/6b424bc) | workflow_dispatch | 89 | 53 | 5 | 24 | 7 | 91.4% | 6 | 12m 48s | ❌ Failing |
 | [#1](https://github.com/jfix1974QA/shopify-automation/actions/runs/42822779517) | 2026-11-10 13:14 UTC | [`2eaea0b`](https://github.com/jfix1974QA/shopify-automation/commit/2eaea0b) | push | 89 | 52 | 7 | 23 | 7 | 88.1% | 6 | 21m 25s | ❌ Failing |
 
-## Latest build by pack ([#33](https://github.com/jfix1974QA/shopify-automation/actions/runs/48252613924))
+## Latest build by pack ([#34](https://github.com/jfix1974QA/shopify-automation/actions/runs/48496979647))
 
 | Pack | Passed | Failed | Blocked | Skipped |
 |---|---:|---:|---:|---:|
