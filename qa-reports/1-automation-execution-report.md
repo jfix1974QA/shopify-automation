@@ -2,19 +2,19 @@
 
 [Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-10 07:36 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/48496979647) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-10 17:25 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/48603792076) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Requirements covered | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 77 | 89 | 46 | 9 | 27 | 0 | 7 | **83.6%** | 23/23 | 3m 24s |
+| 65 | 65 | 33 | 2 | 26 | 0 | 4 | **94.3%** | 21/23 | 4m 54s |
 
 ![status-overview](charts/status-overview.svg)
 
 Pass rate is calculated over verified tests: skipped and blocked tests are excluded. UI tests run twice, on desktop Chrome and on an iPhone 14 (WebKit), so executions exceed test cases.
 
-> **27 executions are Blocked, not failed.** Shopify's bot protection stopped them before they could check anything (or the test was corrected after the run and is awaiting re-test). They say nothing about store quality and are not raised as defects. See "Blocked tests" below.
+> **26 executions are Blocked, not failed.** Shopify's bot protection stopped them before they could check anything (or the test was corrected after the run and is awaiting re-test). They say nothing about store quality and are not raised as defects. See "Blocked tests" below.
 
 
 ## Results by test pack
@@ -23,13 +23,11 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 7 | 4 | 0 | 0 | 1 | 63.6% | 19.3s |
-| UI (mobile) | 12 | 7 | 3 | 0 | 0 | 2 | 70% | 22.8s |
-| Functional | 28 | 13 | 0 | 11 | 0 | 4 | 100% | 2m 54s |
-| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 33s |
-| API | 17 | 1 | 0 | 16 | 0 | 0 | 100% | 2m 47s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 27.9s |
-| **Total** | **89** | **46** | **9** | **27** | **0** | **7** | **83.6%** | **8m 24s** |
+| Functional | 28 | 14 | 0 | 10 | 0 | 4 | 100% | 2m 39s |
+| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 31s |
+| API | 17 | 1 | 0 | 16 | 0 | 0 | 100% | 3m 19s |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 28.1s |
+| **Total** | **65** | **33** | **2** | **26** | **0** | **4** | **94.3%** | **7m 57s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
@@ -39,14 +37,14 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Priority | Passed | Failed | Blocked | Flaky | Skipped |
 |---|---:|---:|---:|---:|---:|
-| P1 (high) | 13 | 0 | 11 | 0 | 0 |
-| P2 (medium) | 24 | 7 | 10 | 0 | 5 |
-| P3 (low) | 9 | 2 | 6 | 0 | 2 |
+| P1 (high) | 10 | 0 | 10 | 0 | 0 |
+| P2 (medium) | 14 | 1 | 10 | 0 | 3 |
+| P3 (low) | 9 | 1 | 6 | 0 | 1 |
 
 ## Test coverage
 
-**23 of 23** store requirements have automated tests; **21** were executed in this run and **7** pass completely.
-Coverage includes **37** edge/negative test cases, **4** Claude-powered checks and **16** regression-tagged tests.
+**21 of 23** store requirements have automated tests; **19** were executed in this run and **8** pass completely.
+Coverage includes **34** edge/negative test cases, **0** Claude-powered checks and **14** regression-tagged tests.
 
 ![coverage-by-requirement](charts/coverage-by-requirement.svg)
 
@@ -54,28 +52,28 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 
 | ID | Area | Requirement | Test cases | Executions | Passed | Failed | Blocked | Skipped | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| R01 | Storefront | Home page renders correctly | UI-01, UI-05, UI-AI-01, REG-03 | 7 | 5 | 2 | 0 | 0 | ❌ Failing |
-| R02 | Storefront | Navigation and menus | UI-01, UI-07, REG-01 | 5 | 4 | 0 | 0 | 1 | ✅ Passing |
-| R03 | Product | Product page content | UI-02, FN-01, UI-AI-02, REG-04, NF-08 | 7 | 5 | 2 | 0 | 0 | ❌ Failing |
+| R01 | Storefront | Home page renders correctly | UI-01, UI-05, UI-AI-01, REG-03 | 1 | 1 | 0 | 0 | 0 | ✅ Passing |
+| R02 | Storefront | Navigation and menus | UI-01, UI-07, REG-01 | 1 | 1 | 0 | 0 | 0 | ✅ Passing |
+| R03 | Product | Product page content | UI-02, FN-01, UI-AI-02, REG-04, NF-08 | 3 | 3 | 0 | 0 | 0 | ✅ Passing |
 | R04 | Product | Product variants | FN-05, FN-27 | 2 | 1 | 0 | 1 | 0 | ⚠️ Partly verified |
-| R05 | Cart | Add to cart | FN-02, FN-03, FN-18, FN-21, REG-01, REG-02, UI-08 | 8 | 4 | 0 | 2 | 2 | ⚠️ Partly verified |
+| R05 | Cart | Add to cart | FN-02, FN-03, FN-18, FN-21, REG-01, REG-02, UI-08 | 6 | 3 | 0 | 2 | 1 | ⚠️ Partly verified |
 | R06 | Cart | Quantity validation | FN-15, FN-16, FN-17, API-10, API-12, API-13 | 6 | 0 | 0 | 3 | 3 | 🚧 Blocked |
 | R07 | Product | Inventory and sold-out handling | FN-04, API-09, FN-17 | 3 | 1 | 0 | 1 | 1 | ⚠️ Partly verified |
-| R08 | Cart | Cart management | FN-06, FN-07, FN-08, FN-19, FN-20, UI-04, UI-AI-03, REG-05 | 10 | 4 | 2 | 4 | 0 | ❌ Failing |
+| R08 | Cart | Cart management | FN-06, FN-07, FN-08, FN-19, FN-20, UI-04, UI-AI-03, REG-05 | 6 | 3 | 0 | 3 | 0 | ⚠️ Partly verified |
 | R09 | Cart | Pricing and discounts | FN-01, FN-19, FN-22, FN-23, API-05 | 5 | 2 | 0 | 3 | 0 | ⚠️ Partly verified |
 | R10 | Checkout | Checkout hand-off | FN-09, REG-01 | 2 | 1 | 0 | 1 | 0 | ⚠️ Partly verified |
 | R11 | Discovery | Search | FN-10, FN-11, FN-24, FN-25, FN-26, API-04, REG-02 | 7 | 5 | 0 | 2 | 0 | ⚠️ Partly verified |
-| R12 | Discovery | Collections and sorting | UI-03, FN-12, FN-13, FN-28 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
+| R12 | Discovery | Collections and sorting | UI-03, FN-12, FN-13, FN-28 | 3 | 3 | 0 | 0 | 0 | ✅ Passing |
 | R13 | Storefront | Contact form | FN-14 | 1 | 1 | 0 | 0 | 0 | ✅ Passing |
-| R14 | Storefront | Responsive and mobile layout | UI-06, UI-07 | 2 | 2 | 0 | 0 | 0 | ✅ Passing |
-| R15 | Quality | Accessibility (WCAG 2.1 AA) | NF-05, NF-06, UI-08 | 4 | 2 | 1 | 0 | 1 | ❌ Failing |
+| R14 | Storefront | Responsive and mobile layout | UI-06, UI-07 | 0 | 0 | 0 | 0 | 0 | ⛔ Not covered |
+| R15 | Quality | Accessibility (WCAG 2.1 AA) | NF-05, NF-06, UI-08 | 2 | 1 | 1 | 0 | 0 | ❌ Failing |
 | R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 4 | 0 | 0 | 0 | ✅ Passing |
 | R17 | Quality | Reliability and error handling | NF-04, NF-12, NF-15, API-03, API-14 | 5 | 3 | 0 | 2 | 0 | ⚠️ Partly verified |
 | R18 | Quality | Security | NF-09, NF-10, NF-11, NF-13, FN-24 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R19 | Quality | SEO | NF-07, NF-08 | 2 | 1 | 1 | 0 | 0 | ❌ Failing |
 | R20 | API | Products API | API-01, API-02, API-03, API-04 | 4 | 1 | 0 | 3 | 0 | ⚠️ Partly verified |
 | R21 | API | Cart API | API-05, API-06, API-07, API-08, API-11, API-15, API-16, API-17 | 8 | 0 | 0 | 8 | 0 | 🚧 Blocked |
-| R22 | Quality | Content quality | UI-AI-04 | 2 | 0 | 1 | 0 | 1 | ❌ Failing |
+| R22 | Quality | Content quality | UI-AI-04 | 0 | 0 | 0 | 0 | 0 | ⛔ Not covered |
 | R23 | Quality | Visual regression | REG-03, REG-04, REG-05 | 3 | 3 | 0 | 0 | 0 | ✅ Passing |
 
 ## Slowest tests
@@ -88,13 +86,6 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 |---|---|---|---|
 | NF-05 no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Error: / |
 | NF-07 key pages have title, meta description, canonical and social image | non-functional | P3 | Error: /: meta description |
-| UI-AI-01 home page looks like a working, professional store | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-02 product page shows everything a shopper needs | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-03 cart page clearly shows the item and how to check out | ui | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-04 product descriptions have no typos or placeholder text | ui | P3 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-01 home page looks like a working, professional store | ui-mobile | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-02 product page shows everything a shopper needs | ui-mobile | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
-| UI-AI-03 cart page clearly shows the item and how to check out | ui-mobile | P2 | BadRequestError: 400 {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to |
 
 See [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects raised.
 
@@ -126,7 +117,6 @@ These did not produce a result about the store and must be re-run (CI runs each 
 | FN-08 removing the only item empties the cart | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
 | FN-09 Checkout button opens Shopify checkout | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
 | FN-10 search by product name returns that product | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
-| FN-20 cart survives a page reload and opening a new tab | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
 | FN-21 double-clicking Add to cart adds only one item | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
 | FN-22 invalid discount link does not change the cart total | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
 | FN-23 sale product shows original and sale price everywhere | functional | Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down. |
