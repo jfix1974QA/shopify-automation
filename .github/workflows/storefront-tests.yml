@@ -80,6 +80,9 @@ jobs:
 
       - name: Run ${{ matrix.pack }} pack
         if: steps.select.outputs.run == 'true'
+        # Test failures do not fail this job: the "Test report" job decides, once all packs are merged.
+        # It fails the build on new failures only (known defects and environment blocks are reported, not fatal).
+        continue-on-error: true
         run: npx playwright test ${{ matrix.args }}
 
       - name: Upload blob report
@@ -172,5 +175,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/file-github-issues.mjs reports/summary.json qa/defects.json
 
-      - name: Fail the workflow if any test really failed
+      - name: Fail the workflow on new failures (not known defects or environment blocks)
+        env:
+          PACKS: ${{ github.event.inputs.packs || 'ui,functional,non-functional,api,regression' }}
         run: node scripts/ci-summary.mjs check

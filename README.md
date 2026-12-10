@@ -32,6 +32,11 @@ and QA reports, defects and build history published automatically for every buil
   <a href="docs/test-strategy.md">Test strategy</a>
 </p>
 
+> **About the results:** this framework found **6 real defects** in the store (accessibility, SEO, content and security),
+> each raised as a [GitHub issue](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug). Tests that
+> catch an open defect keep running and stay visible as *Failed* in every report, but they are expected, so they do
+> not turn the build red. The build fails only on a **new** failure that is not yet linked to a defect.
+
 ---
 
 ## Contents
@@ -273,7 +278,7 @@ flowchart LR
 | Report | QA reports and build history are generated, uploaded as the `test-report` artifact (30 days) and committed to `main` (`[skip ci]`) |
 | Publish | GitHub Pages serves the reports; the README badges and [Build results](#build-results) update automatically |
 | Defects | Confirmed defects from `qa/defects.json` are raised as issues with full detail; new unlinked failures are raised as `needs-triage`; bot-protection blocks are never raised |
-| Gate | The build fails on any real failure; tests blocked by bot protection are reported as warnings |
+| Gate | The build fails on any new failure not linked to an open defect in `qa/defects.json`, or if a pack produces no results. Known-defect failures are listed as expected; bot-protection blocks and Claude API outages are warnings; a linked test that starts passing raises a "re-test and close" warning |
 
 **Secrets:** `STORE_PASSWORD` and `ANTHROPIC_API_KEY` (repository secrets), `STORE_URL` (variable).
 Workflow: [`.github/workflows/storefront-tests.yml`](.github/workflows/storefront-tests.yml).
@@ -305,7 +310,9 @@ Updated automatically by CI after every build.
 
 **Reading the results:** *Blocked* tests were stopped by Shopify's bot protection (a Cloudflare challenge on shared CI
 runner IPs) before they could check anything. They are reported separately, excluded from the pass rate and never
-raised as defects. *Failed* tests are real findings, each linked to a defect.
+raised as defects. AI checks that could not reach the Claude API (for example, no account credit) are also reported
+as *Blocked*. *Failed* tests are real findings. Failures linked to an open defect are expected and show as
+"Passing (known defects)"; any other failure fails the build.
 
 ---
 

@@ -5,7 +5,7 @@
  *     expected vs actual, evidence, impact, root cause, recommendation and closure criteria.
  *  2. New failures that are not linked to a confirmed defect -> one "needs-triage" issue each, so a person
  *     confirms whether it is a product defect, a test problem or an environment problem before it is a bug.
- *  3. Tests blocked by the environment (Shopify bot protection) are never filed.
+ *  3. Tests blocked by the environment (Shopify bot protection, Claude API unavailable) are never filed.
  *
  * Skips anything that already has an open issue with the same title, so reruns do not duplicate.
  * Runs in CI with the `gh` CLI and GH_TOKEN (issues: write).
@@ -25,7 +25,7 @@ const ref = process.env.REPORTS_REF ?? 'main';
 const blob = (p) => (repo ? `${process.env.GITHUB_SERVER_URL}/${repo}/blob/${ref}/${p}` : p);
 const raw = (p) => (repo ? `https://raw.githubusercontent.com/${repo}/${ref}/${p}` : p);
 
-const BLOCKED = /bot protection|verifying your connection|just a moment|verify you are human|connection needs to be verified|Target page, context or browser has been closed/i;
+import { AI_UNAVAILABLE, BOT_BLOCKED as BLOCKED } from './lib/triage.mjs';
 
 const defects = fs.existsSync(defectsFile) ? JSON.parse(fs.readFileSync(defectsFile, 'utf8')).defects ?? [] : [];
 const summary = fs.existsSync(summaryFile) ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : { tests: [] };
@@ -98,7 +98,7 @@ Full defect report: [3. Defect and QA summary](${blob('qa-reports/3-defect-and-q
 // 2. New, unlinked failures -> needs triage
 let triage = 0, blocked = 0;
 for (const r of summary.tests.filter((t) => t.status === 'failed' || t.status === 'timedOut')) {
-  if (BLOCKED.test(r.error ?? '')) { blocked++; continue; }
+  if (BLOCKED.test(r.error ?? '') || AI_UNAVAILABLE.test(r.error ?? '')) { blocked++; continue; }
   if (linkedTests.has(r.id)) continue;
   const body = `A test failed that is not yet linked to a confirmed defect. **Triage within one working day:** confirm it is a product defect (then add it to \`qa/defects.json\` with full details), fix the test, or record it as an environment issue.
 

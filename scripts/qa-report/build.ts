@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bars, donut, heatmap, PALETTE_CSS, PALETTE_DARK_CSS, SEVERITY_KEYS, stackedBars, standalone, STATUS_KEYS } from './charts';
+import { AI_UNAVAILABLE } from '../lib/triage.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'qa-reports');
@@ -74,6 +75,8 @@ for (const d of ['charts', 'evidence']) fs.mkdirSync(path.join(OUT, d), { recurs
 // A test the environment stopped from running (Shopify bot protection) says nothing about the store,
 // so it is reported as "Blocked", kept out of the pass rate, and never raised as a defect.
 const BOT_BLOCK = /bot protection|verifying your connection|just a moment|verify you are human|connection needs to be verified/i;
+// Claude API out of credit, bad key, rate-limited or down: the AI check never ran.
+const AI_DOWN = AI_UNAVAILABLE;
 const reclassified = new Map<string, string>();
 // A reclassification applies only to the run it was written for (rule.run = start of that run's ISO date).
 for (const rule of notes.reclassify ?? []) {
@@ -88,6 +91,9 @@ for (const r of summary.tests) {
   } else if ((r.status === 'failed' || r.status === 'timedOut') && BOT_BLOCK.test(r.error ?? '')) {
     r.status = 'blocked';
     r.error = `Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down.`;
+  } else if ((r.status === 'failed' || r.status === 'timedOut') && AI_DOWN.test(r.error ?? '')) {
+    r.status = 'blocked';
+    r.error = `AI check not run: the Claude API was unavailable (${(r.error ?? '').match(AI_DOWN)?.[0]}). Environment issue, not a store defect; check ANTHROPIC_API_KEY and account credit, then re-run.`;
   }
 }
 

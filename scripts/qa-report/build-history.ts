@@ -47,9 +47,11 @@ type Build = {
   requirementsTotal: number;
   openDefects: { Critical: number; High: number; Medium: number; Low: number };
   packs: Record<string, { passed: number; failed: number; blocked: number; skipped: number }>;
+  /** Failures not linked to an open defect. Only these fail the build. Missing on builds recorded before this field. */
+  unexpected?: number;
 };
 
-const BLOCKED = /bot protection|verifying your connection|just a moment|verify you are human|connection needs to be verified|Target page, context or browser has been closed/i;
+import { loadKnownDefects, triage } from '../lib/triage.mjs';
 
 // ---------- this build ----------
 const summary = JSON.parse(fs.readFileSync(SUMMARY, 'utf8'));
@@ -58,13 +60,14 @@ const defects: { severity: keyof Build['openDefects']; status: string }[] = fs.e
   ? JSON.parse(fs.readFileSync('qa/defects.json', 'utf8')).defects
   : [];
 
-const classify = (t: { status: string; error?: string }) => {
-  if (t.status === 'failed' || t.status === 'timedOut' || t.status === 'interrupted') return BLOCKED.test(t.error ?? '') ? 'blocked' : 'failed';
-  if (t.status === 'flaky') return 'flaky';
-  if (t.status === 'skipped') return 'skipped';
-  return 'passed';
+// Known-defect failures still count as Failed (they are real findings); environment problems count as Blocked.
+const known = loadKnownDefects();
+const classify = (t: { id: string; pack: string; status: string; error?: string }) => {
+  const v = triage(t, known);
+  return v === 'known-defect' ? 'failed' : v === 'ai-unavailable' ? 'blocked' : v;
 };
 const tests: { id: string; pack: string; status: string; error?: string }[] = summary.tests;
+const unexpected = tests.filter((t) => triage(t, known) === 'failed').length;
 const count = (s: string, list = tests) => list.filter((t) => classify(t) === s).length;
 const packs: Build['packs'] = {};
 for (const p of [...new Set(tests.map((t) => t.pack))]) {
@@ -104,6 +107,7 @@ const build: Build = {
   requirementsTotal: requirements.length,
   openDefects,
   packs,
+  unexpected,
 };
 
 // ---------- history ----------
@@ -122,7 +126,8 @@ const day = (iso: string) => iso.replace('T', ' ').slice(0, 16) + ' UTC';
 const defectTotal = (b: Build) => Object.values(b.openDefects).reduce((a, n) => a + n, 0);
 const buildLabel = (b: Build) => `#${b.number}${b.commit ? ` (${b.commit})` : ''}`;
 const link = (b: Build) => (b.url ? `[#${b.number}](${b.url})` : `#${b.number}`);
-const statusOf = (b: Build) => (b.failed ? '❌ Failing' : b.blocked ? '🚧 Partly verified' : '✅ Passing');
+const statusOf = (b: Build) =>
+  (b.unexpected ?? b.failed) ? '❌ Failing' : b.failed ? '✅ Passing (known defects)' : b.blocked ? '🚧 Partly verified' : '✅ Passing';
 
 fs.mkdirSync(path.join(OUT, 'charts'), { recursive: true });
 const recent = history.slice(-20);
@@ -144,7 +149,8 @@ const packTable = `| Pack | Passed | Failed | Blocked | Skipped |\n|---|---:|---
 const md = `# Build History
 
 Results of every CI build of [${REPO}](https://github.com/${REPO}), recorded automatically by GitHub Actions.
-Blocked = stopped by Shopify bot protection before the test could check anything (not a failure, never a defect).
+Failed = a real finding. Failures linked to an open defect are expected and do not fail the build ("Passing (known defects)"); any other failure does.
+Blocked = stopped by Shopify bot protection, or an AI check the Claude API could not run, before the test could check anything (not a failure, never a defect).
 Pass rate is over verified tests (excludes skipped and blocked).
 
 ![Results per build](charts/build-results.svg)
