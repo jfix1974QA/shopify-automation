@@ -34,7 +34,9 @@ jobs:
   # traffic across IPs, which keeps Shopify's per-IP rate limiting from kicking in.
   test:
     name: ${{ matrix.pack }}
-    runs-on: ubuntu-latest
+    # Pinned: Playwright installs WebKit system libraries by Ubuntu release, and ubuntu-latest moving to a new
+    # image (26.04) broke that step. Move to a newer image only when Playwright supports it.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -106,7 +108,7 @@ jobs:
     name: Test report
     needs: test
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # commit refreshed qa-reports/
       issues: write
