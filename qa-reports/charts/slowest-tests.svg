@@ -10,24 +10,24 @@
 <title>Slowest 10 tests</title>
 <rect width="720" height="284" rx="8" fill="var(--surface)"/>
 <text x="190" y="28" font-size="12" fill="var(--ink)" text-anchor="end">NF-07 (non-functional)</text>
-<rect x="200" y="16" width="440.0" height="16" rx="3" fill="var(--s1)"><title>NF-07 (non-functional): 52.2s</title></rect>
-<text x="646.0" y="28" font-size="12" fill="var(--ink-2)">52.2s</text><text x="190" y="54" font-size="12" fill="var(--ink)" text-anchor="end">NF-14 (non-functional)</text>
-<rect x="200" y="42" width="102.0" height="16" rx="3" fill="var(--s1)"><title>NF-14 (non-functional): 12.1s</title></rect>
-<text x="308.0" y="54" font-size="12" fill="var(--ink-2)">12.1s</text><text x="190" y="80" font-size="12" fill="var(--ink)" text-anchor="end">REG-03 (regression)</text>
-<rect x="200" y="68" width="56.1" height="16" rx="3" fill="var(--s1)"><title>REG-03 (regression): 6.7s</title></rect>
-<text x="262.1" y="80" font-size="12" fill="var(--ink-2)">6.7s</text><text x="190" y="106" font-size="12" fill="var(--ink)" text-anchor="end">REG-05 (regression)</text>
-<rect x="200" y="94" width="52.2" height="16" rx="3" fill="var(--s1)"><title>REG-05 (regression): 6.2s</title></rect>
-<text x="258.2" y="106" font-size="12" fill="var(--ink-2)">6.2s</text><text x="190" y="132" font-size="12" fill="var(--ink)" text-anchor="end">REG-04 (regression)</text>
-<rect x="200" y="120" width="47.5" height="16" rx="3" fill="var(--s1)"><title>REG-04 (regression): 5.6s</title></rect>
-<text x="253.5" y="132" font-size="12" fill="var(--ink-2)">5.6s</text><text x="190" y="158" font-size="12" fill="var(--ink)" text-anchor="end">NF-05 (non-functional)</text>
-<rect x="200" y="146" width="43.1" height="16" rx="3" fill="var(--s1)"><title>NF-05 (non-functional): 5.1s</title></rect>
-<text x="249.1" y="158" font-size="12" fill="var(--ink-2)">5.1s</text><text x="190" y="184" font-size="12" fill="var(--ink)" text-anchor="end">REG-01 (regression)</text>
-<rect x="200" y="172" width="42.9" height="16" rx="3" fill="var(--s1)"><title>REG-01 (regression): 5.1s</title></rect>
-<text x="248.9" y="184" font-size="12" fill="var(--ink-2)">5.1s</text><text x="190" y="210" font-size="12" fill="var(--ink)" text-anchor="end">REG-02 (regression)</text>
-<rect x="200" y="198" width="38.2" height="16" rx="3" fill="var(--s1)"><title>REG-02 (regression): 4.5s</title></rect>
-<text x="244.2" y="210" font-size="12" fill="var(--ink-2)">4.5s</text><text x="190" y="236" font-size="12" fill="var(--ink)" text-anchor="end">FN-14 (functional)</text>
-<rect x="200" y="224" width="34.1" height="16" rx="3" fill="var(--s1)"><title>FN-14 (functional): 4.0s</title></rect>
-<text x="240.1" y="236" font-size="12" fill="var(--ink-2)">4.0s</text><text x="190" y="262" font-size="12" fill="var(--ink)" text-anchor="end">FN-18 (functional)</text>
-<rect x="200" y="250" width="33.1" height="16" rx="3" fill="var(--s1)"><title>FN-18 (functional): 3.9s</title></rect>
-<text x="239.1" y="262" font-size="12" fill="var(--ink-2)">3.9s</text>
+<rect x="200" y="16" width="440.0" height="16" rx="3" fill="var(--s1)"><title>NF-07 (non-functional): 52.5s</title></rect>
+<text x="646.0" y="28" font-size="12" fill="var(--ink-2)">52.5s</text><text x="190" y="54" font-size="12" fill="var(--ink)" text-anchor="end">NF-14 (non-functional)</text>
+<rect x="200" y="42" width="112.9" height="16" rx="3" fill="var(--s1)"><title>NF-14 (non-functional): 13.5s</title></rect>
+<text x="318.9" y="54" font-size="12" fill="var(--ink-2)">13.5s</text><text x="190" y="80" font-size="12" fill="var(--ink)" text-anchor="end">UI-AI-01 (ui)</text>
+<rect x="200" y="68" width="72.7" height="16" rx="3" fill="var(--s1)"><title>UI-AI-01 (ui): 8.7s</title></rect>
+<text x="278.7" y="80" font-size="12" fill="var(--ink-2)">8.7s</text><text x="190" y="106" font-size="12" fill="var(--ink)" text-anchor="end">REG-03 (regression)</text>
+<rect x="200" y="94" width="70.0" height="16" rx="3" fill="var(--s1)"><title>REG-03 (regression): 8.4s</title></rect>
+<text x="276.0" y="106" font-size="12" fill="var(--ink-2)">8.4s</text><text x="190" y="132" font-size="12" fill="var(--ink)" text-anchor="end">UI-AI-01 (ui-mobile)</text>
+<rect x="200" y="120" width="66.5" height="16" rx="3" fill="var(--s1)"><title>UI-AI-01 (ui-mobile): 7.9s</title></rect>
+<text x="272.5" y="132" font-size="12" fill="var(--ink-2)">7.9s</text><text x="190" y="158" font-size="12" fill="var(--ink)" text-anchor="end">UI-05 (ui)</text>
+<rect x="200" y="146" width="60.1" height="16" rx="3" fill="var(--s1)"><title>UI-05 (ui): 7.2s</title></rect>
+<text x="266.1" y="158" font-size="12" fill="var(--ink-2)">7.2s</text><text x="190" y="184" font-size="12" fill="var(--ink)" text-anchor="end">UI-AI-04 (ui)</text>
+<rect x="200" y="172" width="56.2" height="16" rx="3" fill="var(--s1)"><title>UI-AI-04 (ui): 6.7s</title></rect>
+<text x="262.2" y="184" font-size="12" fill="var(--ink-2)">6.7s</text><text x="190" y="210" font-size="12" fill="var(--ink)" text-anchor="end">NF-05 (non-functional)</text>
+<rect x="200" y="198" width="55.2" height="16" rx="3" fill="var(--s1)"><title>NF-05 (non-functional): 6.6s</title></rect>
+<text x="261.2" y="210" font-size="12" fill="var(--ink-2)">6.6s</text><text x="190" y="236" font-size="12" fill="var(--ink)" text-anchor="end">REG-01 (regression)</text>
+<rect x="200" y="224" width="53.6" height="16" rx="3" fill="var(--s1)"><title>REG-01 (regression): 6.4s</title></rect>
+<text x="259.6" y="236" font-size="12" fill="var(--ink-2)">6.4s</text><text x="190" y="262" font-size="12" fill="var(--ink)" text-anchor="end">REG-05 (regression)</text>
+<rect x="200" y="250" width="50.5" height="16" rx="3" fill="var(--s1)"><title>REG-05 (regression): 6.0s</title></rect>
+<text x="256.5" y="262" font-size="12" fill="var(--ink-2)">6.0s</text>
 </svg>
