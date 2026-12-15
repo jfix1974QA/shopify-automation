@@ -13,6 +13,7 @@ Pass rate is over verified tests (excludes skipped and blocked).
 
 | Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Pass rate | Open defects | Time | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [#42](https://github.com/jfix1974QA/shopify-automation/actions/runs/49427417136) | 2026-12-15 00:15 UTC | [`0808627`](https://github.com/jfix1974QA/shopify-automation/commit/0808627) | schedule | 89 | 52 | 4 | 26 | 7 | 92.9% | 5 | 4m 36s | ✅ Passing (known defects) |
 | [#41](https://github.com/jfix1974QA/shopify-automation/actions/runs/49161843232) | 2026-12-13 20:47 UTC | [`3543b30`](https://github.com/jfix1974QA/shopify-automation/commit/3543b30) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 34s | ✅ Passing (known defects) |
 | [#40](https://github.com/jfix1974QA/shopify-automation/actions/runs/49028416762) | 2026-12-12 21:27 UTC | [`2978e92`](https://github.com/jfix1974QA/shopify-automation/commit/2978e92) | schedule | 89 | 52 | 5 | 25 | 7 | 91.2% | 5 | 4m 9s | ✅ Passing (known defects) |
 | [#39](https://github.com/jfix1974QA/shopify-automation/actions/runs/48891934722) | 2026-12-11 22:45 UTC | [`2752627`](https://github.com/jfix1974QA/shopify-automation/commit/2752627) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 42s | ✅ Passing (known defects) |
@@ -52,13 +53,13 @@ Pass rate is over verified tests (excludes skipped and blocked).
 | [#2](https://github.com/jfix1974QA/shopify-automation/actions/runs/42827257169) | 2026-11-10 13:44 UTC | [`6b424bc`](https://github.com/jfix1974QA/shopify-automation/commit/6b424bc) | workflow_dispatch | 89 | 53 | 5 | 24 | 7 | 91.4% | 6 | 12m 48s | ❌ Failing |
 | [#1](https://github.com/jfix1974QA/shopify-automation/actions/runs/42822779517) | 2026-11-10 13:14 UTC | [`2eaea0b`](https://github.com/jfix1974QA/shopify-automation/commit/2eaea0b) | push | 89 | 52 | 7 | 23 | 7 | 88.1% | 6 | 21m 25s | ❌ Failing |
 
-## Latest build by pack ([#41](https://github.com/jfix1974QA/shopify-automation/actions/runs/49161843232))
+## Latest build by pack ([#42](https://github.com/jfix1974QA/shopify-automation/actions/runs/49427417136))
 
 | Pack | Passed | Failed | Blocked | Skipped |
 |---|---:|---:|---:|---:|
 | ui | 9 | 2 | 0 | 1 |
-| ui-mobile | 9 | 1 | 0 | 2 |
-| functional | 13 | 0 | 11 | 4 |
+| ui-mobile | 10 | 0 | 0 | 2 |
+| functional | 14 | 0 | 10 | 4 |
 | non-functional | 13 | 2 | 0 | 0 |
 | api | 1 | 0 | 16 | 0 |
 | regression | 5 | 0 | 0 | 0 |
