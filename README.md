@@ -294,6 +294,7 @@ Updated automatically by CI after every build.
 
 | Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Pass rate | Open defects | Time | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [#45](https://github.com/jfix1974QA/shopify-automation/actions/runs/50050433943) | 2026-12-17 12:14 UTC | [`0dc7619`](https://github.com/jfix1974QA/shopify-automation/commit/0dc7619) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 5m 11s | ✅ Passing (known defects) |
 | [#44](https://github.com/jfix1974QA/shopify-automation/actions/runs/49848455995) | 2026-12-16 16:37 UTC | [`f55b1ac`](https://github.com/jfix1974QA/shopify-automation/commit/f55b1ac) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 25s | ✅ Passing (known defects) |
 | [#43](https://github.com/jfix1974QA/shopify-automation/actions/runs/49696157535) | 2026-12-16 01:49 UTC | [`8cec467`](https://github.com/jfix1974QA/shopify-automation/commit/8cec467) | schedule | 89 | 51 | 4 | 27 | 7 | 92.7% | 5 | 4m 45s | ✅ Passing (known defects) |
 | [#42](https://github.com/jfix1974QA/shopify-automation/actions/runs/49427417136) | 2026-12-15 00:15 UTC | [`0808627`](https://github.com/jfix1974QA/shopify-automation/commit/0808627) | schedule | 89 | 52 | 4 | 26 | 7 | 92.9% | 5 | 4m 36s | ✅ Passing (known defects) |
@@ -303,7 +304,6 @@ Updated automatically by CI after every build.
 | [#37](https://github.com/jfix1974QA/shopify-automation/actions/runs/48603792076) | 2026-12-10 17:24 UTC | [`4a8d804`](https://github.com/jfix1974QA/shopify-automation/commit/4a8d804) | push | 65 | 33 | 2 | 26 | 4 | 94.3% | 5 | 5m 54s | ✅ Passing (known defects) |
 | [#34](https://github.com/jfix1974QA/shopify-automation/actions/runs/48496979647) | 2026-12-10 07:35 UTC | [`4dc9c83`](https://github.com/jfix1974QA/shopify-automation/commit/4dc9c83) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 27s | ❌ Failing |
 | [#33](https://github.com/jfix1974QA/shopify-automation/actions/runs/48252613924) | 2026-12-09 07:30 UTC | [`898f77e`](https://github.com/jfix1974QA/shopify-automation/commit/898f77e) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 27s | ❌ Failing |
-| [#32](https://github.com/jfix1974QA/shopify-automation/actions/runs/48006795228) | 2026-12-08 06:59 UTC | [`ad962e4`](https://github.com/jfix1974QA/shopify-automation/commit/ad962e4) | schedule | 89 | 46 | 9 | 27 | 7 | 83.6% | 6 | 4m 23s | ❌ Failing |
 
 [Full build history →](qa-reports/build-history.md)
 <!-- BUILDS:END -->
@@ -362,7 +362,7 @@ budgets met, security checks pass, no flaky tests.
 ## Metrics
 
 <!-- METRICS:START -->
-_Latest build [#44](https://github.com/jfix1974QA/shopify-automation/actions/runs/49848455995) · 2026-12-16 16:37 UTC · commit `f55b1ac` · updated automatically by CI_
+_Latest build [#45](https://github.com/jfix1974QA/shopify-automation/actions/runs/50050433943) · 2026-12-17 12:14 UTC · commit `0dc7619` · updated automatically by CI_
 
 | Metric | Value |
 |---|---|
@@ -371,7 +371,7 @@ _Latest build [#44](https://github.com/jfix1974QA/shopify-automation/actions/run
 | Pass rate (verified tests) | **90.9%** |
 | Requirements covered | **23/23** |
 | Open defects | **5** (Critical 0 · High 0 · Medium 4 · Low 1) |
-| CI build time | **4m 25s** (whole pipeline; packs run in parallel) |
+| CI build time | **5m 11s** (whole pipeline; packs run in parallel) |
 
 | Pack | Passed | Failed | Blocked | Skipped |
 |---|---:|---:|---:|---:|
