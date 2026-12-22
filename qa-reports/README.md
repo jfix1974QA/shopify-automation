@@ -1,6 +1,6 @@
 # QA Reports: https://james-qa-shop.myshopify.com
 
-Generated from the automated test run on **2026-12-22 09:59 UTC**.
+Generated from the automated test run on **2026-12-22 10:07 UTC**.
 
 | Report | Contents | Markdown | HTML |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Generated from the automated test run on **2026-12-22 09:59 UTC**.
 | 3. Defect and QA summary | 7 defects with severity, evidence, root cause, recommendations; quality gates and verdict | [view](3-defect-and-qa-summary.md) | [html](3-defect-and-qa-summary.html) |
 | Build history | Results of every CI build, with trend charts | [view](build-history.md) | [html](build-history.html) |
 
-**Headline:** 77 passed, 5 failed, 1 flaky, 7 skipped of 90 executions (83 verified; 94% of those passed) · 7 defects · QA verdict: **Release with known issues**.
+**Headline:** 72 passed, 7 failed, 4 flaky, 7 skipped of 90 executions (83 verified; 91.6% of those passed) · 7 defects · QA verdict: **Release with known issues**.
 
 The Markdown files render on GitHub with their charts. The HTML files are richer (hover details, dark mode); open them locally or publish `qa-reports/` with GitHub Pages.
 Rebuild after a test run with `npm run qa-reports`.

@@ -2,7 +2,7 @@
 
 [Index](README.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:59 UTC · **Defects raised:** 7 · **Quality gates met:** 5/8
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 10:07 UTC · **Defects raised:** 7 · **Quality gates met:** 4/8
 
 ## QA verdict: Release with known issues
 
@@ -10,14 +10,14 @@
 
 | Quality gate | Actual | Status |
 |---|---|---|
-| Overall pass rate ≥ 95% | 94% | ❌ Not met |
+| Overall pass rate ≥ 95% | 91.6% | ❌ Not met |
 | All P1 (high-priority) tests pass | 24/24 verified passing | ✅ Met |
 | All planned tests executed (none blocked) | 0 blocked | ✅ Met |
 | No open Critical or High defects | 0 open | ✅ Met |
 | No serious/critical accessibility violations | Failed | ❌ Not met |
-| Performance budgets met | 3/3 pages | ✅ Met |
+| Performance budgets met | 2/3 pages | ❌ Not met |
 | Security checks pass | 5/5 | ✅ Met |
-| No flaky tests | 1 | ❌ Not met |
+| No flaky tests | 4 | ❌ Not met |
 
 ## Defects at a glance
 
@@ -53,7 +53,7 @@ Severity scale: **Critical** blocks purchasing or exposes data · **High** break
 | Area | Accessibility |
 | Found by | `NF-05` |
 | Environment | james-qa-shop.myshopify.com, Dawn theme; Chromium (desktop) with axe-core 4.x; reproduced on home, /collections/all and product pages |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Preconditions:** At least one product on sale (compare-at price set), e.g. The Collection Snowboard: Liquid.
 
@@ -113,7 +113,7 @@ Pages: /, /collections/all, /products/the-collection-snowboard-liquid
 | Area | Content |
 | Found by | `UI-AI-04`, `NF-07` |
 | Environment | james-qa-shop.myshopify.com catalogue (13 products) as served by the storefront on the test date |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/products/the-collection-snowboard-liquid.
@@ -173,7 +173,7 @@ the-compare-at-price-snowboard: Product description is empty.
 | Area | Content |
 | Found by | `UI-AI-01` |
 | Environment | james-qa-shop.myshopify.com home page; desktop Chrome and iPhone 14 (WebKit) |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/.
@@ -186,12 +186,12 @@ the-compare-at-price-snowboard: Product description is empty.
 
 **Evidence**
 
-<img src="evidence/def-003-ui-ai-01-ui.png" alt="Home page hero during UI-AI-01 (desktop): &quot;A Test Store to facilitate AI Assisted Test Automation&quot;" width="480">
+<img src="evidence/ui-ai-01-ui.png" alt="Home page hero during UI-AI-01 (desktop): &quot;A Test Store to facilitate AI Assisted Test Automation&quot;" width="480">
 
 *Home page hero during UI-AI-01 (desktop): "A Test Store to facilitate AI Assisted Test Automation"*
 
 
-<img src="evidence/ui-ai-01-ui-mobile.png" alt="Home page during UI-AI-01 (iPhone 14)" width="480">
+<img src="evidence/def-003-ui-ai-01-ui-mobile.png" alt="Home page during UI-AI-01 (iPhone 14)" width="480">
 
 *Home page during UI-AI-01 (iPhone 14)*
 
@@ -232,7 +232,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | SEO |
 | Found by | `NF-07` |
 | Environment | james-qa-shop.myshopify.com; page HTML <head> on the test date |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ and view the page source (Ctrl+U).
@@ -282,7 +282,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | SEO |
 | Found by | `NF-07` |
 | Environment | james-qa-shop.myshopify.com; page HTML <head> on the test date |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ and view the page source.
@@ -329,7 +329,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | Security |
 | Found by | `NF-11` |
 | Environment | james-qa-shop.myshopify.com; Chromium; cookie set after adding an item to the cart |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ in Chrome and open DevTools > Application > Cookies.
@@ -386,7 +386,7 @@ No theme change was made, so the fix came from Shopify's platform cart code.
 | Area | Cart |
 | Found by | `FN-29` |
 | Environment | james-qa-shop.myshopify.com cart page, Dawn theme; Chromium (desktop) on GitHub Actions. Found on 2026-12-22 by FN-07 in CI run 51 and reproduced on its automatic retry |
-| Reported | 2026-12-22 09:59 UTC |
+| Reported | 2026-12-22 10:07 UTC |
 
 **Preconditions:** At least one item in the cart.
 

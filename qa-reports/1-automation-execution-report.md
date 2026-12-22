@@ -2,13 +2,13 @@
 
 [Index](README.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:59 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51028384179) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 10:07 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51029839635) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Verified | Pass rate (of verified) | Requirements fully verified | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 78 | 90 | 77 | 5 | 0 | 1 | 7 | **83 of 90** | **94%** | 20/23 | 1m 56s |
+| 78 | 90 | 72 | 7 | 0 | 4 | 7 | **83 of 90** | **91.6%** | 20/23 | 2m 52s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -21,13 +21,13 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 9 | 1 | 0 | 1 | 1 | 90.9% | 39.7s |
-| UI (mobile) | 12 | 9 | 1 | 0 | 0 | 2 | 90% | 30.4s |
-| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 19s |
-| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 33s |
-| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 31.5s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 33.7s |
-| **Total** | **90** | **77** | **5** | **0** | **1** | **7** | **94%** | **5m 7s** |
+| UI (desktop) | 12 | 8 | 2 | 0 | 1 | 1 | 81.8% | 1m 45s |
+| UI (mobile) | 12 | 7 | 1 | 0 | 2 | 2 | 90% | 1m 41s |
+| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 12s |
+| Non-functional | 15 | 11 | 3 | 0 | 1 | 0 | 80% | 2m 16s |
+| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 34.7s |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 41.5s |
+| **Total** | **90** | **72** | **7** | **0** | **4** | **7** | **91.6%** | **8m 10s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
@@ -38,12 +38,12 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 | Priority | Passed | Failed | Blocked | Flaky | Skipped |
 |---|---:|---:|---:|---:|---:|
 | P1 (high) | 24 | 0 | 0 | 0 | 0 |
-| P2 (medium) | 38 | 3 | 0 | 1 | 5 |
+| P2 (medium) | 33 | 5 | 0 | 4 | 5 |
 | P3 (low) | 15 | 2 | 0 | 0 | 2 |
 
 ## Test coverage
 
-**23 of 23** store requirements have automated tests; **20** were fully verified in this run (every mapped test produced a result) and **18** pass completely.
+**23 of 23** store requirements have automated tests; **20** were fully verified in this run (every mapped test produced a result) and **17** pass completely.
 Coverage includes **37** edge/negative test cases, **4** Claude-powered checks and **16** regression-tagged tests.
 
 ![coverage-by-requirement](charts/coverage-by-requirement.svg)
@@ -52,7 +52,7 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 
 | ID | Area | Requirement | Test cases | Executions | Passed | Failed | Blocked | Skipped | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
-| R01 | Storefront | Home page renders correctly | UI-01, UI-05, UI-AI-01, REG-03 | 7 | 6 | 1 | 0 | 0 | ❌ Failing |
+| R01 | Storefront | Home page renders correctly | UI-01, UI-05, UI-AI-01, REG-03 | 7 | 5 | 2 | 0 | 0 | ❌ Failing |
 | R02 | Storefront | Navigation and menus | UI-01, UI-07, REG-01 | 5 | 4 | 0 | 0 | 1 | ✅ Passing |
 | R03 | Product | Product page content | UI-02, FN-01, UI-AI-02, REG-04, NF-08 | 7 | 7 | 0 | 0 | 0 | ✅ Passing |
 | R04 | Product | Product variants | FN-05, FN-27 | 2 | 2 | 0 | 0 | 0 | ✅ Passing |
@@ -67,7 +67,7 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 | R13 | Storefront | Contact form | FN-14 | 1 | 1 | 0 | 0 | 0 | ✅ Passing |
 | R14 | Storefront | Responsive and mobile layout | UI-06, UI-07 | 2 | 2 | 0 | 0 | 0 | ✅ Passing |
 | R15 | Quality | Accessibility (WCAG 2.1 AA) | NF-05, NF-06, UI-08 | 4 | 2 | 1 | 0 | 1 | ❌ Failing |
-| R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 4 | 0 | 0 | 0 | ✅ Passing |
+| R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 3 | 1 | 0 | 0 | ❌ Failing |
 | R17 | Quality | Reliability and error handling | NF-04, NF-12, NF-15, API-03, API-14 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R18 | Quality | Security | NF-09, NF-10, NF-11, NF-13, FN-24 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R19 | Quality | SEO | NF-07, NF-08 | 2 | 1 | 1 | 0 | 0 | ❌ Failing |
@@ -85,9 +85,11 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 | Test | Pack | Priority | Failure |
 |---|---|---|---|
 | FN-29 pressing Enter in the quantity box keeps the shopper on the cart page | functional | P2 | Error: pressing Enter in the quantity box sent the shopper to checkout |
+| NF-01 home page loads within performance budget | non-functional | P2 | Error: ttfbMs 5868 exceeds budget 1500 |
 | NF-05 no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Error: / |
 | NF-07 key pages have title, meta description, canonical and social image | non-functional | P3 | Error: /: meta description |
-| UI-AI-04 product descriptions have no typos or placeholder text | ui | P3 | Error: the-collection-snowboard-liquid: Product description is empty. |
+| UI-AI-01 home page looks like a working, professional store | ui | P2 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
+| UI-AI-04 product descriptions have no typos or placeholder text | ui | P3 | Error: the-collection-snowboard-liquid: Description is empty. |
 | UI-AI-01 home page looks like a working, professional store | ui-mobile | P2 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
 
 See [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects raised.
