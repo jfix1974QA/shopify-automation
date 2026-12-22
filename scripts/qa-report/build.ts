@@ -212,8 +212,8 @@ a{color:var(--s1)} details>summary{cursor:pointer}
 ${body}
 </main></body></html>`;
 }
-const NAV_HTML = `<a href="index.html">Index</a><a href="1-automation-execution-report.html">1. Execution report</a><a href="2-test-scripts-and-scenarios.html">2. Test scripts &amp; scenarios</a><a href="3-defect-and-qa-summary.html">3. Defect &amp; QA summary</a>`;
-const NAV_MD = `[Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)`;
+const NAV_HTML = `<a href="index.html">Index</a>`;
+const NAV_MD = `[Index](README.md)`;
 const SUBTITLE = `${esc(String(env.store))} · run ${esc(runDate)} · ${esc(String(env.ci))}${env.commit ? ' · commit ' + esc(String(env.commit)) : ''}`;
 
 // =====================================================================

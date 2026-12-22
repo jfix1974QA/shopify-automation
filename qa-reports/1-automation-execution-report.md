@@ -1,6 +1,6 @@
 # 1. Automation Execution Report
 
-[Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
+[Index](README.md)
 
 **Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:49 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51026427384) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 

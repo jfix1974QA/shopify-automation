@@ -1,6 +1,6 @@
 # 3. Defect and QA Summary
 
-[Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
+[Index](README.md)
 
 **Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:49 UTC · **Defects raised:** 7 · **Quality gates met:** 5/8
 
