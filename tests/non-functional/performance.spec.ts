@@ -22,6 +22,9 @@ async function measure(page: import('@playwright/test').Page, path: string): Pro
   expect(res?.status(), `${path} should load normally`).toBe(200);
   return page.evaluate(async () => {
     const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    // A server can send a quick "103 Early Hints" reply before the page itself, and responseStart times that one.
+    // finalResponseHeadersStart is when the real response began.
+    const firstByte = (nav as PerformanceNavigationTiming & { finalResponseHeadersStart?: number }).finalResponseHeadersStart || nav.responseStart;
     const lcp = await new Promise<number>((resolve) => {
       let value = 0;
       new PerformanceObserver((list) => {
@@ -33,10 +36,10 @@ async function measure(page: import('@playwright/test').Page, path: string): Pro
       .getEntriesByType('resource')
       .reduce((sum, r) => sum + ((r as PerformanceResourceTiming).transferSize || 0), nav.transferSize || 0);
     return {
-      ttfbMs: Math.round(nav.responseStart - nav.requestStart),
-      domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd - nav.responseStart),
-      loadMs: Math.round(nav.loadEventEnd - nav.responseStart),
-      lcpMs: Math.round(Math.max(0, lcp - nav.responseStart)),
+      ttfbMs: Math.round(firstByte - nav.requestStart),
+      domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd - firstByte),
+      loadMs: Math.round(nav.loadEventEnd - firstByte),
+      lcpMs: Math.round(Math.max(0, lcp - firstByte)),
       pageWeightKb: Math.round(bytes / 1024),
     };
   });
