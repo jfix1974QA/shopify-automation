@@ -1,6 +1,8 @@
 .ai-cache/
 .env
 blob-report/
+tests/**/__screenshots__/win32/
+tests/**/__screenshots__/darwin/
 node_modules/
 playwright-report/
 reports/

@@ -1,6 +1,7 @@
 import { chromium, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import { config } from './config';
+import { attachCrawlerAccess, crawlerAccessStatus } from './utils/crawlerAccess';
 
 export const STORAGE_STATE = '.ai-cache/storage-state.json';
 
@@ -12,6 +13,9 @@ export default async function globalSetup() {
   fs.mkdirSync('.ai-cache', { recursive: true });
   const browser = await chromium.launch();
   const context = await browser.newContext({ baseURL: config.storeUrl });
+  await attachCrawlerAccess(context);
+  const access = crawlerAccessStatus();
+  console.log(`${!access.ok && process.env.CI ? '::warning::' : ''}${access.message}`);
   const page = await context.newPage();
 
   await page.goto('/', { waitUntil: 'domcontentloaded' });

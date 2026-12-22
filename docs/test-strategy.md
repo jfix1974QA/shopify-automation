@@ -44,7 +44,7 @@
 | Pack | Level / type | Tests | Tagging |
 |---|---|---:|---|
 | UI | System, UI and visual | 12 (desktop + mobile = 24 runs) | `@ui`, `@ai` |
-| Functional | System, functional | 28 | `@functional` |
+| Functional | System, functional | 29 | `@functional` |
 | Non-functional | Performance, accessibility, SEO, security | 15 | `@non-functional`, `@performance`, `@a11y`, `@seo`, `@security` |
 | API | Integration, API contract and negative | 17 | `@api` |
 | Regression | End-to-end journeys and visual baselines | 5 (+15 tagged in other packs) | `@regression`, `@visual` |
@@ -108,11 +108,11 @@ recommendation and acceptance criteria for closure.
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Shopify bot protection (Cloudflare) challenges automated traffic, especially from shared CI IPs | Tests cannot run | Pacing, single login, in-browser requests, fail-fast challenge guard, *Blocked* status; recommended: Storefront API token for the API pack or a self-hosted runner |
+| Shopify bot protection (Cloudflare) challenges automated traffic, especially from shared CI IPs | Tests cannot run | Pacing, single login, in-browser requests, fail-fast challenge guard, *Blocked* status; Shopify crawler access signature (owner-approved test traffic, renewed every 90 days) |
 | Theme updates change markup | Locator failures | Page objects with fallbacks and Claude self-healing |
 | Development-store sample data | Content defects that would not exist in production | Reported as defects so they are tracked to launch |
 | AI false positives or negatives | Wrong verdicts | Structured output, confidence threshold, evidence attached, human triage |
-| Visual baselines differ by OS | False visual failures | Baselines stored per platform; CI records Linux baselines |
+| Visual baselines differ by OS | False visual failures | Baselines stored per platform; approved Linux baselines are committed and a missing one fails CI |
 
 ## 9. Deliverables
 

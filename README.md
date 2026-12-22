@@ -18,9 +18,10 @@ and QA reports, defects and build history published automatically for every buil
 
 <p align="center">
   <a href="https://github.com/jfix1974QA/shopify-automation/actions/workflows/storefront-tests.yml"><img alt="Storefront tests" src="https://github.com/jfix1974QA/shopify-automation/actions/workflows/storefront-tests.yml/badge.svg"></a>
-  <img alt="Pass rate" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fpass-rate.json">
+  <img alt="Pass rate of verified tests" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fpass-rate.json">
   <img alt="Tests" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Ftests.json">
-  <img alt="Requirements covered" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fcoverage.json">
+  <img alt="Tests verified" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fverified.json">
+  <img alt="Requirements verified" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fcoverage.json">
   <img alt="Open defects" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjfix1974QA%2Fshopify-automation%2Fmain%2Fqa-reports%2Fbadges%2Fdefects.json">
 </p>
 
@@ -32,7 +33,7 @@ and QA reports, defects and build history published automatically for every buil
   <a href="docs/test-strategy.md">Test strategy</a>
 </p>
 
-> **About the results:** this framework found **6 real defects** in the store (1 since fixed and verified by re-test) (accessibility, SEO, content and security),
+> **About the results:** this framework found **7 real defects** in the store (accessibility, SEO, content, security and cart usability; 1 since fixed and verified by re-test),
 > each raised as a [GitHub issue](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug). Tests that
 > catch an open defect keep running and stay visible as *Failed* in every report, but they are expected, so they do
 > not turn the build red. The build fails only on a **new** failure that is not yet linked to a defect.
@@ -61,11 +62,16 @@ It shows the full quality engineering lifecycle: test design, automation, execut
 
 **What it does**
 
-- **77 automated test cases in 5 packs**: UI (desktop and iPhone), Functional, Non-functional (performance, accessibility, SEO, security), API and Regression, including **37 edge and negative cases**.
+- **78 automated test cases in 5 packs**: UI (desktop and iPhone), Functional, Non-functional (performance, accessibility, SEO, security), API and Regression, including **37 edge and negative cases**.
 - **AI-assisted testing with Claude**: plain-English visual assertions, product copy review, self-healing locators, and a generator that drafts new Playwright specs from a live page.
 - **CI/CD with GitHub Actions**: every push, nightly schedule or manual run executes each pack on its own runner in parallel, merges the results, publishes reports and raises defects as GitHub issues.
 - **QA deliverables for every build**: an execution report with coverage, test scripts with steps and actual results, a defect and QA summary with evidence and recommendations, and a build-by-build history. Published to **[GitHub Pages](https://jfix1974qa.github.io/shopify-automation/)**.
-- **6 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
+- **7 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36 and #46](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
+
+**Known limitations**
+
+- **Shopify bot protection** challenges automated traffic from CI servers. Until build #49 it blocked 16 of the 17 API tests in almost every build, along with several cart tests. Those tests are reported as *Blocked*, never as passed, and each build shows how many runs were actually **verified**. The framework supports Shopify's [crawler access signature](https://help.shopify.com/en/manual/promoting-marketing/seo/crawling-your-store), which lets a store owner approve their own test traffic.
+- **Green does not mean fully tested.** The *Storefront tests* badge means "no new, unexplained failures". Read it together with the *tests verified* badge.
 
 **Tech stack**
 
@@ -278,9 +284,9 @@ flowchart LR
 | Report | QA reports and build history are generated, uploaded as the `test-report` artifact (30 days) and committed to `main` (`[skip ci]`) |
 | Publish | GitHub Pages serves the reports; the README badges and [Build results](#build-results) update automatically |
 | Defects | Confirmed defects from `qa/defects.json` are raised as issues with full detail; new unlinked failures are raised as `needs-triage`; bot-protection blocks are never raised |
-| Gate | The build fails on any new failure not linked to an open defect in `qa/defects.json`, or if a pack produces no results. Known-defect failures are listed as expected; bot-protection blocks and Claude API outages are warnings; a linked test that starts passing raises a "re-test and close" warning |
+| Gate | The build fails on any new failure not linked to an open defect in `qa/defects.json`, or if a pack produces no results. Known-defect failures are listed as expected; bot-protection blocks and Claude API outages are warnings; a missing or changed visual baseline is a failure; a linked test that starts passing raises a "re-test and close" warning |
 
-**Secrets:** `STORE_PASSWORD` and `ANTHROPIC_API_KEY` (repository secrets), `STORE_URL` (variable).
+**Secrets:** `STORE_PASSWORD`, `ANTHROPIC_API_KEY`, and the crawler access pair `SHOPIFY_SIGNATURE_INPUT` and `SHOPIFY_SIGNATURE` (repository secrets), `STORE_URL` (variable). The signature is stripped from traces before reports are uploaded.
 Workflow: [`.github/workflows/storefront-tests.yml`](.github/workflows/storefront-tests.yml).
 
 ---
@@ -292,23 +298,23 @@ Updated automatically by CI after every build.
 <!-- BUILDS:START -->
 ![Results per build](qa-reports/charts/build-results.svg)
 
-| Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Pass rate | Open defects | Time | Status |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| [#49](https://github.com/jfix1974QA/shopify-automation/actions/runs/50817138540) | 2026-12-21 14:01 UTC | [`828b4cf`](https://github.com/jfix1974QA/shopify-automation/commit/828b4cf) | schedule | 89 | 53 | 4 | 25 | 7 | 93% | 5 | 4m 31s | ✅ Passing (known defects) |
-| [#48](https://github.com/jfix1974QA/shopify-automation/actions/runs/50619366262) | 2026-12-20 11:30 UTC | [`6928a9d`](https://github.com/jfix1974QA/shopify-automation/commit/6928a9d) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 24s | ✅ Passing (known defects) |
-| [#47](https://github.com/jfix1974QA/shopify-automation/actions/runs/50481375885) | 2026-12-19 11:23 UTC | [`809bc30`](https://github.com/jfix1974QA/shopify-automation/commit/809bc30) | schedule | 89 | 51 | 5 | 26 | 7 | 91.1% | 5 | 4m 34s | ✅ Passing (known defects) |
-| [#46](https://github.com/jfix1974QA/shopify-automation/actions/runs/50289791947) | 2026-12-18 11:53 UTC | [`e0fa84c`](https://github.com/jfix1974QA/shopify-automation/commit/e0fa84c) | schedule | 89 | 51 | 5 | 26 | 7 | 91.1% | 5 | 4m 40s | ✅ Passing (known defects) |
-| [#45](https://github.com/jfix1974QA/shopify-automation/actions/runs/50050433943) | 2026-12-17 12:14 UTC | [`0dc7619`](https://github.com/jfix1974QA/shopify-automation/commit/0dc7619) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 5m 11s | ✅ Passing (known defects) |
-| [#44](https://github.com/jfix1974QA/shopify-automation/actions/runs/49848455995) | 2026-12-16 16:37 UTC | [`f55b1ac`](https://github.com/jfix1974QA/shopify-automation/commit/f55b1ac) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 25s | ✅ Passing (known defects) |
-| [#43](https://github.com/jfix1974QA/shopify-automation/actions/runs/49696157535) | 2026-12-16 01:49 UTC | [`8cec467`](https://github.com/jfix1974QA/shopify-automation/commit/8cec467) | schedule | 89 | 51 | 4 | 27 | 7 | 92.7% | 5 | 4m 45s | ✅ Passing (known defects) |
-| [#42](https://github.com/jfix1974QA/shopify-automation/actions/runs/49427417136) | 2026-12-15 00:15 UTC | [`0808627`](https://github.com/jfix1974QA/shopify-automation/commit/0808627) | schedule | 89 | 52 | 4 | 26 | 7 | 92.9% | 5 | 4m 36s | ✅ Passing (known defects) |
-| [#41](https://github.com/jfix1974QA/shopify-automation/actions/runs/49161843232) | 2026-12-13 20:47 UTC | [`3543b30`](https://github.com/jfix1974QA/shopify-automation/commit/3543b30) | schedule | 89 | 50 | 5 | 27 | 7 | 90.9% | 5 | 4m 34s | ✅ Passing (known defects) |
-| [#40](https://github.com/jfix1974QA/shopify-automation/actions/runs/49028416762) | 2026-12-12 21:27 UTC | [`2978e92`](https://github.com/jfix1974QA/shopify-automation/commit/2978e92) | schedule | 89 | 52 | 5 | 25 | 7 | 91.2% | 5 | 4m 9s | ✅ Passing (known defects) |
+| Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Verified | Pass rate of verified | Open defects | Time | Status |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [#49](https://github.com/jfix1974QA/shopify-automation/actions/runs/50817138540) | 2026-12-21 14:01 UTC | [`828b4cf`](https://github.com/jfix1974QA/shopify-automation/commit/828b4cf) | schedule | 89 | 53 | 4 | 25 | 7 | 57 of 89 (64%) | 93% | 5 | 4m 54s | 🚧 No new failures, partly verified |
+| [#48](https://github.com/jfix1974QA/shopify-automation/actions/runs/50619366262) | 2026-12-20 11:30 UTC | [`6928a9d`](https://github.com/jfix1974QA/shopify-automation/commit/6928a9d) | schedule | 89 | 50 | 5 | 27 | 7 | 55 of 89 (62%) | 90.9% | 5 | 4m 24s | 🚧 No new failures, partly verified |
+| [#47](https://github.com/jfix1974QA/shopify-automation/actions/runs/50481375885) | 2026-12-19 11:23 UTC | [`809bc30`](https://github.com/jfix1974QA/shopify-automation/commit/809bc30) | schedule | 89 | 51 | 5 | 26 | 7 | 56 of 89 (63%) | 91.1% | 5 | 4m 34s | 🚧 No new failures, partly verified |
+| [#46](https://github.com/jfix1974QA/shopify-automation/actions/runs/50289791947) | 2026-12-18 11:53 UTC | [`e0fa84c`](https://github.com/jfix1974QA/shopify-automation/commit/e0fa84c) | schedule | 89 | 51 | 5 | 26 | 7 | 56 of 89 (63%) | 91.1% | 5 | 4m 40s | 🚧 No new failures, partly verified |
+| [#45](https://github.com/jfix1974QA/shopify-automation/actions/runs/50050433943) | 2026-12-17 12:14 UTC | [`0dc7619`](https://github.com/jfix1974QA/shopify-automation/commit/0dc7619) | schedule | 89 | 50 | 5 | 27 | 7 | 55 of 89 (62%) | 90.9% | 5 | 5m 11s | 🚧 No new failures, partly verified |
+| [#44](https://github.com/jfix1974QA/shopify-automation/actions/runs/49848455995) | 2026-12-16 16:37 UTC | [`f55b1ac`](https://github.com/jfix1974QA/shopify-automation/commit/f55b1ac) | schedule | 89 | 50 | 5 | 27 | 7 | 55 of 89 (62%) | 90.9% | 5 | 4m 25s | 🚧 No new failures, partly verified |
+| [#43](https://github.com/jfix1974QA/shopify-automation/actions/runs/49696157535) | 2026-12-16 01:49 UTC | [`8cec467`](https://github.com/jfix1974QA/shopify-automation/commit/8cec467) | schedule | 89 | 51 | 4 | 27 | 7 | 55 of 89 (62%) | 92.7% | 5 | 4m 45s | 🚧 No new failures, partly verified |
+| [#42](https://github.com/jfix1974QA/shopify-automation/actions/runs/49427417136) | 2026-12-15 00:15 UTC | [`0808627`](https://github.com/jfix1974QA/shopify-automation/commit/0808627) | schedule | 89 | 52 | 4 | 26 | 7 | 56 of 89 (63%) | 92.9% | 5 | 4m 36s | 🚧 No new failures, partly verified |
+| [#41](https://github.com/jfix1974QA/shopify-automation/actions/runs/49161843232) | 2026-12-13 20:47 UTC | [`3543b30`](https://github.com/jfix1974QA/shopify-automation/commit/3543b30) | schedule | 89 | 50 | 5 | 27 | 7 | 55 of 89 (62%) | 90.9% | 5 | 4m 34s | 🚧 No new failures, partly verified |
+| [#40](https://github.com/jfix1974QA/shopify-automation/actions/runs/49028416762) | 2026-12-12 21:27 UTC | [`2978e92`](https://github.com/jfix1974QA/shopify-automation/commit/2978e92) | schedule | 89 | 52 | 5 | 25 | 7 | 57 of 89 (64%) | 91.2% | 5 | 4m 9s | 🚧 No new failures, partly verified |
 
 [Full build history →](qa-reports/build-history.md)
 <!-- BUILDS:END -->
 
-**Reading the results:** *Blocked* tests were stopped by Shopify's bot protection (a Cloudflare challenge on shared CI
+**Reading the results:** *Verified* is the number of test runs that produced a result, and the pass rate covers only those. *Blocked* tests were stopped by Shopify's bot protection (a Cloudflare challenge on shared CI
 runner IPs) before they could check anything. They are reported separately, excluded from the pass rate and never
 raised as defects. AI checks that could not reach the Claude API (for example, no account credit) are also reported
 as *Blocked*. *Failed* tests are real findings. Failures linked to an open defect are expected and show as
@@ -327,10 +333,10 @@ can act on without follow-up questions.
 | Pack | Type | Test cases | Focus |
 |---|---|---:|---|
 | UI | UI / visual | 12 × 2 browsers | Layout, rendering, responsive design, keyboard access, Claude visual review |
-| Functional | Functional | 28 | Product, cart, checkout hand-off, search, sorting, forms, edge cases |
+| Functional | Functional | 29 | Product, cart, checkout hand-off, search, sorting, forms, edge cases |
 | Non-functional | Performance, accessibility, SEO, security | 15 | Load budgets, WCAG 2.1 AA, meta tags, HTTPS, headers, cookies, slow and offline networks |
 | API | API | 17 | Storefront Ajax API: products, cart CRUD, search, error handling, contract |
-| Regression | End-to-end + visual | 5 (+ 15 tagged) | Critical journeys and screenshot baselines |
+| Regression | End-to-end + visual | 5 (+ 15 tagged) | Critical journeys and comparison with approved screenshot baselines |
 
 **In scope**
 
@@ -368,10 +374,11 @@ _Latest build [#49](https://github.com/jfix1974QA/shopify-automation/actions/run
 |---|---|
 | Test cases | **77** (89 executions across desktop and mobile) |
 | Passed / Failed / Blocked / Skipped | **53** / **4** / **25** / **7** |
-| Pass rate (verified tests) | **93%** |
-| Requirements covered | **23/23** |
+| Verified this build | **57 of 89 (64%)** of test runs produced a result |
+| Pass rate (of verified runs only) | **93%** |
+| Requirements with tests / fully verified this build | **23/23** / **12/23** |
 | Open defects | **5** (Critical 0 · High 0 · Medium 4 · Low 1) |
-| CI build time | **4m 31s** (whole pipeline; packs run in parallel) |
+| CI build time | **4m 54s** (whole pipeline; packs run in parallel) |
 
 | Pack | Passed | Failed | Blocked | Skipped |
 |---|---:|---:|---:|---:|
@@ -387,7 +394,7 @@ _Latest build [#49](https://github.com/jfix1974QA/shopify-automation/actions/run
 
 | Metric | Value |
 |---|---|
-| Automated test cases | 77 (89 executions per build: UI runs on desktop and mobile) |
+| Automated test cases | 78 (90 executions per build: UI runs on desktop and mobile) |
 | Test packs | 5 (UI, Functional, Non-functional, API, Regression) |
 | Edge / negative cases | 37 (`npm run test:edge`) |
 | Claude-powered checks | 4 visual and copy checks, plus self-healing and test generation |
@@ -405,6 +412,7 @@ _Latest build [#49](https://github.com/jfix1974QA/shopify-automation/actions/run
 | [DEF-004](https://github.com/jfix1974QA/shopify-automation/issues/34) | Meta description missing on home, collection and product pages | Medium | SEO |
 | [DEF-005](https://github.com/jfix1974QA/shopify-automation/issues/35) | No social sharing image (og:image) on home and collection pages | Low | SEO |
 | [DEF-006](https://github.com/jfix1974QA/shopify-automation/issues/36) | `cart` cookie issued without the Secure attribute. **✅ Fixed, verified by re-test 2026-12-10** | Low | Security |
+| [DEF-007](https://github.com/jfix1974QA/shopify-automation/issues/46) | Pressing Enter in the cart quantity box sends the shopper to checkout | Medium | Cart |
 
 **Reports**
 
@@ -438,6 +446,10 @@ cp .env.example .env     # then set STORE_URL, STORE_PASSWORD and (optionally) A
 | `npm run generate -- <path> ["focus"]` | Draft a new spec with Claude into `tests/generated/` |
 | `npm run qa-reports` | Build the QA reports from the latest run |
 | `npm run report` | Open the interactive Playwright report |
+
+**Approve your test traffic (recommended).** In Shopify admin, go to **Online Store > Preferences > Crawler access** and
+create a signature for the store's domain. Copy the values into `SHOPIFY_SIGNATURE_INPUT` and `SHOPIFY_SIGNATURE`
+(`.env` locally, repository secrets in CI). It lasts up to 90 days and cannot be renewed; the run log warns 14 days before it expires.
 
 Shopify rate-limits storefronts per IP. Locally the suite paces itself (2 workers, short pauses); if setup reports bot
 protection, wait 15–30 minutes. CI spreads packs across runners.

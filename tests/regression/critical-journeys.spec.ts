@@ -63,9 +63,10 @@ test.describe('Regression: critical journeys', () => {
 });
 
 test.describe('Regression: visual baselines', () => {
-  // First run records baselines in tests/regression/__screenshots__/. Later runs fail if a page
-  // changes by more than 2% of pixels. After an intended design change, refresh with:
-  //   npx playwright test --project=regression --update-snapshots
+  // Approved baselines are committed in tests/regression/__screenshots__/linux/ and CI compares against them:
+  // a page that changes by more than 2% of pixels, or a missing baseline, fails. After an intended design change,
+  // run the workflow manually with "Record new visual baselines", review the images in the visual-baselines-linux
+  // artifact, and commit them.
   test('REG-03: home page above the fold matches baseline', {
     tag: ['@regression', '@visual', '@P2'],
     annotation: { type: 'description', description: 'Screenshot the top of the home page and compare it with the approved baseline.' },

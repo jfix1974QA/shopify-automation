@@ -105,10 +105,25 @@ test.describe('Functional: cart', () => {
     const before = await (await cartPage.subtotal()).innerText();
     const qty = cartPage.quantityInput(0);
     await qty.fill('2');
-    await qty.press('Enter');
+    // Leave the field with Tab, as a shopper would. Enter goes to checkout instead: that is DEF-007, tracked by FN-29.
+    await qty.press('Tab');
     await expect.poll(async () => (await getCart(page)).item_count).toBe(2);
+    await expect(page).toHaveURL(/\/cart(\?|$)/);
     // The cart section re-renders after the change, so re-locate the total until it updates.
     await expect.poll(async () => (await (await cartPage.subtotal()).innerText()).trim(), { timeout: 15_000 }).not.toBe(before.trim());
+  });
+
+  test('FN-29: pressing Enter in the quantity box keeps the shopper on the cart page', {
+    tag: ['@functional', '@P2'],
+    annotation: { type: 'description', description: 'Type a new quantity in the cart and press Enter. The shopper must stay on the cart page and the cart must hold the new quantity. Tracks DEF-007.' },
+  }, async ({ page, cartPage }) => {
+    await cartPage.open();
+    const qty = cartPage.quantityInput(0);
+    await qty.fill('2');
+    await qty.press('Enter');
+    const sentToCheckout = await page.waitForURL(/\/checkouts?\//, { timeout: 10_000, waitUntil: 'commit' }).then(() => true, () => false);
+    expect(sentToCheckout, 'pressing Enter in the quantity box sent the shopper to checkout').toBe(false);
+    await expect.poll(async () => (await getCart(page)).item_count).toBe(2);
   });
 
   test('FN-08: removing the only item empties the cart', {

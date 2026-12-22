@@ -27,6 +27,8 @@ if (process.argv[2] === 'summary') {
     `**${passed.length} passed, ${knownDefect.length} known defects, ${failed.length} new failures, ` +
       `${blocked.length} blocked by bot protection, ${aiDown.length} AI checks not run, ${skipped.length} skipped** of ${s.tests.length}`,
     '',
+    `Verified (produced a result): **${passed.length + knownDefect.length + failed.length} of ${s.tests.length}** test runs.`,
+    '',
     '| Pack | Passed | Known defects | New failures | Blocked | AI not run | Skipped |',
     '|---|---:|---:|---:|---:|---:|---:|',
     ...Object.keys(s.packs).map((p) =>

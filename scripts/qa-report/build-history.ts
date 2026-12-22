@@ -45,17 +45,19 @@ type Build = {
   passRate: number | null;
   requirementsCovered: number;
   requirementsTotal: number;
+  /** Requirements whose tests all produced a result. Missing on builds recorded before this field. */
+  requirementsVerified?: number;
   openDefects: { Critical: number; High: number; Medium: number; Low: number };
   packs: Record<string, { passed: number; failed: number; blocked: number; skipped: number }>;
   /** Failures not linked to an open defect. Only these fail the build. Missing on builds recorded before this field. */
   unexpected?: number;
 };
 
-import { loadKnownDefects, triage } from '../lib/triage.mjs';
+import { loadKnownDefects, triage, verifiedRequirements } from '../lib/triage.mjs';
 
 // ---------- this build ----------
 const summary = JSON.parse(fs.readFileSync(SUMMARY, 'utf8'));
-const requirements: { tests: string[] }[] = JSON.parse(fs.readFileSync('qa/requirements.json', 'utf8')).requirements;
+const requirements: { tests: string[]; projects?: string[] }[] = JSON.parse(fs.readFileSync('qa/requirements.json', 'utf8')).requirements;
 const defects: { severity: keyof Build['openDefects']; status: string }[] = fs.existsSync('qa/defects.json')
   ? JSON.parse(fs.readFileSync('qa/defects.json', 'utf8')).defects
   : [];
@@ -105,6 +107,7 @@ const build: Build = {
   passRate: verified ? Math.round(((passed + flaky) / verified) * 1000) / 10 : null,
   requirementsCovered: requirements.filter((r) => r.tests.some((id) => ids.has(id))).length,
   requirementsTotal: requirements.length,
+  requirementsVerified: verifiedRequirements(requirements, tests, (t) => triage(t, known)).length,
   openDefects,
   packs,
   unexpected,
@@ -123,11 +126,14 @@ fs.writeFileSync(HISTORY, JSON.stringify(history, null, 2) + '\n');
 const latest = history[history.length - 1];
 const secs = (ms: number) => (ms >= 60000 ? `${Math.floor(ms / 60000)}m ${Math.round((ms % 60000) / 1000)}s` : `${(ms / 1000).toFixed(1)}s`);
 const day = (iso: string) => iso.replace('T', ' ').slice(0, 16) + ' UTC';
+/** Test runs that produced a result (passed or failed), as opposed to blocked or skipped. */
+const verifiedOf = (b: Build) => b.passed + b.failed;
+const verifiedText = (b: Build) => `${verifiedOf(b)} of ${b.executions} (${Math.round((verifiedOf(b) / b.executions) * 100)}%)`;
 const defectTotal = (b: Build) => Object.values(b.openDefects).reduce((a, n) => a + n, 0);
 const buildLabel = (b: Build) => `#${b.number}${b.commit ? ` (${b.commit})` : ''}`;
 const link = (b: Build) => (b.url ? `[#${b.number}](${b.url})` : `#${b.number}`);
 const statusOf = (b: Build) =>
-  (b.unexpected ?? b.failed) ? '❌ Failing' : b.failed ? '✅ Passing (known defects)' : b.blocked ? '🚧 Partly verified' : '✅ Passing';
+  (b.unexpected ?? b.failed) ? '❌ Failing' : b.blocked ? '🚧 No new failures, partly verified' : b.failed ? '✅ Passing (known defects)' : '✅ Passing';
 
 fs.mkdirSync(path.join(OUT, 'charts'), { recursive: true });
 const recent = history.slice(-20);
@@ -137,9 +143,9 @@ fs.writeFileSync(path.join(OUT, 'charts', 'build-results.svg'), standalone(resul
 fs.writeFileSync(path.join(OUT, 'charts', 'build-pass-rate.svg'), standalone(rateChart));
 
 const buildsTable = (list: Build[]) =>
-  `| Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Pass rate | Open defects | Time | Status |\n|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|\n` +
+  `| Build | Date | Commit | Trigger | Executions | ✅ Passed | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Verified | Pass rate of verified | Open defects | Time | Status |\n|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|\n` +
   [...list].reverse().map((b) =>
-    `| ${link(b)} | ${day(b.date)} | ${b.commit ? `[\`${b.commit}\`](https://github.com/${REPO}/commit/${b.commit})` : '-'} | ${b.event} | ${b.executions} | ${b.passed} | ${b.failed} | ${b.blocked} | ${b.skipped} | ${b.passRate === null ? 'n/a' : `${b.passRate}%`} | ${defectTotal(b)} | ${secs(b.durationMs)} | ${statusOf(b)} |`,
+    `| ${link(b)} | ${day(b.date)} | ${b.commit ? `[\`${b.commit}\`](https://github.com/${REPO}/commit/${b.commit})` : '-'} | ${b.event} | ${b.executions} | ${b.passed} | ${b.failed} | ${b.blocked} | ${b.skipped} | ${verifiedText(b)} | ${b.passRate === null ? 'n/a' : `${b.passRate}%`} | ${defectTotal(b)} | ${secs(b.durationMs)} | ${statusOf(b)} |`,
   ).join('\n');
 
 const packOrder = ['ui', 'ui-mobile', 'functional', 'non-functional', 'api', 'regression'];
@@ -150,8 +156,10 @@ const md = `# Build History
 
 Results of every CI build of [${REPO}](https://github.com/${REPO}), recorded automatically by GitHub Actions.
 Failed = a real finding. Failures linked to an open defect are expected and do not fail the build ("Passing (known defects)"); any other failure does.
+Verified = the test produced a result. A build with blocked tests is only ever "partly verified", however high its pass rate.
 Blocked = stopped by Shopify bot protection, or an AI check the Claude API could not run, before the test could check anything (not a failure, never a defect).
 Pass rate is over verified tests (excludes skipped and blocked).
+Builds up to #49 recorded a new visual baseline on every run, so REG-03 to REG-05 passed without comparing anything; from the next build they compare against approved baselines.
 
 ![Results per build](charts/build-results.svg)
 
@@ -182,8 +190,8 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 <h1>Build History</h1><div class="sub">Every CI build of <a href="https://github.com/${REPO}">${REPO}</a>. Blocked = stopped by Shopify bot protection (not a failure). Pass rate excludes skipped and blocked tests.</div>
 <p><a href="index.html">QA reports</a> · <a href="1-automation-execution-report.html">Execution report</a> · <a href="3-defect-and-qa-summary.html">Defects</a></p>
 <div class="card">${resultsChart}</div><div class="card">${rateChart}</div>
-<h2>All builds</h2><table><thead><tr><th>Build</th><th>Date</th><th>Commit</th><th>Trigger</th><th>Runs</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Skipped</th><th>Pass rate</th><th>Open defects</th><th>Time</th></tr></thead><tbody>
-${[...history].reverse().map((b) => `<tr><td>${b.url ? `<a href="${b.url}">#${b.number}</a>` : `#${b.number}`}</td><td>${esc(day(b.date))}</td><td><code>${esc(b.commit)}</code></td><td>${esc(b.event)}</td><td class="n">${b.executions}</td><td class="n">${b.passed}</td><td class="n">${b.failed}</td><td class="n">${b.blocked}</td><td class="n">${b.skipped}</td><td class="n">${b.passRate === null ? 'n/a' : b.passRate + '%'}</td><td class="n">${defectTotal(b)}</td><td class="n">${secs(b.durationMs)}</td></tr>`).join('')}
+<h2>All builds</h2><table><thead><tr><th>Build</th><th>Date</th><th>Commit</th><th>Trigger</th><th>Runs</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Skipped</th><th>Verified</th><th>Pass rate of verified</th><th>Open defects</th><th>Time</th></tr></thead><tbody>
+${[...history].reverse().map((b) => `<tr><td>${b.url ? `<a href="${b.url}">#${b.number}</a>` : `#${b.number}`}</td><td>${esc(day(b.date))}</td><td><code>${esc(b.commit)}</code></td><td>${esc(b.event)}</td><td class="n">${b.executions}</td><td class="n">${b.passed}</td><td class="n">${b.failed}</td><td class="n">${b.blocked}</td><td class="n">${b.skipped}</td><td class="n">${verifiedText(b)}</td><td class="n">${b.passRate === null ? 'n/a' : b.passRate + '%'}</td><td class="n">${defectTotal(b)}</td><td class="n">${secs(b.durationMs)}</td></tr>`).join('')}
 </tbody></table></main></body></html>`;
 fs.writeFileSync(path.join(OUT, 'build-history.html'), html);
 
@@ -192,10 +200,12 @@ fs.mkdirSync(path.join(OUT, 'badges'), { recursive: true });
 const badge = (file: string, label: string, message: string, color: string) =>
   fs.writeFileSync(path.join(OUT, 'badges', file), JSON.stringify({ schemaVersion: 1, label, message, color }) + '\n');
 const rate = latest.passRate;
-badge('pass-rate.json', 'pass rate', rate === null ? 'n/a' : `${rate}%`, rate === null ? 'lightgrey' : rate >= 95 ? 'brightgreen' : rate >= 80 ? 'yellow' : 'red');
+badge('pass-rate.json', 'pass rate', rate === null ? 'n/a' : `${rate}% of ${verifiedOf(latest)} verified`, rate === null ? 'lightgrey' : latest.blocked ? 'yellow' : rate >= 95 ? 'brightgreen' : rate >= 80 ? 'yellow' : 'red');
 badge('tests.json', 'tests', `${latest.passed} passed · ${latest.failed} failed · ${latest.blocked} blocked`, latest.failed ? 'orange' : 'brightgreen');
 badge('test-cases.json', 'test cases', `${latest.testCases} (${latest.executions} runs)`, 'blue');
-badge('coverage.json', 'requirements covered', `${latest.requirementsCovered}/${latest.requirementsTotal}`, latest.requirementsCovered === latest.requirementsTotal ? 'brightgreen' : 'yellow');
+badge('verified.json', 'tests verified', verifiedText(latest), latest.blocked ? 'yellow' : 'brightgreen');
+const reqVerified = latest.requirementsVerified ?? 0;
+badge('coverage.json', 'requirements verified', `${reqVerified}/${latest.requirementsTotal}`, reqVerified === latest.requirementsTotal ? 'brightgreen' : 'yellow');
 badge('defects.json', 'open defects', String(defectTotal(latest)), latest.openDefects.Critical || latest.openDefects.High ? 'red' : defectTotal(latest) ? 'orange' : 'brightgreen');
 badge('builds.json', 'builds recorded', String(history.length), 'blue');
 
@@ -213,8 +223,9 @@ if (fs.existsSync(README)) {
 |---|---|
 | Test cases | **${latest.testCases}** (${latest.executions} executions across desktop and mobile) |
 | Passed / Failed / Blocked / Skipped | **${latest.passed}** / **${latest.failed}** / **${latest.blocked}** / **${latest.skipped}** |
-| Pass rate (verified tests) | **${rate === null ? 'n/a' : `${rate}%`}** |
-| Requirements covered | **${latest.requirementsCovered}/${latest.requirementsTotal}** |
+| Verified this build | **${verifiedText(latest)}** of test runs produced a result |
+| Pass rate (of verified runs only) | **${rate === null ? 'n/a' : `${rate}%`}** |
+| Requirements with tests / fully verified this build | **${latest.requirementsCovered}/${latest.requirementsTotal}** / **${reqVerified}/${latest.requirementsTotal}** |
 | Open defects | **${defectTotal(latest)}** (Critical ${latest.openDefects.Critical} · High ${latest.openDefects.High} · Medium ${latest.openDefects.Medium} · Low ${latest.openDefects.Low}) |
 | CI build time | **${secs(latest.durationMs)}** (whole pipeline; packs run in parallel) |
 

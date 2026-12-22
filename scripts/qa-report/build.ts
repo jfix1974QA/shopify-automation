@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bars, donut, heatmap, PALETTE_CSS, PALETTE_DARK_CSS, SEVERITY_KEYS, stackedBars, standalone, STATUS_KEYS } from './charts';
-import { AI_UNAVAILABLE } from '../lib/triage.mjs';
+import { AI_UNAVAILABLE, verifiedRequirements } from '../lib/triage.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'qa-reports');
@@ -241,7 +241,7 @@ const SUBTITLE = `${esc(String(env.store))} · run ${esc(runDate)} · ${esc(Stri
     return { req, v, relevant, missing, covered: relevant.length > 0, executed: relevant.some((r) => !['skipped', 'blocked'].includes(norm(r.status))) };
   });
   const covered = reqRows.filter((r) => r.covered).length;
-  const executedReqs = reqRows.filter((r) => r.executed).length;
+  const verifiedReqs = verifiedRequirements(requirements, runs, (r) => norm(r.status)).length;
   const fullyPassing = reqRows.filter((r) => r.executed && r.v.failed === 0 && r.v.blocked === 0 && r.v.passed + r.v.flaky > 0).length;
   const cCov = chart('coverage-by-requirement', stackedBars('Test results per requirement', reqRows.map((r) => ({ label: `${r.req.id} ${r.req.name}`, values: r.v })), STATUS_KEYS, { labelWidth: 300 }));
   const areas = [...new Set(requirements.map((r) => r.area))];
@@ -258,8 +258,8 @@ const SUBTITLE = `${esc(String(env.store))} · run ${esc(runDate)} · ${esc(Stri
 
   const kpis: [string, string, string?][] = [
     [String(caseIds.length), 'Test cases'], [String(t.total), 'Test executions'], [String(t.passed), 'Passed', 'passed'], [String(t.failed), 'Failed', 'failed'],
-    [String(t.blocked), 'Blocked (environment)', 'blocked'], [String(t.flaky), 'Flaky', 'flaky'], [String(t.skipped), 'Skipped', 'skipped'], [`${passRate}%`, 'Pass rate (verified)'], [secs(Number(env.durationMs)), 'Wall-clock time'],
-    [`${covered}/${requirements.length}`, 'Requirements covered'], [`${fullyPassing}/${requirements.length}`, 'Requirements fully passing'],
+    [String(t.blocked), 'Blocked (environment)', 'blocked'], [String(t.flaky), 'Flaky', 'flaky'], [String(t.skipped), 'Skipped', 'skipped'], [`${executed} of ${t.total}`, 'Runs verified'], [`${passRate}%`, 'Pass rate (of verified)'], [secs(Number(env.durationMs)), 'Wall-clock time'],
+    [`${covered}/${requirements.length}`, 'Requirements with tests'], [`${verifiedReqs}/${requirements.length}`, 'Requirements fully verified'], [`${fullyPassing}/${requirements.length}`, 'Requirements fully passing'],
   ];
 
   const packTableMd = `| Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n` +
@@ -276,9 +276,9 @@ ${NAV_MD}
 
 ## Summary
 
-| Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Requirements covered | Time |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| ${caseIds.length} | ${t.total} | ${t.passed} | ${t.failed} | ${t.blocked} | ${t.flaky} | ${t.skipped} | **${passRate}%** | ${covered}/${requirements.length} | ${secs(Number(env.durationMs))} |
+| Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Verified | Pass rate (of verified) | Requirements fully verified | Time |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ${caseIds.length} | ${t.total} | ${t.passed} | ${t.failed} | ${t.blocked} | ${t.flaky} | ${t.skipped} | **${executed} of ${t.total}** | **${passRate}%** | ${verifiedReqs}/${requirements.length} | ${secs(Number(env.durationMs))} |
 
 ${cStatus.md}
 
@@ -303,7 +303,7 @@ ${byPriority.map((p) => `| ${p.label} | ${p.values.passed} | ${p.values.failed} 
 
 ## Test coverage
 
-**${covered} of ${requirements.length}** store requirements have automated tests; **${executedReqs}** were executed in this run and **${fullyPassing}** pass completely.
+**${covered} of ${requirements.length}** store requirements have automated tests; **${verifiedReqs}** were fully verified in this run (every mapped test produced a result) and **${fullyPassing}** pass completely.
 Coverage includes **${tagCount('@edge')}** edge/negative test cases, **${tagCount('@ai')}** Claude-powered checks and **${tagCount('@regression')}** regression-tagged tests.
 
 ${cCov.md}
@@ -322,7 +322,7 @@ ${failedRuns.length ? `| Test | Pack | Priority | Failure |\n|---|---|---|---|\n
 
 ## Blocked tests
 
-${blockedRuns.length ? `These did not produce a result about the store and must be re-run (CI runs each pack on its own runner, which avoids the single-IP blocking).\n\n| Test | Pack | Reason |\n|---|---|---|\n${blockedRuns.map((r) => `| ${r.id} ${mdEsc(r.title)} | ${r.pack} | ${mdEsc((r.error ?? '').split('\n')[0].slice(0, 200))} |`).join('\n')}` : 'None.'}
+${blockedRuns.length ? `These did not produce a result about the store and must be re-run once Shopify recognises the test traffic (crawler access signature, see the README).\n\n| Test | Pack | Reason |\n|---|---|---|\n${blockedRuns.map((r) => `| ${r.id} ${mdEsc(r.title)} | ${r.pack} | ${mdEsc((r.error ?? '').split('\n')[0].slice(0, 200))} |`).join('\n')}` : 'None.'}
 
 ## How this was run
 
@@ -346,14 +346,14 @@ ${packs.map((p) => { const s = packTotals[p]; return `<tr><td>${esc(PACK_LABEL[p
 <div class="card">${cDur.html}</div>
 <h2>Results by priority</h2><div class="card">${cPri.html}</div>
 <h2>Test coverage</h2>
-<div class="kpis"><div class="kpi"><b>${covered}/${requirements.length}</b><span>Requirements with tests</span></div><div class="kpi"><b>${executedReqs}</b><span>Executed this run</span></div><div class="kpi"><b class="passed">${fullyPassing}</b><span>Fully passing</span></div><div class="kpi"><b>${tagCount('@edge')}</b><span>Edge / negative cases</span></div><div class="kpi"><b>${tagCount('@ai')}</b><span>Claude-powered checks</span></div></div>
+<div class="kpis"><div class="kpi"><b>${covered}/${requirements.length}</b><span>Requirements with tests</span></div><div class="kpi"><b>${verifiedReqs}/${requirements.length}</b><span>Fully verified this run</span></div><div class="kpi"><b class="passed">${fullyPassing}</b><span>Fully passing</span></div><div class="kpi"><b>${tagCount('@edge')}</b><span>Edge / negative cases</span></div><div class="kpi"><b>${tagCount('@ai')}</b><span>Claude-powered checks</span></div></div>
 <div class="card">${cCov.html}</div><div class="card">${cHeat.html}</div>
 <details class="card"><summary>Requirement traceability table</summary><table><thead><tr><th>ID</th><th>Area</th><th>Requirement</th><th>Test cases</th><th>Runs</th><th>Pass</th><th>Fail</th><th>Blocked</th><th>Skip</th><th>Status</th></tr></thead><tbody>
 ${reqRows.map((r) => `<tr><td>${r.req.id}</td><td>${esc(r.req.area)}</td><td>${esc(r.req.name)}</td><td class="muted">${esc(r.req.tests.join(', '))}</td><td class="num">${r.relevant.length}</td><td class="num passed">${r.v.passed + r.v.flaky}</td><td class="num failed">${r.v.failed}</td><td class="num blocked">${r.v.blocked}</td><td class="num skipped">${r.v.skipped}</td><td>${!r.covered ? '<span class="badge failed">Not covered</span>' : !r.executed ? (r.v.blocked ? '<span class="badge blocked">Blocked</span>' : '<span class="badge skipped">Not executed</span>') : r.v.failed ? '<span class="badge failed">Failing</span>' : r.v.passed + r.v.flaky === 0 ? '<span class="badge blocked">Blocked</span>' : r.v.blocked ? '<span class="badge flaky">Partly verified</span>' : '<span class="badge passed">Passing</span>'}</td></tr>`).join('')}
 </tbody></table></details>
 <h2>Slowest tests</h2><div class="card">${cSlow.html}</div>
 <h2>Failed tests</h2>${failedRuns.length ? `<table><thead><tr><th>Test</th><th>Pack</th><th>Priority</th><th>Failure</th></tr></thead><tbody>${failedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td>${r.priority}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 200))}</td></tr>`).join('')}</tbody></table><p>Triage and defects: <a href="3-defect-and-qa-summary.html">3. Defect &amp; QA summary</a>.</p>` : '<p>No failures.</p>'}
-<h2 id="blocked">Blocked tests</h2>${blockedRuns.length ? `<p>These did not produce a result about the store and must be re-run (CI runs each pack on its own runner, which avoids the single-IP blocking).</p><table><thead><tr><th>Test</th><th>Pack</th><th>Reason</th></tr></thead><tbody>${blockedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 220))}</td></tr>`).join('')}</tbody></table>` : '<p>None.</p>'}
+<h2 id="blocked">Blocked tests</h2>${blockedRuns.length ? `<p>These did not produce a result about the store and must be re-run once Shopify recognises the test traffic (crawler access signature, see the README).</p><table><thead><tr><th>Test</th><th>Pack</th><th>Reason</th></tr></thead><tbody>${blockedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 220))}</td></tr>`).join('')}</tbody></table>` : '<p>None.</p>'}
 <h2>Environment</h2><table><tbody><tr><th>Store</th><td>${esc(String(env.store))}</td></tr><tr><th>Run</th><td>${esc(runDate)} (${esc(String(env.ci))})</td></tr><tr><th>Tooling</th><td>Playwright ${esc(String(env.playwright))}, Node ${esc(String(env.node))}, ${esc(String(env.os))}</td></tr><tr><th>Browsers</th><td>Chromium (desktop), WebKit (iPhone 14 emulation)</td></tr></tbody></table>
 `, NAV_HTML);
   fs.writeFileSync(path.join(OUT, '1-automation-execution-report.html'), html);
@@ -648,14 +648,14 @@ Generated from the automated test run on **${runDate}**.
 | 3. Defect and QA summary | ${defects.length} defects with severity, evidence, root cause, recommendations; quality gates and verdict | [view](3-defect-and-qa-summary.md) | [html](3-defect-and-qa-summary.html) |
 | Build history | Results of every CI build, with trend charts | [view](build-history.md) | [html](build-history.html) |
 
-**Headline:** ${t.passed} passed, ${t.failed} failed, ${t.flaky} flaky, ${t.skipped} skipped of ${t.total} executions (${passRate}% pass rate) · ${defects.length} defects · QA verdict: **${verdict}**.
+**Headline:** ${t.passed} passed, ${t.failed} failed, ${t.flaky} flaky, ${t.skipped} skipped of ${t.total} executions (${executed} verified; ${passRate}% of those passed) · ${defects.length} defects · QA verdict: **${verdict}**.
 
 The Markdown files render on GitHub with their charts. The HTML files are richer (hover details, dark mode); open them locally or publish \`qa-reports/\` with GitHub Pages.
 Rebuild after a test run with \`npm run qa-reports\`.
 `;
   fs.writeFileSync(path.join(OUT, 'README.md'), indexMd);
   fs.writeFileSync(path.join(OUT, 'index.html'), page(`QA Reports`, SUBTITLE, `
-<div class="kpis"><div class="kpi"><b>${t.total}</b><span>Executions</span></div><div class="kpi"><b class="passed">${t.passed}</b><span>Passed</span></div><div class="kpi"><b class="failed">${t.failed}</b><span>Failed</span></div><div class="kpi"><b>${passRate}%</b><span>Pass rate</span></div><div class="kpi"><b>${defects.length}</b><span>Defects</span></div><div class="kpi"><b class="${verdictClass}" style="font-size:16px">${esc(verdict)}</b><span>QA verdict</span></div></div>
+<div class="kpis"><div class="kpi"><b>${t.total}</b><span>Executions</span></div><div class="kpi"><b class="passed">${t.passed}</b><span>Passed</span></div><div class="kpi"><b class="failed">${t.failed}</b><span>Failed</span></div><div class="kpi"><b>${passRate}%</b><span>Pass rate (${executed} of ${t.total} verified)</span></div><div class="kpi"><b>${defects.length}</b><span>Defects</span></div><div class="kpi"><b class="${verdictClass}" style="font-size:16px">${esc(verdict)}</b><span>QA verdict</span></div></div>
 <div class="card"><h3><a href="1-automation-execution-report.html">1. Automation execution report</a></h3><p>Execution, pass/fail statistics by pack and priority, requirement coverage.</p></div>
 <div class="card"><h3><a href="2-test-scripts-and-scenarios.html">2. Test scripts and scenarios</a></h3><p>${caseIds.length} test cases with steps, expected results, executed steps, actual results and screenshots.</p></div>
 <div class="card"><h3><a href="3-defect-and-qa-summary.html">3. Defect and QA summary</a></h3><p>${defects.length} defects with severity, evidence, root cause and recommendations; quality gates and release verdict.</p></div>
