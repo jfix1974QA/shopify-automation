@@ -174,7 +174,7 @@ ${buildsTable(history)}
 ${packTable}
 
 ---
-[QA reports](README.md) · [Execution report](1-automation-execution-report.md) · [Defects](3-defect-and-qa-summary.md)
+[Index](README.md)
 `;
 fs.writeFileSync(path.join(OUT, 'build-history.md'), md);
 
@@ -188,7 +188,7 @@ h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;margin:28px 0 10px} .sub{col
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden} th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line)} th{font-size:12px;color:var(--ink-2)} td.n{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:760px){table{display:block;overflow-x:auto}}</style></head><body><main>
 <h1>Build History</h1><div class="sub">Every CI build of <a href="https://github.com/${REPO}">${REPO}</a>. Blocked = stopped by Shopify bot protection (not a failure). Pass rate excludes skipped and blocked tests.</div>
-<p><a href="index.html">QA reports</a> · <a href="1-automation-execution-report.html">Execution report</a> · <a href="3-defect-and-qa-summary.html">Defects</a></p>
+<p><a href="index.html">Index</a></p>
 <div class="card">${resultsChart}</div><div class="card">${rateChart}</div>
 <h2>All builds</h2><table><thead><tr><th>Build</th><th>Date</th><th>Commit</th><th>Trigger</th><th>Runs</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Skipped</th><th>Verified</th><th>Pass rate of verified</th><th>Open defects</th><th>Time</th></tr></thead><tbody>
 ${[...history].reverse().map((b) => `<tr><td>${b.url ? `<a href="${b.url}">#${b.number}</a>` : `#${b.number}`}</td><td>${esc(day(b.date))}</td><td><code>${esc(b.commit)}</code></td><td>${esc(b.event)}</td><td class="n">${b.executions}</td><td class="n">${b.passed}</td><td class="n">${b.failed}</td><td class="n">${b.blocked}</td><td class="n">${b.skipped}</td><td class="n">${verifiedText(b)}</td><td class="n">${b.passRate === null ? 'n/a' : b.passRate + '%'}</td><td class="n">${defectTotal(b)}</td><td class="n">${secs(b.durationMs)}</td></tr>`).join('')}

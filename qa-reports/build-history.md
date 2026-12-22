@@ -77,4 +77,4 @@ Builds up to #49 recorded a new visual baseline on every run, so REG-03 to REG-0
 | regression | 5 | 0 | 0 | 0 |
 
 ---
-[QA reports](README.md) · [Execution report](1-automation-execution-report.md) · [Defects](3-defect-and-qa-summary.md)
+[Index](README.md)
