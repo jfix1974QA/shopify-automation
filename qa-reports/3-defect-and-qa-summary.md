@@ -2,7 +2,7 @@
 
 [Index](README.md) · [1. Execution report](1-automation-execution-report.md) · [2. Test scripts & scenarios](2-test-scripts-and-scenarios.md) · [3. Defect & QA summary](3-defect-and-qa-summary.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-21 14:01 UTC · **Defects raised:** 6 · **Quality gates met:** 4/8
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 06:48 UTC · **Defects raised:** 7 · **Quality gates met:** 6/8
 
 ## QA verdict: Not yet verified
 
@@ -10,9 +10,9 @@
 
 | Quality gate | Actual | Status |
 |---|---|---|
-| Overall pass rate ≥ 95% | 93% | ❌ Not met |
-| All P1 (high-priority) tests pass | 14/24 verified passing | ❌ Not met |
-| All planned tests executed (none blocked) | 25 blocked | ❌ Not met |
+| Overall pass rate ≥ 95% | 96.1% | ✅ Met |
+| All P1 (high-priority) tests pass | 24/24 verified passing | ✅ Met |
+| All planned tests executed (none blocked) | 7 blocked | ❌ Not met |
 | No open Critical or High defects | 0 open | ✅ Met |
 | No serious/critical accessibility violations | Failed | ❌ Not met |
 | Performance budgets met | 3/3 pages | ✅ Met |
@@ -33,6 +33,7 @@
 | [DEF-004](#def-004) | Meta description missing on home, collection and product pages | 🟡 Medium | P3 | SEO | NF-07 | Open |
 | [DEF-005](#def-005) | No social sharing image (og:image) on home and collection pages | ⚪ Low | P3 | SEO | NF-07 | Open |
 | [DEF-006](#def-006) | "cart" cookie is issued without the Secure attribute | ⚪ Low | P3 | Security | NF-11 | Closed |
+| [DEF-007](#def-007) | Pressing Enter in the cart quantity box sends the shopper to checkout | 🟡 Medium | P2 | Cart | FN-29 | Open |
 
 Severity scale: **Critical** blocks purchasing or exposes data · **High** breaks a key journey or affects many users · **Medium** degrades a feature, workaround exists · **Low** cosmetic, SEO or minor.
 
@@ -52,7 +53,7 @@ Severity scale: **Critical** blocks purchasing or exposes data · **High** break
 | Area | Accessibility |
 | Found by | `NF-05` |
 | Environment | james-qa-shop.myshopify.com, Dawn theme; Chromium (desktop) with axe-core 4.x; reproduced on home, /collections/all and product pages |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Preconditions:** At least one product on sale (compare-at price set), e.g. The Collection Snowboard: Liquid.
 
@@ -112,7 +113,7 @@ Pages: /, /collections/all, /products/the-collection-snowboard-liquid
 | Area | Content |
 | Found by | `UI-AI-04`, `NF-07` |
 | Environment | james-qa-shop.myshopify.com catalogue (13 products) as served by the storefront on the test date |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/products/the-collection-snowboard-liquid.
@@ -172,7 +173,7 @@ the-compare-at-price-snowboard: Product description is empty.
 | Area | Content |
 | Found by | `UI-AI-01` |
 | Environment | james-qa-shop.myshopify.com home page; desktop Chrome and iPhone 14 (WebKit) |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/.
@@ -231,7 +232,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | SEO |
 | Found by | `NF-07` |
 | Environment | james-qa-shop.myshopify.com; page HTML <head> on the test date |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ and view the page source (Ctrl+U).
@@ -281,7 +282,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | SEO |
 | Found by | `NF-07` |
 | Environment | james-qa-shop.myshopify.com; page HTML <head> on the test date |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ and view the page source.
@@ -328,7 +329,7 @@ The image-with-text section uses a mismatched heading, 'Stay hydrated', for a sk
 | Area | Security |
 | Found by | `NF-11` |
 | Environment | james-qa-shop.myshopify.com; Chromium; cookie set after adding an item to the cart |
-| Reported | 2026-12-21 14:01 UTC |
+| Reported | 2026-12-22 06:48 UTC |
 
 **Steps to reproduce**
 1. Open https://james-qa-shop.myshopify.com/ in Chrome and open DevTools > Application > Cookies.
@@ -371,8 +372,66 @@ No theme change was made, so the fix came from Shopify's platform cart code.
 
 ---
 
+### DEF-007
+
+## Pressing Enter in the cart quantity box sends the shopper to checkout
+
+| Field | Value |
+|---|---|
+| Defect ID | DEF-007 |
+| Severity | 🟡 Medium |
+| Priority | P2 |
+| Status | Open |
+| Type | Functional / usability |
+| Area | Cart |
+| Found by | `FN-29` |
+| Environment | james-qa-shop.myshopify.com cart page, Dawn theme; Chromium (desktop) on GitHub Actions. Found on 2026-12-22 by FN-07 in CI run 51 and reproduced on its automatic retry |
+| Reported | 2026-12-22 06:48 UTC |
+
+**Preconditions:** At least one item in the cart.
+
+**Steps to reproduce**
+1. Add any in-stock product to the cart, for example The Collection Snowboard: Liquid.
+2. Open https://james-qa-shop.myshopify.com/cart.
+3. Click in the Quantity box, type 2 and press Enter.
+
+**Expected result:** The quantity changes to 2, the cart total updates, and the shopper stays on the cart page until they choose Check out.
+
+**Actual result:** The quantity changes to 2, but the browser leaves the cart page and opens Shopify checkout. The shopper never sees the updated cart page.
+
+**Evidence**
+
+<img src="evidence/def-007-enter-goes-to-checkout.png" alt="Checkout page reached by pressing Enter in the cart quantity box (quantity 2, $1,499.90)" width="480">
+
+*Checkout page reached by pressing Enter in the cart quantity box (quantity 2, $1,499.90)*
+
+
+*Network trace from CI run 51 (FN-07)*
+
+```
+GET  /cart         200
+POST /cart         302  -> redirected to checkout (sent when Enter was pressed)
+POST /cart/change  cancelled by the navigation
+GET  /cart.js      200  item_count: 2
+```
+
+
+**Impact:** Pressing Enter after typing a number is a common habit, especially for keyboard users. Shoppers who only wanted to change a quantity are moved into checkout unexpectedly, before they can review the cart or change other items. They can go back, and the quantity is correct, so nothing is lost.
+
+**Root cause analysis:** Likely cause, to confirm in the theme code: the quantity box belongs to the cart form, so Enter submits that form, and its submit button is Check out. The trace supports this, because Enter sends POST /cart, which redirects to checkout.
+
+**Recommendation:** In the theme's cart script, handle Enter in the quantity box: stop the form from submitting and apply the quantity change, as already happens when the shopper leaves the box with Tab. Until then, shoppers can use the + and - buttons or press Tab.
+
+**Acceptance criteria for closure**
+- [ ] Pressing Enter in the quantity box updates the quantity and total and stays on the cart page.
+- [ ] The Check out button still opens checkout (FN-09 passes).
+- [ ] FN-29 passes.
+
+---
+
 ## Observations (not defects)
 
+- **Shopify's cart API treats a quantity of -1 as 1.** POST /cart/add.js with quantity -1 returns HTTP 200 and adds one item instead of rejecting the request (API-10, CI run 53, 2026-12-22). This is Shopify platform behaviour, not theme code, and shoppers cannot send it from the store's pages. It is not raised as a defect because the cart and its total can only go up. API-10 guards that they never go down.
 - **No quantity selector on product pages.** The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are designed to be tested through the cart API (API-10, API-12, API-13), which only gives a result when bot protection does not block it. Recommendation: enable "Quantity selector" in the theme editor (Product information block) if multi-unit purchases are expected.
 - **Contact form has no inline validation for a missing email.** The email field is marked with * and aria-required but has no native required attribute, so the browser does not stop an empty submission, and the request is gated by Shopify's hCaptcha. The empty form was not accepted, but no message told the user why. Recommendation: add the required attribute to the email field in the contact form section so the browser shows a message straight away.
 - **Preference cookies without Secure flag.** localization and cart_currency are set without Secure. They hold country and currency preferences, not identity, so they are not raised as a defect.

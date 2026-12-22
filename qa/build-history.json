@@ -2897,5 +2897,70 @@
       }
     },
     "unexpected": 0
+  },
+  {
+    "number": 56,
+    "id": "50993757048",
+    "url": "https://github.com/jfix1974QA/shopify-automation/actions/runs/50993757048",
+    "commit": "2785b09",
+    "event": "push",
+    "date": "2026-12-22T06:48:03Z",
+    "durationMs": 180302,
+    "testCases": 78,
+    "executions": 90,
+    "passed": 73,
+    "failed": 3,
+    "blocked": 7,
+    "flaky": 0,
+    "skipped": 7,
+    "passRate": 96.1,
+    "requirementsCovered": 23,
+    "requirementsTotal": 23,
+    "requirementsVerified": 16,
+    "openDefects": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 5,
+      "Low": 1
+    },
+    "packs": {
+      "api": {
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0
+      },
+      "functional": {
+        "passed": 24,
+        "failed": 1,
+        "blocked": 0,
+        "skipped": 4
+      },
+      "non-functional": {
+        "passed": 13,
+        "failed": 2,
+        "blocked": 0,
+        "skipped": 0
+      },
+      "regression": {
+        "passed": 5,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0
+      },
+      "ui": {
+        "passed": 7,
+        "failed": 0,
+        "blocked": 4,
+        "skipped": 1
+      },
+      "ui-mobile": {
+        "passed": 7,
+        "failed": 0,
+        "blocked": 3,
+        "skipped": 2
+      }
+    },
+    "unexpected": 0
   }
 ]
