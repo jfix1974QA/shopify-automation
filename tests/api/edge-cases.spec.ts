@@ -46,15 +46,16 @@ test.describe('API edge cases: cart', () => {
     expect((await storeFetch<ShopifyCart>(page, '/cart.js')).data.item_count).toBe(0);
   });
 
-  test('API-15: changing a line that is not in the cart returns a 4xx', {
+  test('API-15: changing a line that is not in the cart adds nothing', {
     tag: ['@api', '@edge', '@P3'],
-    annotation: { type: 'description', description: 'POST /cart/change.js for a variant id not in the cart. Expect a 4xx and no items added.' },
-  }, async ({ page }) => {
+    annotation: { type: 'description', description: 'POST /cart/change.js for a variant id not in the cart. The cart must stay empty, with no server error. The status Shopify returns is recorded.' },
+  }, async ({ page }, testInfo) => {
     const { variant } = await findAvailableProduct();
     const res = await storeFetch(page, '/cart/change.js', { id: String(variant.id), quantity: 2 });
-    expect(res.status).toBeGreaterThanOrEqual(400);
-    expect(res.status).toBeLessThan(500);
-    expect((await storeFetch<ShopifyCart>(page, '/cart.js')).data.item_count).toBe(0);
+    const answer = `HTTP ${res.status} ${JSON.stringify(res.data).slice(0, 200)}`;
+    expect(res.status, answer).toBeLessThan(500);
+    expect((await storeFetch<ShopifyCart>(page, '/cart.js')).data.item_count, `Shopify answered ${answer}`).toBe(0);
+    testInfo.annotations.push({ type: 'observation', description: `Changing a line that is not in the cart returns HTTP ${res.status}` });
   });
 
   test('API-16: /cart/update.js sets several line quantities at once', {

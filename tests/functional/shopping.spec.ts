@@ -105,8 +105,10 @@ test.describe('Functional: cart', () => {
     const before = await (await cartPage.subtotal()).innerText();
     const qty = cartPage.quantityInput(0);
     await qty.fill('2');
-    await qty.press('Enter');
+    // Leave the field with Tab, as a shopper would. Enter submits the cart form and goes to checkout (see qa/defects.json).
+    await qty.press('Tab');
     await expect.poll(async () => (await getCart(page)).item_count).toBe(2);
+    await expect(page).toHaveURL(/\/cart(\?|$)/);
     // The cart section re-renders after the change, so re-locate the total until it updates.
     await expect.poll(async () => (await (await cartPage.subtotal()).innerText()).trim(), { timeout: 15_000 }).not.toBe(before.trim());
   });

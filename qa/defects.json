@@ -262,6 +262,10 @@
     ],
     "observations": [
       {
+        "title": "Pressing Enter in the cart quantity box goes straight to checkout",
+        "detail": "On the cart page, typing a new quantity and pressing Enter updates the quantity but also submits the cart form, so the shopper lands on checkout without seeing the new total. Found by FN-07 in CI run #51, the first run in which bot protection did not block it. Likely cause: Enter triggers the form's Checkout button. Recommendation: decide whether this is acceptable; if not, make Enter update the quantity only."
+      },
+      {
         "title": "No quantity selector on product pages",
         "detail": "The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are designed to be tested through the cart API (API-10, API-12, API-13), which only gives a result when bot protection does not block it. Recommendation: enable \"Quantity selector\" in the theme editor (Product information block) if multi-unit purchases are expected."
       },
