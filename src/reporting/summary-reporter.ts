@@ -23,6 +23,8 @@ type Row = {
   durationMs: number;
   retries: number;
   error?: string;
+  /** Each separate error of a failed test, so triage can check that every one of them is explained. */
+  errors?: string[];
   steps: string[];
   /** What the test actually did: browser actions and assertions, in order, with outcome. */
   actions: { kind: 'step' | 'action' | 'assert'; title: string; ms: number; ok: boolean }[];
@@ -94,6 +96,7 @@ export default class SummaryReporter implements Reporter {
           : '') + result.errors.map((e) => stripAnsi(e.message ?? String(e.value ?? ''))).join('\n\n')) ||
         (result.status === 'skipped' ? [...test.annotations, ...result.annotations].find((a) => a.type === 'skip')?.description : undefined) ||
         undefined,
+      errors: failed ? result.errors.map((e) => stripAnsi(e.message ?? String(e.value ?? ''))) : undefined,
       notes: [...test.annotations, ...result.annotations].filter((a) => a.type === 'warning' || a.type === 'observation').map((a) => a.description ?? ''),
       steps: result.steps.filter((s) => s.category === 'test.step').map((s) => s.title),
       actions: collectActions(result.steps),

@@ -3104,14 +3104,14 @@
     "testCases": 78,
     "executions": 90,
     "passed": 76,
-    "failed": 6,
-    "blocked": 1,
+    "failed": 7,
+    "blocked": 0,
     "flaky": 4,
     "skipped": 7,
-    "passRate": 92.7,
+    "passRate": 91.6,
     "requirementsCovered": 23,
     "requirementsTotal": 23,
-    "requirementsVerified": 19,
+    "requirementsVerified": 20,
     "openDefects": {
       "Critical": 0,
       "High": 0,
@@ -3133,8 +3133,8 @@
       },
       "non-functional": {
         "passed": 12,
-        "failed": 2,
-        "blocked": 1,
+        "failed": 3,
+        "blocked": 0,
         "skipped": 0
       },
       "regression": {
@@ -3156,6 +3156,6 @@
         "skipped": 2
       }
     },
-    "unexpected": 1
+    "unexpected": 3
   }
 ]

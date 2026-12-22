@@ -63,12 +63,18 @@ test.describe('UI: AI visual review', () => {
         'placeholder or lorem ipsum text, empty or one-word descriptions, broken sentences, or a description that ' +
         'clearly does not match the title. Ignore style preferences.',
       schema: z.object({
-        problems: z.array(z.object({ handle: z.string(), problem: z.string(), severity: z.enum(['high', 'low']) })),
+        problems: z.array(z.object({
+          handle: z.string(),
+          kind: z.enum(['empty', 'spelling', 'placeholder', 'broken-text', 'mismatch', 'other']),
+          problem: z.string(),
+          severity: z.enum(['high', 'low']),
+        })),
       }),
       prompt: JSON.stringify(products, null, 2),
     });
     await testInfo.attach('copy-review', { body: JSON.stringify(review, null, 2), contentType: 'application/json' });
     const high = review.problems.filter((p) => p.severity === 'high');
-    expect(high, high.map((p) => `${p.handle}: ${p.problem}`).join('\n')).toEqual([]);
+    // One line per problem: empty descriptions are a known defect, anything else is new (see scripts/lib/triage.mjs).
+    expect(high, ['product copy problems', ...high.map((p) => `• [${p.kind}] ${p.handle}: ${p.problem.replace(/\s+/g, ' ')}`)].join('\n')).toEqual([]);
   });
 });

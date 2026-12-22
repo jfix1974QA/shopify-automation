@@ -130,6 +130,9 @@ jobs:
           cache: npm
       - run: npm ci
 
+      - name: Test the triage rules (they decide whether the build passes)
+        run: npm run test:unit
+
       - name: Download blob reports
         uses: actions/download-artifact@v4
         with:

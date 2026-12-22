@@ -19,6 +19,7 @@
     "report": "playwright show-report reports/html",
     "generate": "tsx src/ai/generateTests.ts",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --test scripts/lib/triage.test.mjs",
     "test:edge": "playwright test --grep @edge",
     "qa-reports": "tsx scripts/qa-report/build.ts",
     "build-history": "tsx scripts/qa-report/build-history.ts",
