@@ -1,5 +1,5 @@
 {
-  "_about": "Triaged defects (source of truth for 3-defect-and-qa-summary). Auto-drafted bugs in reports/bugs/ are triaged into this file: confirmed product defects only; test or environment issues are fixed in the tests or listed under notes.observations.",
+  "_about": "Triaged defects (source of truth for 3-defect-and-qa-summary). Auto-drafted bugs in reports/bugs/ are triaged into this file: confirmed product defects only; test or environment issues are fixed in the tests or listed under notes.observations. \"explains\" lists, per test, patterns for the problems a defect accounts for: a linked test that reports any other problem is a new failure and fails the build (see scripts/lib/triage.mjs).",
   "defects": [
     {
       "id": "DEF-001",
@@ -12,6 +12,11 @@
       "foundBy": [
         "NF-05"
       ],
+      "explains": {
+        "NF-05": [
+          "\\[serious\\] color-contrast .*badge.*#45c0b6"
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com, Dawn theme; Chromium (desktop) with axe-core 4.x; reproduced on home, /collections/all and product pages",
       "preconditions": "At least one product on sale (compare-at price set), e.g. The Collection Snowboard: Liquid.",
       "steps": [
@@ -56,6 +61,14 @@
         "UI-AI-04",
         "NF-07"
       ],
+      "explains": {
+        "UI-AI-04": [
+          "^\\[empty\\] "
+        ],
+        "NF-07": [
+          "^/products/[^ ]+: meta description$"
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com catalogue (13 products) as served by the storefront on the test date",
       "steps": [
         "Open https://james-qa-shop.myshopify.com/products/the-collection-snowboard-liquid.",
@@ -94,6 +107,11 @@
       "foundBy": [
         "UI-AI-01"
       ],
+      "explains": {
+        "UI-AI-01": [
+          "^\\[test-or-sample-copy\\] "
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com home page; desktop Chrome and iPhone 14 (WebKit)",
       "steps": [
         "Open https://james-qa-shop.myshopify.com/.",
@@ -136,6 +154,11 @@
       "foundBy": [
         "NF-07"
       ],
+      "explains": {
+        "NF-07": [
+          "^/[^ ]*: meta description$"
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com; page HTML <head> on the test date",
       "steps": [
         "Open https://james-qa-shop.myshopify.com/ and view the page source (Ctrl+U).",
@@ -172,6 +195,11 @@
       "foundBy": [
         "NF-07"
       ],
+      "explains": {
+        "NF-07": [
+          "^/(collections/all)?: og:image$"
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com; page HTML <head> on the test date",
       "steps": [
         "Open https://james-qa-shop.myshopify.com/ and view the page source.",
@@ -243,6 +271,11 @@
       "foundBy": [
         "FN-29"
       ],
+      "explains": {
+        "FN-29": [
+          "^pressing Enter in the quantity box sent the shopper to checkout$"
+        ]
+      },
       "environment": "james-qa-shop.myshopify.com cart page, Dawn theme; Chromium (desktop) on GitHub Actions. Found on 2026-12-22 by FN-07 in CI run 51 and reproduced on its automatic retry",
       "preconditions": "At least one item in the cart.",
       "steps": [

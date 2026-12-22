@@ -250,6 +250,7 @@ Successful heals are cached in `.ai-cache/` and print the selector to copy back 
 | Structured output | Every call uses `messages.parse` with a Zod schema; malformed or refused responses fail loudly |
 | Confidence threshold | `aiExpect` fails unless Claude reports `pass` with confidence ≥ 0.6 |
 | Evidence | Screenshot and full verdict attached to the Playwright report for every AI check |
+| Labelled problems | Claude puts each problem in a category (test copy, broken image, error page…), so a known defect cannot hide a different problem found by the same check |
 | Human triage | AI failures become bug *drafts*; only triaged issues enter `qa/defects.json` and GitHub Issues |
 | Opt-in | Without `ANTHROPIC_API_KEY`, `@ai` tests skip and self-healing is off; everything else runs |
 | Cost | About 4 visual calls per browser per run; self-healing calls Claude only when a selector breaks |
@@ -284,7 +285,7 @@ flowchart LR
 | Report | QA reports and build history are generated, uploaded as the `test-report` artifact (30 days) and committed to `main` (`[skip ci]`) |
 | Publish | GitHub Pages serves the reports; the README badges and [Build results](#build-results) update automatically |
 | Defects | Confirmed defects from `qa/defects.json` are raised as issues with full detail; new unlinked failures are raised as `needs-triage`; bot-protection blocks are never raised |
-| Gate | The build fails on any new failure not linked to an open defect in `qa/defects.json`, or if a pack produces no results. Known-defect failures are listed as expected; bot-protection blocks and Claude API outages are warnings; a missing or changed visual baseline is a failure; a linked test that starts passing raises a "re-test and close" warning |
+| Gate | The build fails on any problem that an open defect in `qa/defects.json` does not explain, even in a test already linked to a defect, or if a pack produces no results. Known-defect failures are listed as expected; bot-protection blocks and Claude API outages are warnings; a missing or changed visual baseline is a failure; a linked test that starts passing raises a "re-test and close" warning |
 
 **Secrets:** `STORE_PASSWORD`, `ANTHROPIC_API_KEY`, and the crawler access pair `SHOPIFY_SIGNATURE_INPUT` and `SHOPIFY_SIGNATURE` (repository secrets), `STORE_URL` (variable). The signature is stripped from traces before reports are uploaded.
 Workflow: [`.github/workflows/storefront-tests.yml`](.github/workflows/storefront-tests.yml).
@@ -317,8 +318,9 @@ Updated automatically by CI after every build.
 **Reading the results:** *Verified* is the number of test runs that produced a result, and the pass rate covers only those. *Blocked* tests were stopped by Shopify's bot protection (a Cloudflare challenge on shared CI
 runner IPs) before they could check anything. They are reported separately, excluded from the pass rate and never
 raised as defects. AI checks that could not reach the Claude API (for example, no account credit) are also reported
-as *Blocked*. *Failed* tests are real findings. Failures linked to an open defect are expected and show as
-"Passing (known defects)"; any other failure fails the build.
+as *Blocked*. *Failed* tests are real findings. A failure is expected only when an open defect explains
+*every* problem the test reported, and shows as "Passing (known defects)"; anything else fails the build. *Flaky* tests
+passed on an automatic retry.
 
 ---
 
@@ -442,6 +444,7 @@ cp .env.example .env     # then set STORE_URL, STORE_PASSWORD and (optionally) A
 | `npm run test:regression` | Regression pack plus every `@regression` test |
 | `npm run test:smoke` | High-priority (`@P1`) tests |
 | `npm run test:edge` | Edge and negative cases |
+| `npm run test:unit` | Unit tests for the rules that decide whether a build passes |
 | `npm run test:ai` · `test:no-ai` | Only / everything except Claude checks |
 | `npm run generate -- <path> ["focus"]` | Draft a new spec with Claude into `tests/generated/` |
 | `npm run qa-reports` | Build the QA reports from the latest run |
@@ -475,6 +478,7 @@ scripts/
   qa-report/                       report generator, charts, build history, evidence capture
   file-github-issues.mjs           raises defects and triage issues
   ci-summary.mjs                   CI job summary and pass/fail gate
+  lib/triage.mjs                   the one set of rules for what a result means (with unit tests)
 src/
   ai/                              Claude client, aiExpect, self-healing, test generator
   pages/                           page objects (Home, Product, Cart)

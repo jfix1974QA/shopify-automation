@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bars, donut, heatmap, PALETTE_CSS, PALETTE_DARK_CSS, SEVERITY_KEYS, stackedBars, standalone, STATUS_KEYS } from './charts';
-import { AI_UNAVAILABLE, verifiedRequirements } from '../lib/triage.mjs';
+import { AI_UNAVAILABLE, explain, loadKnownDefects, triage, verifiedRequirements } from '../lib/triage.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'qa-reports');
@@ -25,7 +25,7 @@ const SUMMARY = path.join(ROOT, 'reports', 'summary.json');
 type Action = { kind: 'step' | 'action' | 'assert'; title: string; ms: number; ok: boolean };
 type Run = {
   id: string; title: string; pack: string; file: string; tags: string[]; priority: string; description: string;
-  status: string; durationMs: number; retries: number; error?: string; steps: string[]; actions?: Action[];
+  status: string; durationMs: number; retries: number; error?: string; errors?: string[]; steps: string[]; actions?: Action[];
   screenshots: string[]; trace?: string; video?: string; metrics?: string; notes?: string[];
 };
 type Summary = { env: Record<string, string | number>; totals: Totals; packs: Record<string, Totals>; tests: Run[] };
@@ -73,10 +73,10 @@ for (const d of ['charts', 'evidence']) fs.mkdirSync(path.join(OUT, d), { recurs
 
 // ---------- blocked results ----------
 // A test the environment stopped from running (Shopify bot protection) says nothing about the store,
-// so it is reported as "Blocked", kept out of the pass rate, and never raised as a defect.
-const BOT_BLOCK = /bot protection|verifying your connection|just a moment|verify you are human|connection needs to be verified/i;
-// Claude API out of credit, bad key, rate-limited or down: the AI check never ran.
-const AI_DOWN = AI_UNAVAILABLE;
+// so it is reported as "Blocked", kept out of the pass rate, and never raised as a defect. The same goes for an AI
+// check the Claude API could not run. The rules live in scripts/lib/triage.mjs, shared with the CI gate, the build
+// history and the README badges, so every page shows the same numbers.
+const known = loadKnownDefects(defectsFile);
 const reclassified = new Map<string, string>();
 // A reclassification applies only to the run it was written for (rule.run = start of that run's ISO date).
 for (const rule of notes.reclassify ?? []) {
@@ -88,12 +88,12 @@ for (const r of summary.tests) {
   if (reason) {
     r.status = 'blocked';
     r.error = `${reason}${r.error ? `\n\nOriginal error: ${r.error}` : ''}`;
-  } else if ((r.status === 'failed' || r.status === 'timedOut') && BOT_BLOCK.test(r.error ?? '')) {
+  } else if (triage(r, known) === 'blocked') {
     r.status = 'blocked';
     r.error = `Blocked by Shopify bot protection (HTTP 429 "Verifying your connection") before the test could check anything. Environment issue, not a store defect; re-run from CI or after a cool-down.`;
-  } else if ((r.status === 'failed' || r.status === 'timedOut') && AI_DOWN.test(r.error ?? '')) {
+  } else if (triage(r, known) === 'ai-unavailable') {
     r.status = 'blocked';
-    r.error = `AI check not run: the Claude API was unavailable (${(r.error ?? '').match(AI_DOWN)?.[0]}). Environment issue, not a store defect; check ANTHROPIC_API_KEY and account credit, then re-run.`;
+    r.error = `AI check not run: the Claude API was unavailable (${(r.error ?? '').match(AI_UNAVAILABLE)?.[0]}). Environment issue, not a store defect; check ANTHROPIC_API_KEY and account credit, then re-run.`;
   }
 }
 
@@ -254,6 +254,11 @@ const SUBTITLE = `${esc(String(env.store))} · run ${esc(runDate)} · ${esc(Stri
   const cSlow = chart('slowest-tests', bars('Slowest 10 tests', slow.map((r) => ({ label: `${r.id} (${r.pack})`, value: r.durationMs, display: secs(r.durationMs) })), { labelWidth: 200 }));
   const failedRuns = runs.filter((r) => isFail(r.status));
   const blockedRuns = runs.filter((r) => norm(r.status) === 'blocked');
+  /** "Known: DEF-001" when open defects explain every problem the test reported, otherwise what is new. */
+  const triaged = (r: Run) => {
+    const { ids, unexplained } = explain(r, known);
+    return triage(r, known) === 'known-defect' ? `Known: ${ids.join(', ')}` : `New: ${unexplained.map((p) => p.slice(0, 160)).join('; ')}`;
+  };
   const tagCount = (tag: string) => new Set(runs.filter((r) => r.tags.includes(tag)).map((r) => r.id)).size;
 
   const kpis: [string, string, string?][] = [
@@ -318,7 +323,7 @@ ${cSlow.md}
 
 ## Failed tests
 
-${failedRuns.length ? `| Test | Pack | Priority | Failure |\n|---|---|---|---|\n${failedRuns.map((r) => `| ${r.id} ${mdEsc(r.title)} | ${r.pack} | ${r.priority} | ${mdEsc((r.error ?? '').split('\n')[0].slice(0, 160))} |`).join('\n')}\n\nSee [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects raised.` : 'No failures.'}
+${failedRuns.length ? `| Test | Pack | Priority | Triage | Failure |\n|---|---|---|---|---|\n${failedRuns.map((r) => `| ${r.id} ${mdEsc(r.title)} | ${r.pack} | ${r.priority} | ${mdEsc(triaged(r))} | ${mdEsc((r.error ?? '').split('\n')[0].slice(0, 160))} |`).join('\n')}\n\nSee [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects raised.` : 'No failures.'}
 
 ## Blocked tests
 
@@ -352,7 +357,7 @@ ${packs.map((p) => { const s = packTotals[p]; return `<tr><td>${esc(PACK_LABEL[p
 ${reqRows.map((r) => `<tr><td>${r.req.id}</td><td>${esc(r.req.area)}</td><td>${esc(r.req.name)}</td><td class="muted">${esc(r.req.tests.join(', '))}</td><td class="num">${r.relevant.length}</td><td class="num passed">${r.v.passed + r.v.flaky}</td><td class="num failed">${r.v.failed}</td><td class="num blocked">${r.v.blocked}</td><td class="num skipped">${r.v.skipped}</td><td>${!r.covered ? '<span class="badge failed">Not covered</span>' : !r.executed ? (r.v.blocked ? '<span class="badge blocked">Blocked</span>' : '<span class="badge skipped">Not executed</span>') : r.v.failed ? '<span class="badge failed">Failing</span>' : r.v.passed + r.v.flaky === 0 ? '<span class="badge blocked">Blocked</span>' : r.v.blocked ? '<span class="badge flaky">Partly verified</span>' : '<span class="badge passed">Passing</span>'}</td></tr>`).join('')}
 </tbody></table></details>
 <h2>Slowest tests</h2><div class="card">${cSlow.html}</div>
-<h2>Failed tests</h2>${failedRuns.length ? `<table><thead><tr><th>Test</th><th>Pack</th><th>Priority</th><th>Failure</th></tr></thead><tbody>${failedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td>${r.priority}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 200))}</td></tr>`).join('')}</tbody></table><p>Triage and defects: <a href="3-defect-and-qa-summary.html">3. Defect &amp; QA summary</a>.</p>` : '<p>No failures.</p>'}
+<h2>Failed tests</h2>${failedRuns.length ? `<table><thead><tr><th>Test</th><th>Pack</th><th>Priority</th><th>Triage</th><th>Failure</th></tr></thead><tbody>${failedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td>${r.priority}</td><td>${esc(triaged(r))}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 200))}</td></tr>`).join('')}</tbody></table><p>Triage and defects: <a href="3-defect-and-qa-summary.html">3. Defect &amp; QA summary</a>.</p>` : '<p>No failures.</p>'}
 <h2 id="blocked">Blocked tests</h2>${blockedRuns.length ? `<p>These did not produce a result about the store and must be re-run once Shopify recognises the test traffic (crawler access signature, see the README).</p><table><thead><tr><th>Test</th><th>Pack</th><th>Reason</th></tr></thead><tbody>${blockedRuns.map((r) => `<tr><td><b>${esc(r.id)}</b> ${esc(r.title)}</td><td>${esc(r.pack)}</td><td class="muted">${esc((r.error ?? '').split('\n')[0].slice(0, 220))}</td></tr>`).join('')}</tbody></table>` : '<p>None.</p>'}
 <h2>Environment</h2><table><tbody><tr><th>Store</th><td>${esc(String(env.store))}</td></tr><tr><th>Run</th><td>${esc(runDate)} (${esc(String(env.ci))})</td></tr><tr><th>Tooling</th><td>Playwright ${esc(String(env.playwright))}, Node ${esc(String(env.node))}, ${esc(String(env.os))}</td></tr><tr><th>Browsers</th><td>Chromium (desktop), WebKit (iPhone 14 emulation)</td></tr></tbody></table>
 `, NAV_HTML);
@@ -481,6 +486,8 @@ ${htmlCases}`, NAV_HTML));
   // Quality gates
   const a11yRun = runs.find((r) => r.id === 'NF-05');
   const perfRuns = runs.filter((r) => ['NF-01', 'NF-02', 'NF-03'].includes(r.id));
+  // A page can pass its own budgets while Shopify's servers respond slowly; that is a warning on the test, but not a met gate.
+  const perfOk = perfRuns.filter((r) => !isFail(r.status) && !r.notes?.some((n) => /^Slow server response/.test(n)));
   const secRuns = runs.filter((r) => r.tags.includes('@security'));
   const p1Runs = runs.filter((r) => r.priority === 'P1' && norm(r.status) !== 'skipped');
   const openHigh = defects.filter((d) => (d.severity === 'Critical' || d.severity === 'High') && d.status !== 'Closed').length;
@@ -490,7 +497,7 @@ ${htmlCases}`, NAV_HTML));
     { gate: 'All planned tests executed (none blocked)', actual: `${t.blocked} blocked`, ok: t.blocked === 0 },
     { gate: 'No open Critical or High defects', actual: `${openHigh} open`, ok: openHigh === 0 },
     { gate: 'No serious/critical accessibility violations', actual: a11yRun ? STATUS_LABEL[norm(a11yRun.status)] : 'not run', ok: !!a11yRun && !isFail(a11yRun.status) },
-    { gate: 'Performance budgets met', actual: `${perfRuns.filter((r) => !isFail(r.status)).length}/${perfRuns.length} pages`, ok: perfRuns.length > 0 && perfRuns.every((r) => !isFail(r.status)) },
+    { gate: 'Performance budgets met', actual: `${perfOk.length}/${perfRuns.length} pages`, ok: perfRuns.length > 0 && perfOk.length === perfRuns.length },
     { gate: 'Security checks pass', actual: `${secRuns.filter((r) => !isFail(r.status)).length}/${secRuns.length}`, ok: secRuns.every((r) => !isFail(r.status)) },
     { gate: 'No flaky tests', actual: `${t.flaky}`, ok: t.flaky === 0 },
   ];
@@ -655,7 +662,7 @@ Rebuild after a test run with \`npm run qa-reports\`.
 `;
   fs.writeFileSync(path.join(OUT, 'README.md'), indexMd);
   fs.writeFileSync(path.join(OUT, 'index.html'), page(`QA Reports`, SUBTITLE, `
-<div class="kpis"><div class="kpi"><b>${t.total}</b><span>Executions</span></div><div class="kpi"><b class="passed">${t.passed}</b><span>Passed</span></div><div class="kpi"><b class="failed">${t.failed}</b><span>Failed</span></div><div class="kpi"><b>${passRate}%</b><span>Pass rate (${executed} of ${t.total} verified)</span></div><div class="kpi"><b>${defects.length}</b><span>Defects</span></div><div class="kpi"><b class="${verdictClass}" style="font-size:16px">${esc(verdict)}</b><span>QA verdict</span></div></div>
+<div class="kpis"><div class="kpi"><b>${t.total}</b><span>Executions</span></div><div class="kpi"><b class="passed">${t.passed}</b><span>Passed</span></div><div class="kpi"><b class="flaky">${t.flaky}</b><span>Flaky (passed on retry)</span></div><div class="kpi"><b class="failed">${t.failed}</b><span>Failed</span></div><div class="kpi"><b class="blocked">${t.blocked}</b><span>Blocked</span></div><div class="kpi"><b>${passRate}%</b><span>Pass rate (${executed} of ${t.total} verified)</span></div><div class="kpi"><b>${defects.length}</b><span>Defects</span></div><div class="kpi"><b class="${verdictClass}" style="font-size:16px">${esc(verdict)}</b><span>QA verdict</span></div></div>
 <div class="card"><h3><a href="1-automation-execution-report.html">1. Automation execution report</a></h3><p>Execution, pass/fail statistics by pack and priority, requirement coverage.</p></div>
 <div class="card"><h3><a href="2-test-scripts-and-scenarios.html">2. Test scripts and scenarios</a></h3><p>${caseIds.length} test cases with steps, expected results, executed steps, actual results and screenshots.</p></div>
 <div class="card"><h3><a href="3-defect-and-qa-summary.html">3. Defect and QA summary</a></h3><p>${defects.length} defects with severity, evidence, root cause and recommendations; quality gates and release verdict.</p></div>

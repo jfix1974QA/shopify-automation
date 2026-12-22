@@ -19,13 +19,11 @@ test.describe('Non-functional: accessibility', () => {
       const bad = results.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
       all[path] = results.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.length, sample: v.nodes[0]?.target }));
       // Include the offending elements and axe's explanation so the report shows exactly what to fix.
-      expect.soft(
-        bad.map((v) =>
-          `[${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element${v.nodes.length === 1 ? '' : 's'})` +
-          v.nodes.slice(0, 3).map((n) => `\n    -> ${n.target.join(' ')} | ${n.html.slice(0, 140)} | ${(n.any[0]?.message ?? n.failureSummary ?? '').replace(/\s+/g, ' ').slice(0, 220)}`).join(''),
-        ),
-        path,
-      ).toEqual([]);
+      // One line per element, not per rule: a known contrast defect on one element must not hide a new one on another.
+      const oneLine = (s: string) => s.replace(/\s+/g, ' ');
+      const found = bad.flatMap((v) => v.nodes.map((n) =>
+        `• ${path}: [${v.impact}] ${v.id} -> ${n.target.join(' ')} | ${oneLine(n.html).slice(0, 180)} | ${oneLine(n.any[0]?.message ?? n.failureSummary ?? v.help).slice(0, 260)}`));
+      expect.soft(found.length, [`${path}: serious or critical accessibility violations`, ...found].join('\n')).toBe(0);
     }
     await testInfo.attach('axe-violations', { body: JSON.stringify(all, null, 2), contentType: 'application/json' });
   });
@@ -49,10 +47,12 @@ test.describe('Non-functional: SEO', () => {
   }, async ({ page }) => {
     for (const path of (await keyPages()).slice(0, 3)) {
       await page.goto(path);
-      await expect.soft(page, `${path}: title`).toHaveTitle(/.{5,}/);
-      await expect.soft(page.locator('meta[name="description"]'), `${path}: meta description`).toHaveAttribute('content', /.{20,}/);
-      await expect.soft(page.locator('link[rel="canonical"]'), `${path}: canonical`).toHaveAttribute('href', /^https?:\/\//);
-      await expect.soft(page.locator('meta[property="og:image"]').first(), `${path}: og:image`).toHaveAttribute('content', /.+/);
+      // These tags are in the page's HTML, so they are there once it has loaded or not at all: no need to wait long.
+      const now = { timeout: 2000 };
+      await expect.soft(page, `${path}: title`).toHaveTitle(/.{5,}/, now);
+      await expect.soft(page.locator('meta[name="description"]'), `${path}: meta description`).toHaveAttribute('content', /.{20,}/, now);
+      await expect.soft(page.locator('link[rel="canonical"]'), `${path}: canonical`).toHaveAttribute('href', /^https?:\/\//, now);
+      await expect.soft(page.locator('meta[property="og:image"]').first(), `${path}: og:image`).toHaveAttribute('content', /.+/, now);
     }
   });
 

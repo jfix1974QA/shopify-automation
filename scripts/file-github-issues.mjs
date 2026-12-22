@@ -3,7 +3,7 @@
  *
  *  1. Confirmed defects (qa/defects.json) -> one "bug" issue each, with severity, steps to reproduce,
  *     expected vs actual, evidence, impact, root cause, recommendation and closure criteria.
- *  2. New failures that are not linked to a confirmed defect -> one "needs-triage" issue each, so a person
+ *  2. New failures that an open defect does not fully explain -> one "needs-triage" issue each, so a person
  *     confirms whether it is a product defect, a test problem or an environment problem before it is a bug.
  *  3. Tests blocked by the environment (Shopify bot protection, Claude API unavailable) are never filed.
  *
@@ -25,7 +25,7 @@ const ref = process.env.REPORTS_REF ?? 'main';
 const blob = (p) => (repo ? `${process.env.GITHUB_SERVER_URL}/${repo}/blob/${ref}/${p}` : p);
 const raw = (p) => (repo ? `https://raw.githubusercontent.com/${repo}/${ref}/${p}` : p);
 
-import { AI_UNAVAILABLE, BOT_BLOCKED as BLOCKED } from './lib/triage.mjs';
+import { explain, knownDefectsFrom, triage as verdictOf } from './lib/triage.mjs';
 
 const defects = fs.existsSync(defectsFile) ? JSON.parse(fs.readFileSync(defectsFile, 'utf8')).defects ?? [] : [];
 const summary = fs.existsSync(summaryFile) ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : { tests: [] };
@@ -49,9 +49,7 @@ function file(title, body, labels) {
 
 // 1. Confirmed defects
 let created = 0;
-const linkedTests = new Set();
 for (const d of defects) {
-  d.foundBy.forEach((t) => linkedTests.add(t));
   if (d.status === 'Closed') continue;
   const evidence = (d.evidence ?? [])
     .map((e) => (e.file ? `**${e.caption}**\n\n![${e.caption}](${raw(`qa-reports/evidence/${e.file.split('/').pop()}`)})` : e.text ? `**${e.caption}**\n\n\`\`\`\n${e.text}\n\`\`\`` : e.fromTest ? `- ${e.caption} (screenshot in the QA report)` : `- ${e.caption}`))
@@ -95,12 +93,15 @@ Full defect report: [3. Defect and QA summary](${blob('qa-reports/3-defect-and-q
   if (file(`${d.id}: ${d.title}`, body, ['bug', 'automated-test', `severity: ${d.severity}`])) created++;
 }
 
-// 2. New, unlinked failures -> needs triage
+// 2. New failures (not fully explained by an open defect) -> needs triage
+const known = knownDefectsFrom(defects);
 let triage = 0, blocked = 0;
-for (const r of summary.tests.filter((t) => t.status === 'failed' || t.status === 'timedOut')) {
-  if (BLOCKED.test(r.error ?? '') || AI_UNAVAILABLE.test(r.error ?? '')) { blocked++; continue; }
-  if (linkedTests.has(r.id)) continue;
-  const body = `A test failed that is not yet linked to a confirmed defect. **Triage within one working day:** confirm it is a product defect (then add it to \`qa/defects.json\` with full details), fix the test, or record it as an environment issue.
+for (const r of summary.tests) {
+  const verdict = verdictOf(r, known);
+  if (verdict === 'blocked' || verdict === 'ai-unavailable') blocked++;
+  if (verdict !== 'failed') continue;
+  const { ids, unexplained } = explain(r, known);
+  const body = `A test reported a problem that no open defect explains. **Triage within one working day:** confirm it is a product defect (then add it to \`qa/defects.json\` with full details), fix the test, or record it as an environment issue.
 
 | Field | Value |
 |---|---|
@@ -111,7 +112,10 @@ for (const r of summary.tests.filter((t) => t.status === 'failed' || t.status ==
 
 **What the test checks:** ${r.description || r.title}
 
-**Failure:**
+**New problems:**
+${unexplained.map((p) => `- \`${p.slice(0, 400).replace(/`/g, "'")}\``).join('\n')}
+${ids.length ? `\nThe same run also showed the known ${ids.join(', ')}.\n` : ''}
+**Full failure:**
 \`\`\`
 ${(r.error ?? '').slice(0, 3000)}
 \`\`\`

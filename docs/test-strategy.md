@@ -82,7 +82,7 @@ Cross-cutting tags: `@P1`/`@P2`/`@P3` (priority), `@edge` (37 edge and negative 
 | P1 tests | 100% passing |
 | Open Critical or High defects | 0 |
 | Accessibility | No serious or critical axe violations |
-| Performance | All page budgets met |
+| Performance | All page budgets met, on the median of 3 loads, with no slow server responses |
 | Security checks | All passing |
 | Flaky tests | 0 |
 | Blocked tests | 0 (all planned tests executed) |
@@ -91,7 +91,8 @@ Cross-cutting tags: `@P1`/`@P2`/`@P3` (priority), `@edge` (37 edge and negative 
 
 **Lifecycle:** failed test → automatic bug draft (`reports/bugs/`) → triage within one working day → confirmed defect in
 `qa/defects.json` → GitHub issue raised by CI → fix → retest → closed when its acceptance criteria are met.
-Failures not linked to a defect are raised as `needs-triage`. Tests blocked by the environment are never raised.
+Each defect lists the exact problems it explains in each linked test (`explains`). A failure is "known" only if open
+defects explain every problem the test reported; anything else is raised as `needs-triage` and fails the build. Tests blocked by the environment are never raised.
 
 **Every defect includes:** ID, title, severity, priority, type, area, tests that found it, environment, preconditions,
 steps to reproduce, expected vs actual result, evidence (screenshots, tool output), impact, root cause analysis,
@@ -112,6 +113,7 @@ recommendation and acceptance criteria for closure.
 | Theme updates change markup | Locator failures | Page objects with fallbacks and Claude self-healing |
 | Development-store sample data | Content defects that would not exist in production | Reported as defects so they are tracked to launch |
 | AI false positives or negatives | Wrong verdicts | Structured output, confidence threshold, evidence attached, human triage |
+| Slow spells on Shopify's servers | Performance tests fail for reasons the store cannot control | Median of 3 loads with an empty cache; server response time is reported as a warning, separate from the page's own speed |
 | Visual baselines differ by OS | False visual failures | Baselines stored per platform; approved Linux baselines are committed and a missing one fails CI |
 
 ## 9. Deliverables
