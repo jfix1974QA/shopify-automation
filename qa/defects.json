@@ -231,6 +231,45 @@
         "NF-11 passes, or is updated to reflect the accepted risk."
       ],
       "closedOn": "2026-12-10"
+    },
+    {
+      "id": "DEF-007",
+      "title": "Pressing Enter in the cart quantity box sends the shopper to checkout",
+      "severity": "Medium",
+      "priority": "P2",
+      "status": "Open",
+      "area": "Cart",
+      "type": "Functional / usability",
+      "foundBy": [
+        "FN-29"
+      ],
+      "environment": "james-qa-shop.myshopify.com cart page, Dawn theme; Chromium (desktop) on GitHub Actions. Found on 2026-12-22 by FN-07 in CI run 51 and reproduced on its automatic retry",
+      "preconditions": "At least one item in the cart.",
+      "steps": [
+        "Add any in-stock product to the cart, for example The Collection Snowboard: Liquid.",
+        "Open https://james-qa-shop.myshopify.com/cart.",
+        "Click in the Quantity box, type 2 and press Enter."
+      ],
+      "expected": "The quantity changes to 2, the cart total updates, and the shopper stays on the cart page until they choose Check out.",
+      "actual": "The quantity changes to 2, but the browser leaves the cart page and opens Shopify checkout. The shopper never sees the updated cart page.",
+      "evidence": [
+        {
+          "caption": "Checkout page reached by pressing Enter in the cart quantity box (quantity 2, $1,499.90)",
+          "file": "qa/evidence/def-007-enter-goes-to-checkout.png"
+        },
+        {
+          "caption": "Network trace from CI run 51 (FN-07)",
+          "text": "GET  /cart         200\nPOST /cart         302  -> redirected to checkout (sent when Enter was pressed)\nPOST /cart/change  cancelled by the navigation\nGET  /cart.js      200  item_count: 2"
+        }
+      ],
+      "impact": "Pressing Enter after typing a number is a common habit, especially for keyboard users. Shoppers who only wanted to change a quantity are moved into checkout unexpectedly, before they can review the cart or change other items. They can go back, and the quantity is correct, so nothing is lost.",
+      "rootCause": "Likely cause, to confirm in the theme code: the quantity box belongs to the cart form, so Enter submits that form, and its submit button is Check out. The trace supports this, because Enter sends POST /cart, which redirects to checkout.",
+      "recommendation": "In the theme's cart script, handle Enter in the quantity box: stop the form from submitting and apply the quantity change, as already happens when the shopper leaves the box with Tab. Until then, shoppers can use the + and - buttons or press Tab.",
+      "acceptanceCriteria": [
+        "Pressing Enter in the quantity box updates the quantity and total and stays on the cart page.",
+        "The Check out button still opens checkout (FN-09 passes).",
+        "FN-29 passes."
+      ]
     }
   ],
   "notes": {
@@ -261,10 +300,6 @@
       }
     ],
     "observations": [
-      {
-        "title": "Pressing Enter in the cart quantity box goes straight to checkout",
-        "detail": "On the cart page, typing a new quantity and pressing Enter updates the quantity but also submits the cart form, so the shopper lands on checkout without seeing the new total. Found by FN-07 in CI run #51, the first run in which bot protection did not block it. Likely cause: Enter triggers the form's Checkout button. Recommendation: decide whether this is acceptable; if not, make Enter update the quantity only."
-      },
       {
         "title": "No quantity selector on product pages",
         "detail": "The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are designed to be tested through the cart API (API-10, API-12, API-13), which only gives a result when bot protection does not block it. Recommendation: enable \"Quantity selector\" in the theme editor (Product information block) if multi-unit purchases are expected."

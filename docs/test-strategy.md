@@ -44,7 +44,7 @@
 | Pack | Level / type | Tests | Tagging |
 |---|---|---:|---|
 | UI | System, UI and visual | 12 (desktop + mobile = 24 runs) | `@ui`, `@ai` |
-| Functional | System, functional | 28 | `@functional` |
+| Functional | System, functional | 29 | `@functional` |
 | Non-functional | Performance, accessibility, SEO, security | 15 | `@non-functional`, `@performance`, `@a11y`, `@seo`, `@security` |
 | API | Integration, API contract and negative | 17 | `@api` |
 | Regression | End-to-end journeys and visual baselines | 5 (+15 tagged in other packs) | `@regression`, `@visual` |

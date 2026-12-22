@@ -33,7 +33,7 @@ and QA reports, defects and build history published automatically for every buil
   <a href="docs/test-strategy.md">Test strategy</a>
 </p>
 
-> **About the results:** this framework found **6 real defects** in the store (1 since fixed and verified by re-test) (accessibility, SEO, content and security),
+> **About the results:** this framework found **7 real defects** in the store (accessibility, SEO, content, security and cart usability; 1 since fixed and verified by re-test),
 > each raised as a [GitHub issue](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug). Tests that
 > catch an open defect keep running and stay visible as *Failed* in every report, but they are expected, so they do
 > not turn the build red. The build fails only on a **new** failure that is not yet linked to a defect.
@@ -62,11 +62,11 @@ It shows the full quality engineering lifecycle: test design, automation, execut
 
 **What it does**
 
-- **77 automated test cases in 5 packs**: UI (desktop and iPhone), Functional, Non-functional (performance, accessibility, SEO, security), API and Regression, including **37 edge and negative cases**.
+- **78 automated test cases in 5 packs**: UI (desktop and iPhone), Functional, Non-functional (performance, accessibility, SEO, security), API and Regression, including **37 edge and negative cases**.
 - **AI-assisted testing with Claude**: plain-English visual assertions, product copy review, self-healing locators, and a generator that drafts new Playwright specs from a live page.
 - **CI/CD with GitHub Actions**: every push, nightly schedule or manual run executes each pack on its own runner in parallel, merges the results, publishes reports and raises defects as GitHub issues.
 - **QA deliverables for every build**: an execution report with coverage, test scripts with steps and actual results, a defect and QA summary with evidence and recommendations, and a build-by-build history. Published to **[GitHub Pages](https://jfix1974qa.github.io/shopify-automation/)**.
-- **6 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
+- **7 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
 
 **Known limitations**
 
@@ -333,7 +333,7 @@ can act on without follow-up questions.
 | Pack | Type | Test cases | Focus |
 |---|---|---:|---|
 | UI | UI / visual | 12 × 2 browsers | Layout, rendering, responsive design, keyboard access, Claude visual review |
-| Functional | Functional | 28 | Product, cart, checkout hand-off, search, sorting, forms, edge cases |
+| Functional | Functional | 29 | Product, cart, checkout hand-off, search, sorting, forms, edge cases |
 | Non-functional | Performance, accessibility, SEO, security | 15 | Load budgets, WCAG 2.1 AA, meta tags, HTTPS, headers, cookies, slow and offline networks |
 | API | API | 17 | Storefront Ajax API: products, cart CRUD, search, error handling, contract |
 | Regression | End-to-end + visual | 5 (+ 15 tagged) | Critical journeys and comparison with approved screenshot baselines |
@@ -394,7 +394,7 @@ _Latest build [#49](https://github.com/jfix1974QA/shopify-automation/actions/run
 
 | Metric | Value |
 |---|---|
-| Automated test cases | 77 (89 executions per build: UI runs on desktop and mobile) |
+| Automated test cases | 78 (90 executions per build: UI runs on desktop and mobile) |
 | Test packs | 5 (UI, Functional, Non-functional, API, Regression) |
 | Edge / negative cases | 37 (`npm run test:edge`) |
 | Claude-powered checks | 4 visual and copy checks, plus self-healing and test generation |
