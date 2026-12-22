@@ -2,13 +2,13 @@
 
 [Index](README.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:49 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51026427384) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 09:59 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51028384179) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Verified | Pass rate (of verified) | Requirements fully verified | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 78 | 90 | 77 | 5 | 0 | 1 | 7 | **83 of 90** | **94%** | 20/23 | 2m 13s |
+| 78 | 90 | 77 | 5 | 0 | 1 | 7 | **83 of 90** | **94%** | 20/23 | 1m 56s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -21,13 +21,13 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 9 | 1 | 0 | 1 | 1 | 90.9% | 36.6s |
-| UI (mobile) | 12 | 9 | 1 | 0 | 0 | 2 | 90% | 37.9s |
-| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 24s |
-| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 32s |
-| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 31.8s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 36.8s |
-| **Total** | **90** | **77** | **5** | **0** | **1** | **7** | **94%** | **5m 20s** |
+| UI (desktop) | 12 | 9 | 1 | 0 | 1 | 1 | 90.9% | 39.7s |
+| UI (mobile) | 12 | 9 | 1 | 0 | 0 | 2 | 90% | 30.4s |
+| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 19s |
+| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 33s |
+| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 31.5s |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 33.7s |
+| **Total** | **90** | **77** | **5** | **0** | **1** | **7** | **94%** | **5m 7s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
