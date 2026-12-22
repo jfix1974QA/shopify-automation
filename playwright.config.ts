@@ -19,8 +19,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   // Shopify rate-limits storefronts per IP, so keep parallelism low.
   workers: Number(process.env.WORKERS ?? 2),
-  // First run records visual baselines instead of failing on missing ones.
-  updateSnapshots: 'missing',
+  // In CI a missing visual baseline fails the test: otherwise it would record a new one and pass every time.
+  // Locally, missing ones are recorded so you can try things out.
+  updateSnapshots: process.env.CI ? 'none' : 'missing',
   // Baselines are per OS: fonts render differently on Windows and the Linux CI runners.
   snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{projectName}/{arg}{ext}',
   outputDir: 'reports/artifacts',

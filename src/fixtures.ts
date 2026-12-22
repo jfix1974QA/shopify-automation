@@ -4,6 +4,7 @@ import { ProductPage } from './pages/ProductPage';
 import { CartPage } from './pages/CartPage';
 import { aiExpect } from './ai/aiAssert';
 import { config } from './config';
+import { attachCrawlerAccess } from './utils/crawlerAccess';
 
 type Fixtures = {
   home: HomePage;
@@ -50,6 +51,7 @@ export async function waitOutBotChallenge(page: Page, timeoutMs = 30_000) {
 export const test = base.extend<Fixtures>({
   // Every navigation waits out a bot challenge before the test continues.
   page: async ({ page }, use) => {
+    await attachCrawlerAccess(page.context());
     const goto = page.goto.bind(page);
     page.goto = (async (url: string, options?: Parameters<Page['goto']>[1]) => {
       let response = await goto(url, options);

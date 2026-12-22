@@ -263,7 +263,7 @@
     "observations": [
       {
         "title": "No quantity selector on product pages",
-        "detail": "The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are still tested through the cart API (API-10, API-12, API-13). Recommendation: enable \"Quantity selector\" in the theme editor (Product information block) if multi-unit purchases are expected."
+        "detail": "The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are designed to be tested through the cart API (API-10, API-12, API-13), which only gives a result when bot protection does not block it. Recommendation: enable \"Quantity selector\" in the theme editor (Product information block) if multi-unit purchases are expected."
       },
       {
         "title": "Contact form has no inline validation for a missing email",
@@ -275,11 +275,11 @@
       },
       {
         "title": "Shopify bot protection limits automated runs from one IP",
-        "detail": "Shopify's bot protection (Cloudflare) limits automated traffic. From this PC it showed a 'Verifying your connection' check (HTTP 429) after about 15 minutes of continuous testing. On GitHub Actions runners (shared data-centre IPs) it sometimes showed an interactive 'Verify you are human' CAPTCHA, which automation must not and does not attempt to solve. The framework waits for automatic checks to clear and otherwise reports the test as Blocked (not Failed, never a defect). The API and cart tests are the most affected because they call the storefront Ajax endpoints directly."
+        "detail": "Shopify's bot protection (Cloudflare) limits automated traffic. From this PC it showed a 'Verifying your connection' check (HTTP 429) after about 15 minutes of continuous testing. On GitHub Actions runners (shared data-centre IPs) it sometimes showed an interactive 'Verify you are human' CAPTCHA, which automation must not and does not attempt to solve. The framework waits for automatic checks to clear and otherwise reports the test as Blocked (not Failed, never a defect). The API and cart tests are the most affected: up to build #49, 16 of 17 API tests were blocked in almost every build. The framework now supports Shopify's crawler access signature, which lets a store owner approve their own test traffic."
       },
       {
-        "title": "Visual baselines recorded in this run",
-        "detail": "REG-03 to REG-05 recorded their first screenshots in this run, so they pass by definition. From the next run on they compare against these baselines. Re-approve them after DEF-001 and DEF-003 are fixed."
+        "title": "Visual regression checks were not comparing anything until 2026-12-22",
+        "detail": "Baselines were never committed, so every CI build recorded new ones and REG-03 to REG-05 passed by definition. Approved Linux baselines are now in the repository and CI fails if one is missing or a page changes by more than 2% of pixels. The approved home and cart images still show the DEF-003 content; re-approve them after that is fixed."
       }
     ],
     "recommendations": [
@@ -287,8 +287,8 @@
       "Do a content-readiness pass (DEF-002, DEF-003): product descriptions, hero copy, footer menu. Make UI-AI-01 and UI-AI-04 release gates.",
       "Complete SEO set-up (DEF-004, DEF-005): homepage meta description, social sharing image, collection and product SEO fields.",
       "Raise DEF-006 with Shopify Support if the theme is not setting the cart cookie, and record the decision.",
-      "Run the suite in GitHub Actions on every push and nightly (workflow included). To stop bot protection blocking the API and cart tests: (a) move the API pack to the official Storefront API (GraphQL) using a Storefront access token from a headless channel, which is rate-limited by token rather than bot protection; or (b) run CI on a self-hosted runner on a trusted network.",
-      "Commit the Linux visual baselines from the first CI run, and re-approve REG-03/REG-04 after the content and colour fixes.",
+      "Run the suite in GitHub Actions on every push and nightly (workflow included). Keep a valid Shopify crawler access signature in the repository secrets (it lasts up to 90 days) so the API and cart tests are not blocked.",
+      "Re-approve the visual baselines (manual workflow run with \"Record new visual baselines\") after the content and colour fixes.",
       "Enable the product-page quantity selector if multi-unit orders matter, which re-enables FN-03 and FN-15 to FN-17.",
       "Treat every new failure as a bug draft (reports/bugs) and triage it within one working day: confirm it as a defect, fix the test, or log it as an environment issue."
     ],

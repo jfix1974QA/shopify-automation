@@ -44,3 +44,16 @@ export function triage(test, known) {
   if (test.id && linkedDefects(test, known).length) return 'known-defect';
   return 'failed';
 }
+
+/**
+ * How many requirements were really checked, not just mapped to tests. A test counts when it produced a result
+ * (pass or fail) and no run of it was blocked. A requirement counts when all of its tests do.
+ * `verdict` returns passed, flaky, failed, known-defect, blocked, ai-unavailable or skipped for a test run.
+ */
+export function verifiedRequirements(requirements, tests, verdict) {
+  const checked = (id, projects) => {
+    const v = tests.filter((t) => t.id === id && (!projects || projects.includes(t.pack))).map(verdict);
+    return v.some((x) => ['passed', 'flaky', 'failed', 'known-defect'].includes(x)) && !v.some((x) => x === 'blocked' || x === 'ai-unavailable');
+  };
+  return requirements.filter((r) => r.tests.every((id) => checked(id, r.projects)));
+}

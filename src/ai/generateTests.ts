@@ -14,6 +14,7 @@ import { chromium } from '@playwright/test';
 import { config } from '../config';
 import { askText } from './client';
 import { interactiveSnapshot } from '../utils/pageSnapshot';
+import { attachCrawlerAccess } from '../utils/crawlerAccess';
 import globalSetup, { STORAGE_STATE } from '../global-setup';
 
 const FRAMEWORK_GUIDE = `
@@ -48,6 +49,7 @@ async function main() {
   if (!fs.existsSync(STORAGE_STATE)) await globalSetup();
   const browser = await chromium.launch();
   let context = await browser.newContext({ baseURL: config.storeUrl, storageState: STORAGE_STATE });
+  await attachCrawlerAccess(context);
   let page = await context.newPage();
   await page.goto(target, { waitUntil: 'networkidle' }).catch(() => page.goto(target));
   if (new URL(page.url()).pathname.startsWith('/password')) {
@@ -55,6 +57,7 @@ async function main() {
     await context.close();
     await globalSetup();
     context = await browser.newContext({ baseURL: config.storeUrl, storageState: STORAGE_STATE });
+    await attachCrawlerAccess(context);
     page = await context.newPage();
     await page.goto(target, { waitUntil: 'networkidle' }).catch(() => page.goto(target));
   }

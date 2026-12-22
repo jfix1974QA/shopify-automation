@@ -2840,7 +2840,7 @@
     "commit": "828b4cf",
     "event": "schedule",
     "date": "2026-12-21T14:01:18Z",
-    "durationMs": 270862,
+    "durationMs": 294000,
     "testCases": 77,
     "executions": 89,
     "passed": 53,
@@ -2851,6 +2851,7 @@
     "passRate": 93,
     "requirementsCovered": 23,
     "requirementsTotal": 23,
+    "requirementsVerified": 12,
     "openDefects": {
       "Critical": 0,
       "High": 0,

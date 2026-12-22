@@ -6,9 +6,9 @@
 
 ## Summary
 
-| Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Requirements covered | Time |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 77 | 89 | 53 | 4 | 25 | 0 | 7 | **93%** | 23/23 | 3m 17s |
+| Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Verified | Pass rate (of verified) | Requirements fully verified | Time |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 77 | 89 | 53 | 4 | 25 | 0 | 7 | **57 of 89** | **93%** | 12/23 | 3m 17s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -45,7 +45,7 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 ## Test coverage
 
-**23 of 23** store requirements have automated tests; **21** were executed in this run and **8** pass completely.
+**23 of 23** store requirements have automated tests; **12** were fully verified in this run (every mapped test produced a result) and **8** pass completely.
 Coverage includes **37** edge/negative test cases, **4** Claude-powered checks and **16** regression-tagged tests.
 
 ![coverage-by-requirement](charts/coverage-by-requirement.svg)
@@ -95,7 +95,7 @@ See [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects 
 
 ## Blocked tests
 
-These did not produce a result about the store and must be re-run (CI runs each pack on its own runner, which avoids the single-IP blocking).
+These did not produce a result about the store and must be re-run once Shopify recognises the test traffic (crawler access signature, see the README).
 
 | Test | Pack | Reason |
 |---|---|---|

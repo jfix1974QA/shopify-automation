@@ -15,6 +15,10 @@ on:
         description: 'File GitHub issues for failed tests'
         type: boolean
         default: true
+      update_baselines:
+        description: 'Record new visual baselines (download the artifact, review and commit them)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +31,8 @@ env:
   STORE_URL: ${{ vars.STORE_URL || 'https://james-qa-shop.myshopify.com' }}
   STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
   ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  SHOPIFY_SIGNATURE_INPUT: ${{ secrets.SHOPIFY_SIGNATURE_INPUT }}
+  SHOPIFY_SIGNATURE: ${{ secrets.SHOPIFY_SIGNATURE }}
   WORKERS: 2
 
 jobs:
@@ -34,7 +40,8 @@ jobs:
   # traffic across IPs, which keeps Shopify's per-IP rate limiting from kicking in.
   test:
     name: ${{ matrix.pack }}
-    runs-on: ubuntu-latest
+    # Pinned: visual baselines and Playwright's WebKit libraries both depend on the exact Ubuntu release.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -83,10 +90,16 @@ jobs:
         # Test failures do not fail this job: the "Test report" job decides, once all packs are merged.
         # It fails the build on new failures only (known defects and environment blocks are reported, not fatal).
         continue-on-error: true
-        run: npx playwright test ${{ matrix.args }}
+        run: npx playwright test ${{ matrix.args }} ${{ github.event.inputs.update_baselines == 'true' && '--update-snapshots' || '' }}
+
+      - name: Remove the crawler access signature from the report
+        # Traces record request headers and artifacts here are public. If this fails, nothing is uploaded.
+        id: redact
+        if: always() && steps.select.outputs.run == 'true'
+        run: python3 scripts/redact_signature.py reports/blob
 
       - name: Upload blob report
-        if: always() && steps.select.outputs.run == 'true'
+        if: always() && steps.redact.outcome == 'success' && steps.select.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: blob-${{ matrix.pack }}
@@ -94,8 +107,7 @@ jobs:
           retention-days: 7
 
       - name: Upload new visual baselines
-        # First CI run records Linux baselines. Download and commit them so later runs compare against them.
-        if: always() && matrix.pack == 'regression' && steps.select.outputs.run == 'true'
+        if: always() && matrix.pack == 'regression' && github.event.inputs.update_baselines == 'true' && steps.select.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: visual-baselines-linux
@@ -106,7 +118,7 @@ jobs:
     name: Test report
     needs: test
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # commit refreshed qa-reports/
       issues: write
