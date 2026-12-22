@@ -66,7 +66,7 @@ It shows the full quality engineering lifecycle: test design, automation, execut
 - **AI-assisted testing with Claude**: plain-English visual assertions, product copy review, self-healing locators, and a generator that drafts new Playwright specs from a live page.
 - **CI/CD with GitHub Actions**: every push, nightly schedule or manual run executes each pack on its own runner in parallel, merges the results, publishes reports and raises defects as GitHub issues.
 - **QA deliverables for every build**: an execution report with coverage, test scripts with steps and actual results, a defect and QA summary with evidence and recommendations, and a build-by-build history. Published to **[GitHub Pages](https://jfix1974qa.github.io/shopify-automation/)**.
-- **7 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
+- **7 real defects found and raised** to a professional standard: severity, steps to reproduce, expected vs actual, evidence, root cause, recommendation and closure criteria ([issues #31–#36 and #46](https://github.com/jfix1974QA/shopify-automation/issues?q=label%3Abug)).
 
 **Known limitations**
 
@@ -412,6 +412,7 @@ _Latest build [#49](https://github.com/jfix1974QA/shopify-automation/actions/run
 | [DEF-004](https://github.com/jfix1974QA/shopify-automation/issues/34) | Meta description missing on home, collection and product pages | Medium | SEO |
 | [DEF-005](https://github.com/jfix1974QA/shopify-automation/issues/35) | No social sharing image (og:image) on home and collection pages | Low | SEO |
 | [DEF-006](https://github.com/jfix1974QA/shopify-automation/issues/36) | `cart` cookie issued without the Secure attribute. **✅ Fixed, verified by re-test 2026-12-10** | Low | Security |
+| [DEF-007](https://github.com/jfix1974QA/shopify-automation/issues/46) | Pressing Enter in the cart quantity box sends the shopper to checkout | Medium | Cart |
 
 **Reports**
 

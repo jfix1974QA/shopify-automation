@@ -301,6 +301,10 @@
     ],
     "observations": [
       {
+        "title": "Shopify's cart API treats a quantity of -1 as 1",
+        "detail": "POST /cart/add.js with quantity -1 returns HTTP 200 and adds one item instead of rejecting the request (API-10, CI run 53, 2026-12-22). This is Shopify platform behaviour, not theme code, and shoppers cannot send it from the store's pages. It is not raised as a defect because the cart and its total can only go up. API-10 guards that they never go down."
+      },
+      {
         "title": "No quantity selector on product pages",
         "detail": "The theme's product information section has the quantity selector turned off, so shoppers can only add one at a time and change quantity in the cart. FN-03, FN-15, FN-16 and FN-17 are skipped for this reason; quantity rules are designed to be tested through the cart API (API-10, API-12, API-13), which only gives a result when bot protection does not block it. Recommendation: enable \"Quantity selector\" in the theme editor (Product information block) if multi-unit purchases are expected."
       },
