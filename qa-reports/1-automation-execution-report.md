@@ -2,13 +2,13 @@
 
 [Index](README.md)
 
-**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 10:07 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51029839635) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1020-azure
+**Store:** https://james-qa-shop.myshopify.com · **Run:** 2026-12-22 10:34 UTC · **Environment:** [CI run](https://github.com/jfix1974QA/shopify-automation/actions/runs/51035216401) · Playwright 1.65.0 · Node v22.23.5 · Linux 7.0.0-1018-aws
 
 ## Summary
 
 | Test cases | Executions | Passed | Failed | Blocked | Flaky | Skipped | Verified | Pass rate (of verified) | Requirements fully verified | Time |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 78 | 90 | 72 | 7 | 0 | 4 | 7 | **83 of 90** | **91.6%** | 20/23 | 2m 52s |
+| 78 | 90 | 77 | 6 | 0 | 0 | 7 | **83 of 90** | **92.8%** | 20/23 | 1m 13s |
 
 ![status-overview](charts/status-overview.svg)
 
@@ -21,13 +21,13 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 
 | Pack | Tests | Passed | Failed | Blocked | Flaky | Skipped | Pass rate | Time |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| UI (desktop) | 12 | 8 | 2 | 0 | 1 | 1 | 81.8% | 1m 45s |
-| UI (mobile) | 12 | 7 | 1 | 0 | 2 | 2 | 90% | 1m 41s |
-| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 12s |
-| Non-functional | 15 | 11 | 3 | 0 | 1 | 0 | 80% | 2m 16s |
-| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 34.7s |
-| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 41.5s |
-| **Total** | **90** | **72** | **7** | **0** | **4** | **7** | **91.6%** | **8m 10s** |
+| UI (desktop) | 12 | 9 | 2 | 0 | 0 | 1 | 81.8% | 34.0s |
+| UI (mobile) | 12 | 9 | 1 | 0 | 0 | 2 | 90% | 35.1s |
+| Functional | 29 | 24 | 1 | 0 | 0 | 4 | 96% | 1m 4s |
+| Non-functional | 15 | 13 | 2 | 0 | 0 | 0 | 86.7% | 1m 8s |
+| API | 17 | 17 | 0 | 0 | 0 | 0 | 100% | 40.7s |
+| Regression | 5 | 5 | 0 | 0 | 0 | 0 | 100% | 38.6s |
+| **Total** | **90** | **77** | **6** | **0** | **0** | **7** | **92.8%** | **4m 40s** |
 
 ![duration-by-pack](charts/duration-by-pack.svg)
 
@@ -38,12 +38,12 @@ Pass rate is calculated over verified tests: skipped and blocked tests are exclu
 | Priority | Passed | Failed | Blocked | Flaky | Skipped |
 |---|---:|---:|---:|---:|---:|
 | P1 (high) | 24 | 0 | 0 | 0 | 0 |
-| P2 (medium) | 33 | 5 | 0 | 4 | 5 |
+| P2 (medium) | 38 | 4 | 0 | 0 | 5 |
 | P3 (low) | 15 | 2 | 0 | 0 | 2 |
 
 ## Test coverage
 
-**23 of 23** store requirements have automated tests; **20** were fully verified in this run (every mapped test produced a result) and **17** pass completely.
+**23 of 23** store requirements have automated tests; **20** were fully verified in this run (every mapped test produced a result) and **18** pass completely.
 Coverage includes **37** edge/negative test cases, **4** Claude-powered checks and **16** regression-tagged tests.
 
 ![coverage-by-requirement](charts/coverage-by-requirement.svg)
@@ -67,7 +67,7 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 | R13 | Storefront | Contact form | FN-14 | 1 | 1 | 0 | 0 | 0 | ✅ Passing |
 | R14 | Storefront | Responsive and mobile layout | UI-06, UI-07 | 2 | 2 | 0 | 0 | 0 | ✅ Passing |
 | R15 | Quality | Accessibility (WCAG 2.1 AA) | NF-05, NF-06, UI-08 | 4 | 2 | 1 | 0 | 1 | ❌ Failing |
-| R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 3 | 1 | 0 | 0 | ❌ Failing |
+| R16 | Quality | Performance | NF-01, NF-02, NF-03, NF-14 | 4 | 4 | 0 | 0 | 0 | ✅ Passing |
 | R17 | Quality | Reliability and error handling | NF-04, NF-12, NF-15, API-03, API-14 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R18 | Quality | Security | NF-09, NF-10, NF-11, NF-13, FN-24 | 5 | 5 | 0 | 0 | 0 | ✅ Passing |
 | R19 | Quality | SEO | NF-07, NF-08 | 2 | 1 | 1 | 0 | 0 | ❌ Failing |
@@ -82,15 +82,14 @@ Coverage includes **37** edge/negative test cases, **4** Claude-powered checks a
 
 ## Failed tests
 
-| Test | Pack | Priority | Failure |
-|---|---|---|---|
-| FN-29 pressing Enter in the quantity box keeps the shopper on the cart page | functional | P2 | Error: pressing Enter in the quantity box sent the shopper to checkout |
-| NF-01 home page loads within performance budget | non-functional | P2 | Error: ttfbMs 5868 exceeds budget 1500 |
-| NF-05 no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Error: / |
-| NF-07 key pages have title, meta description, canonical and social image | non-functional | P3 | Error: /: meta description |
-| UI-AI-01 home page looks like a working, professional store | ui | P2 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
-| UI-AI-04 product descriptions have no typos or placeholder text | ui | P3 | Error: the-collection-snowboard-liquid: Description is empty. |
-| UI-AI-01 home page looks like a working, professional store | ui-mobile | P2 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
+| Test | Pack | Priority | Triage | Failure |
+|---|---|---|---|---|
+| FN-29 pressing Enter in the quantity box keeps the shopper on the cart page | functional | P2 | Known: DEF-007 | Error: pressing Enter in the quantity box sent the shopper to checkout |
+| NF-05 no critical or serious WCAG 2.1 AA violations on key pages | non-functional | P2 | Known: DEF-001 | Error: /: serious or critical accessibility violations |
+| NF-07 key pages have title, meta description, canonical and social image | non-functional | P3 | Known: DEF-002, DEF-004, DEF-005 | Error: /: meta description |
+| UI-AI-01 home page looks like a working, professional store | ui | P2 | Known: DEF-003 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
+| UI-AI-04 product descriptions have no typos or placeholder text | ui | P3 | Known: DEF-002 | Error: product copy problems |
+| UI-AI-01 home page looks like a working, professional store | ui-mobile | P2 | Known: DEF-003 | Error: AI check failed: "The page looks like a professional online store: a header with logo and navigation, a clear hero or featured section, no broken images, |
 
 See [3. Defect & QA summary](3-defect-and-qa-summary.md) for triage and defects raised.
 
