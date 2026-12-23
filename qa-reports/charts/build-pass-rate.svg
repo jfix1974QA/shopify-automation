@@ -9,45 +9,45 @@
   --seq-0:#2a2a28; --seq-1:#0d366b; --seq-2:#184f95; --seq-3:#256abf; --seq-4:#3987e5; --seq-5:#86b6ef;}}</style>
 <title>Pass rate per build (verified tests)</title>
 <rect width="720" height="544" rx="8" fill="var(--surface)"/>
-<text x="130" y="28" font-size="12" fill="var(--ink)" text-anchor="end">#34 (4dc9c83)</text>
-<rect x="140" y="16" width="435.0" height="16" rx="3" fill="var(--good)"><title>#34 (4dc9c83): 83.6%</title></rect>
-<text x="581.0" y="28" font-size="12" fill="var(--ink-2)">83.6%</text><text x="130" y="54" font-size="12" fill="var(--ink)" text-anchor="end">#37 (4a8d804)</text>
-<rect x="140" y="42" width="490.6" height="16" rx="3" fill="var(--good)"><title>#37 (4a8d804): 94.3%</title></rect>
-<text x="636.6" y="54" font-size="12" fill="var(--ink-2)">94.3%</text><text x="130" y="80" font-size="12" fill="var(--ink)" text-anchor="end">#39 (2752627)</text>
-<rect x="140" y="68" width="472.9" height="16" rx="3" fill="var(--good)"><title>#39 (2752627): 90.9%</title></rect>
-<text x="618.9" y="80" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="106" font-size="12" fill="var(--ink)" text-anchor="end">#40 (2978e92)</text>
-<rect x="140" y="94" width="474.5" height="16" rx="3" fill="var(--good)"><title>#40 (2978e92): 91.2%</title></rect>
-<text x="620.5" y="106" font-size="12" fill="var(--ink-2)">91.2%</text><text x="130" y="132" font-size="12" fill="var(--ink)" text-anchor="end">#41 (3543b30)</text>
-<rect x="140" y="120" width="472.9" height="16" rx="3" fill="var(--good)"><title>#41 (3543b30): 90.9%</title></rect>
-<text x="618.9" y="132" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="158" font-size="12" fill="var(--ink)" text-anchor="end">#42 (0808627)</text>
-<rect x="140" y="146" width="483.4" height="16" rx="3" fill="var(--good)"><title>#42 (0808627): 92.9%</title></rect>
-<text x="629.4" y="158" font-size="12" fill="var(--ink-2)">92.9%</text><text x="130" y="184" font-size="12" fill="var(--ink)" text-anchor="end">#43 (8cec467)</text>
-<rect x="140" y="172" width="482.3" height="16" rx="3" fill="var(--good)"><title>#43 (8cec467): 92.7%</title></rect>
-<text x="628.3" y="184" font-size="12" fill="var(--ink-2)">92.7%</text><text x="130" y="210" font-size="12" fill="var(--ink)" text-anchor="end">#44 (f55b1ac)</text>
-<rect x="140" y="198" width="472.9" height="16" rx="3" fill="var(--good)"><title>#44 (f55b1ac): 90.9%</title></rect>
-<text x="618.9" y="210" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="236" font-size="12" fill="var(--ink)" text-anchor="end">#45 (0dc7619)</text>
-<rect x="140" y="224" width="472.9" height="16" rx="3" fill="var(--good)"><title>#45 (0dc7619): 90.9%</title></rect>
-<text x="618.9" y="236" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="262" font-size="12" fill="var(--ink)" text-anchor="end">#46 (e0fa84c)</text>
-<rect x="140" y="250" width="474.0" height="16" rx="3" fill="var(--good)"><title>#46 (e0fa84c): 91.1%</title></rect>
-<text x="620.0" y="262" font-size="12" fill="var(--ink-2)">91.1%</text><text x="130" y="288" font-size="12" fill="var(--ink)" text-anchor="end">#47 (809bc30)</text>
-<rect x="140" y="276" width="474.0" height="16" rx="3" fill="var(--good)"><title>#47 (809bc30): 91.1%</title></rect>
-<text x="620.0" y="288" font-size="12" fill="var(--ink-2)">91.1%</text><text x="130" y="314" font-size="12" fill="var(--ink)" text-anchor="end">#48 (6928a9d)</text>
-<rect x="140" y="302" width="472.9" height="16" rx="3" fill="var(--good)"><title>#48 (6928a9d): 90.9%</title></rect>
-<text x="618.9" y="314" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="340" font-size="12" fill="var(--ink)" text-anchor="end">#49 (828b4cf)</text>
-<rect x="140" y="328" width="483.9" height="16" rx="3" fill="var(--good)"><title>#49 (828b4cf): 93%</title></rect>
-<text x="629.9" y="340" font-size="12" fill="var(--ink-2)">93%</text><text x="130" y="366" font-size="12" fill="var(--ink)" text-anchor="end">#56 (2785b09)</text>
-<rect x="140" y="354" width="500.0" height="16" rx="3" fill="var(--good)"><title>#56 (2785b09): 96.1%</title></rect>
-<text x="646.0" y="366" font-size="12" fill="var(--ink-2)">96.1%</text><text x="130" y="392" font-size="12" fill="var(--ink)" text-anchor="end">#57 (cc9ea59)</text>
-<rect x="140" y="380" width="489.1" height="16" rx="3" fill="var(--good)"><title>#57 (cc9ea59): 94%</title></rect>
-<text x="635.1" y="392" font-size="12" fill="var(--ink-2)">94%</text><text x="130" y="418" font-size="12" fill="var(--ink)" text-anchor="end">#58 (3fa172e)</text>
-<rect x="140" y="406" width="489.1" height="16" rx="3" fill="var(--good)"><title>#58 (3fa172e): 94%</title></rect>
-<text x="635.1" y="418" font-size="12" fill="var(--ink-2)">94%</text><text x="130" y="444" font-size="12" fill="var(--ink)" text-anchor="end">#59 (98d6f35)</text>
-<rect x="140" y="432" width="476.6" height="16" rx="3" fill="var(--good)"><title>#59 (98d6f35): 91.6%</title></rect>
-<text x="622.6" y="444" font-size="12" fill="var(--ink-2)">91.6%</text><text x="130" y="470" font-size="12" fill="var(--ink)" text-anchor="end">#61 (5c920fd)</text>
-<rect x="140" y="458" width="482.8" height="16" rx="3" fill="var(--good)"><title>#61 (5c920fd): 92.8%</title></rect>
-<text x="628.8" y="470" font-size="12" fill="var(--ink-2)">92.8%</text><text x="130" y="496" font-size="12" fill="var(--ink)" text-anchor="end">#63 (b01a6d2)</text>
-<rect x="140" y="484" width="482.8" height="16" rx="3" fill="var(--good)"><title>#63 (b01a6d2): 92.8%</title></rect>
-<text x="628.8" y="496" font-size="12" fill="var(--ink-2)">92.8%</text><text x="130" y="522" font-size="12" fill="var(--ink)" text-anchor="end">#64 (1a5fa22)</text>
-<rect x="140" y="510" width="482.8" height="16" rx="3" fill="var(--good)"><title>#64 (1a5fa22): 92.8%</title></rect>
+<text x="130" y="28" font-size="12" fill="var(--ink)" text-anchor="end">#37 (4a8d804)</text>
+<rect x="140" y="16" width="490.6" height="16" rx="3" fill="var(--good)"><title>#37 (4a8d804): 94.3%</title></rect>
+<text x="636.6" y="28" font-size="12" fill="var(--ink-2)">94.3%</text><text x="130" y="54" font-size="12" fill="var(--ink)" text-anchor="end">#39 (2752627)</text>
+<rect x="140" y="42" width="472.9" height="16" rx="3" fill="var(--good)"><title>#39 (2752627): 90.9%</title></rect>
+<text x="618.9" y="54" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="80" font-size="12" fill="var(--ink)" text-anchor="end">#40 (2978e92)</text>
+<rect x="140" y="68" width="474.5" height="16" rx="3" fill="var(--good)"><title>#40 (2978e92): 91.2%</title></rect>
+<text x="620.5" y="80" font-size="12" fill="var(--ink-2)">91.2%</text><text x="130" y="106" font-size="12" fill="var(--ink)" text-anchor="end">#41 (3543b30)</text>
+<rect x="140" y="94" width="472.9" height="16" rx="3" fill="var(--good)"><title>#41 (3543b30): 90.9%</title></rect>
+<text x="618.9" y="106" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="132" font-size="12" fill="var(--ink)" text-anchor="end">#42 (0808627)</text>
+<rect x="140" y="120" width="483.4" height="16" rx="3" fill="var(--good)"><title>#42 (0808627): 92.9%</title></rect>
+<text x="629.4" y="132" font-size="12" fill="var(--ink-2)">92.9%</text><text x="130" y="158" font-size="12" fill="var(--ink)" text-anchor="end">#43 (8cec467)</text>
+<rect x="140" y="146" width="482.3" height="16" rx="3" fill="var(--good)"><title>#43 (8cec467): 92.7%</title></rect>
+<text x="628.3" y="158" font-size="12" fill="var(--ink-2)">92.7%</text><text x="130" y="184" font-size="12" fill="var(--ink)" text-anchor="end">#44 (f55b1ac)</text>
+<rect x="140" y="172" width="472.9" height="16" rx="3" fill="var(--good)"><title>#44 (f55b1ac): 90.9%</title></rect>
+<text x="618.9" y="184" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="210" font-size="12" fill="var(--ink)" text-anchor="end">#45 (0dc7619)</text>
+<rect x="140" y="198" width="472.9" height="16" rx="3" fill="var(--good)"><title>#45 (0dc7619): 90.9%</title></rect>
+<text x="618.9" y="210" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="236" font-size="12" fill="var(--ink)" text-anchor="end">#46 (e0fa84c)</text>
+<rect x="140" y="224" width="474.0" height="16" rx="3" fill="var(--good)"><title>#46 (e0fa84c): 91.1%</title></rect>
+<text x="620.0" y="236" font-size="12" fill="var(--ink-2)">91.1%</text><text x="130" y="262" font-size="12" fill="var(--ink)" text-anchor="end">#47 (809bc30)</text>
+<rect x="140" y="250" width="474.0" height="16" rx="3" fill="var(--good)"><title>#47 (809bc30): 91.1%</title></rect>
+<text x="620.0" y="262" font-size="12" fill="var(--ink-2)">91.1%</text><text x="130" y="288" font-size="12" fill="var(--ink)" text-anchor="end">#48 (6928a9d)</text>
+<rect x="140" y="276" width="472.9" height="16" rx="3" fill="var(--good)"><title>#48 (6928a9d): 90.9%</title></rect>
+<text x="618.9" y="288" font-size="12" fill="var(--ink-2)">90.9%</text><text x="130" y="314" font-size="12" fill="var(--ink)" text-anchor="end">#49 (828b4cf)</text>
+<rect x="140" y="302" width="483.9" height="16" rx="3" fill="var(--good)"><title>#49 (828b4cf): 93%</title></rect>
+<text x="629.9" y="314" font-size="12" fill="var(--ink-2)">93%</text><text x="130" y="340" font-size="12" fill="var(--ink)" text-anchor="end">#56 (2785b09)</text>
+<rect x="140" y="328" width="500.0" height="16" rx="3" fill="var(--good)"><title>#56 (2785b09): 96.1%</title></rect>
+<text x="646.0" y="340" font-size="12" fill="var(--ink-2)">96.1%</text><text x="130" y="366" font-size="12" fill="var(--ink)" text-anchor="end">#57 (cc9ea59)</text>
+<rect x="140" y="354" width="489.1" height="16" rx="3" fill="var(--good)"><title>#57 (cc9ea59): 94%</title></rect>
+<text x="635.1" y="366" font-size="12" fill="var(--ink-2)">94%</text><text x="130" y="392" font-size="12" fill="var(--ink)" text-anchor="end">#58 (3fa172e)</text>
+<rect x="140" y="380" width="489.1" height="16" rx="3" fill="var(--good)"><title>#58 (3fa172e): 94%</title></rect>
+<text x="635.1" y="392" font-size="12" fill="var(--ink-2)">94%</text><text x="130" y="418" font-size="12" fill="var(--ink)" text-anchor="end">#59 (98d6f35)</text>
+<rect x="140" y="406" width="476.6" height="16" rx="3" fill="var(--good)"><title>#59 (98d6f35): 91.6%</title></rect>
+<text x="622.6" y="418" font-size="12" fill="var(--ink-2)">91.6%</text><text x="130" y="444" font-size="12" fill="var(--ink)" text-anchor="end">#61 (5c920fd)</text>
+<rect x="140" y="432" width="482.8" height="16" rx="3" fill="var(--good)"><title>#61 (5c920fd): 92.8%</title></rect>
+<text x="628.8" y="444" font-size="12" fill="var(--ink-2)">92.8%</text><text x="130" y="470" font-size="12" fill="var(--ink)" text-anchor="end">#63 (b01a6d2)</text>
+<rect x="140" y="458" width="482.8" height="16" rx="3" fill="var(--good)"><title>#63 (b01a6d2): 92.8%</title></rect>
+<text x="628.8" y="470" font-size="12" fill="var(--ink-2)">92.8%</text><text x="130" y="496" font-size="12" fill="var(--ink)" text-anchor="end">#64 (1a5fa22)</text>
+<rect x="140" y="484" width="482.8" height="16" rx="3" fill="var(--good)"><title>#64 (1a5fa22): 92.8%</title></rect>
+<text x="628.8" y="496" font-size="12" fill="var(--ink-2)">92.8%</text><text x="130" y="522" font-size="12" fill="var(--ink)" text-anchor="end">#65 (928e702)</text>
+<rect x="140" y="510" width="482.8" height="16" rx="3" fill="var(--good)"><title>#65 (928e702): 92.8%</title></rect>
 <text x="628.8" y="522" font-size="12" fill="var(--ink-2)">92.8%</text>
 </svg>
