@@ -17,6 +17,7 @@ Builds up to #49 recorded a new visual baseline on every run, so REG-03 to REG-0
 
 | Build | Date | Commit | Trigger | Executions | ✅ Passed | ⚠️ Flaky | ❌ Failed | 🚧 Blocked | ⏭️ Skipped | Verified | Pass rate of verified | Open defects | Time | Status |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| [#67](https://github.com/jfix1974QA/shopify-automation/actions/runs/51788572284) | 2026-12-25 12:57 UTC | [`67738a9`](https://github.com/jfix1974QA/shopify-automation/commit/67738a9) | schedule | 90 | 73 | 0 | 3 | 7 | 7 | 76 of 90 (84%) | 96.1% | 6 | 2m 23s | 🚧 No new failures, partly verified |
 | [#66](https://github.com/jfix1974QA/shopify-automation/actions/runs/51591207392) | 2026-12-24 13:06 UTC | [`c92649f`](https://github.com/jfix1974QA/shopify-automation/commit/c92649f) | schedule | 90 | 73 | 0 | 3 | 7 | 7 | 76 of 90 (84%) | 96.1% | 6 | 2m 32s | 🚧 No new failures, partly verified |
 | [#65](https://github.com/jfix1974QA/shopify-automation/actions/runs/51338133825) | 2026-12-23 12:59 UTC | [`928e702`](https://github.com/jfix1974QA/shopify-automation/commit/928e702) | schedule | 90 | 77 | 0 | 6 | 0 | 7 | 83 of 90 (92%) | 92.8% | 6 | 2m 40s | ✅ Passing (known defects) |
 | [#64](https://github.com/jfix1974QA/shopify-automation/actions/runs/51068119396) | 2026-12-22 13:21 UTC | [`1a5fa22`](https://github.com/jfix1974QA/shopify-automation/commit/1a5fa22) | schedule | 90 | 77 | 0 | 6 | 0 | 7 | 83 of 90 (92%) | 92.8% | 6 | 2m 48s | ✅ Passing (known defects) |
@@ -73,7 +74,7 @@ Builds up to #49 recorded a new visual baseline on every run, so REG-03 to REG-0
 | [#2](https://github.com/jfix1974QA/shopify-automation/actions/runs/42827257169) | 2026-11-10 13:44 UTC | [`6b424bc`](https://github.com/jfix1974QA/shopify-automation/commit/6b424bc) | workflow_dispatch | 89 | 51 | 2 | 5 | 24 | 7 | 58 of 89 (65%) | 91.4% | 6 | 12m 48s | ❌ Failing |
 | [#1](https://github.com/jfix1974QA/shopify-automation/actions/runs/42822779517) | 2026-11-10 13:14 UTC | [`2eaea0b`](https://github.com/jfix1974QA/shopify-automation/commit/2eaea0b) | push | 89 | 52 | 0 | 7 | 23 | 7 | 59 of 89 (66%) | 88.1% | 6 | 21m 25s | ❌ Failing |
 
-## Latest build by pack ([#66](https://github.com/jfix1974QA/shopify-automation/actions/runs/51591207392))
+## Latest build by pack ([#67](https://github.com/jfix1974QA/shopify-automation/actions/runs/51788572284))
 
 | Pack | Passed | Flaky | Failed | Blocked | Skipped |
 |---|---:|---:|---:|---:|---:|
